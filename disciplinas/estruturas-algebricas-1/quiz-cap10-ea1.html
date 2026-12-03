@@ -817,6 +817,45 @@ var BANK = [
   ],
   "e": "$\\overline{da} \\cdot \\overline{db} = \\overline{d^{2}ab} = \\overline{d(dab)}$, e $dab \\in \\Z$; logo $xy$ é um múltiplo de $\\overline{d}$. Cuidado: $\\overline{dab}$ também está em $d\\Z_{n}$, mas não é igual a $xy$ em geral (em $\\Z_{20}$, com $d = 2$ e $a = b = 1$: $\\overline{2} \\cdot \\overline{2} = \\overline{4} \\neq \\overline{2}$).",
   "d": 2
+ },
+ {
+  "t": 1,
+  "ref": "Seção 10.3 das notas",
+  "q": "Todas as funções abaixo, de $\\Z$ em $\\Z_{20}$, são homomorfismos de grupos. Qual delas <b>não</b> é homomorfismo de anéis?",
+  "o": [
+   "$f(n) = \\overline{3n}$",
+   "$f(n) = \\overline{5n}$",
+   "$f(n) = \\overline{16n}$",
+   "$f(n) = \\overline{0}$"
+  ],
+  "e": "Para $f(n) = \\overline{kn}$, o produto é preservado se, e só se, $\\overline{k}^{2} = \\overline{k}$. Em $\\Z_{20}$: $\\overline{3}^{2} = \\overline{9} \\neq \\overline{3}$, logo $f(1 \\cdot 1) = \\overline{3}$ e $f(1)f(1) = \\overline{9}$. Já $\\overline{5}^{2} = \\overline{25} = \\overline{5}$, $\\overline{16}^{2} = \\overline{256} = \\overline{16}$ e $\\overline{0}^{2} = \\overline{0}$.",
+  "d": 2
+ },
+ {
+  "t": 1,
+  "ref": "Seção 10.3 das notas",
+  "q": "Qual das funções de $\\Z$ em $\\Z_{20}$ é homomorfismo de anéis?",
+  "o": [
+   "$f(n) = \\overline{5n}$",
+   "$f(n) = \\overline{2n}$",
+   "$f(n) = \\overline{3n}$",
+   "$f(n) = \\overline{4n}$"
+  ],
+  "e": "Todas preservam a soma. O produto: $f(a)f(b) = \\overline{k}^{2}\\,\\overline{ab}$ e $f(ab) = \\overline{k}\\,\\overline{ab}$. Só $k = 5$ tem $\\overline{k}^{2} = \\overline{k}$ em $\\Z_{20}$: $\\overline{25} = \\overline{5}$, mas $\\overline{4} \\neq \\overline{2}$, $\\overline{9} \\neq \\overline{3}$ e $\\overline{16} \\neq \\overline{4}$. ($\\overline{4n}$ funciona em $\\Z_{12}$, não em $\\Z_{20}$.)",
+  "d": 2
+ },
+ {
+  "t": 1,
+  "ref": "Seção 10.3 das notas",
+  "q": "Para quais $k \\in \\{0, 1, \\dots, 19\\}$ a regra $n \\longmapsto \\overline{kn}$ é homomorfismo de anéis de $\\Z$ em $\\Z_{20}$?",
+  "o": [
+   "$k \\in \\{0, 1, 5, 16\\}$",
+   "Para todo $k$, pois a regra sempre preserva a soma.",
+   "Só $k \\in \\{0, 1\\}$: a nula e a projeção $n \\longmapsto \\overline{n}$.",
+   "$k \\in \\{1, 3, 7, 9, 11, 13, 17, 19\\}$, os $k$ com $\\operatorname{mdc}(k, 20) = 1$."
+  ],
+  "e": "A condição é $\\overline{k}^{2} = \\overline{k}$, isto é, $20 \\mid k(k - 1)$: $k \\equiv 0$ ou $1 \\pmod{4}$ e $k \\equiv 0$ ou $1 \\pmod{5}$. Isso dá $0$, $1$, $5$ e $16$. Preservar a soma só garante homomorfismo de grupos; e $\\overline{3}^{2} = \\overline{9} \\neq \\overline{3}$ mostra que ser invertível não basta.",
+  "d": 3
  }
 ];
 var POR_TEMA = 4;
