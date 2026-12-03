@@ -235,7 +235,7 @@ var BANK = [
    "$\\begin{bmatrix}2&1\\\\3&1\\end{bmatrix}$.",
    "$\\begin{bmatrix}4&2\\\\3&1\\end{bmatrix}$."
   ],
-  "e": "A linha $i$ traz as derivadas parciais da coordenada $f_i$: $\\bigl(2xy,\\,x^2\\bigr)=(4,1)$ e $(3,1)$. A segunda alternativa é a transposta.",
+  "e": "A linha $i$ traz as derivadas parciais da coordenada $f_i$: $\\bigl(2xy,\\,x^2\\bigr)=(4,1)$ e $(3,1)$. A matriz $\\begin{bmatrix}4&3\\\\1&1\\end{bmatrix}$ é a transposta da jacobiana.",
   "d": 1,
   "id": "cap4-77dabe"
  },
@@ -375,7 +375,7 @@ var BANK = [
    "$f$ é de classe $C^2$.",
    "$f$ é diferenciável apenas se $U$ for convexo."
   ],
-  "e": "É o critério de classe $C^1$ (Teorema 4.15): a diferenciabilidade sai do Teorema do Valor Médio aplicado ao longo de segmentos paralelos aos eixos, dentro de uma bola.",
+  "e": "É o critério de classe $C^1$: a diferenciabilidade sai do Teorema do Valor Médio aplicado ao longo de segmentos paralelos aos eixos, dentro de uma bola.",
   "d": 1,
   "id": "cap4-56d171"
  },
@@ -588,6 +588,90 @@ var BANK = [
   "e": "O determinante é linear em cada coluna, com as outras fixas. Dobrando as três colunas, o valor fica multiplicado por $8$; trocando duas colunas, muda de sinal, logo $\\varphi(e_2,e_1,e_3)=-1$; com colunas iguais, vale $0$.",
   "d": 2,
   "id": "cap4-54b7fe"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 4.3 das notas",
+  "q": "Sejam $f(x,y)=(x^2-y^2,\\,2xy)$ e $g(u,v)=(u+v,\\,uv,\\,u)$. Qual é a matriz $J(g\\circ f)(1,1)$?",
+  "o": [
+   "$\\begin{bmatrix}4&0\\\\4&-4\\\\2&-2\\end{bmatrix}$.",
+   "$\\begin{bmatrix}4&0\\\\4&0\\\\2&-2\\end{bmatrix}$.",
+   "$\\begin{bmatrix}4&4&2\\\\0&-4&-2\\end{bmatrix}$.",
+   "$\\begin{bmatrix}2&-2\\\\2&2\\\\1&0\\end{bmatrix}$."
+  ],
+  "e": "$f(1,1)=(0,2)$, $Jf(1,1)=\\begin{bmatrix}2&-2\\\\2&2\\end{bmatrix}$ e $Jg(u,v)=\\begin{bmatrix}1&1\\\\v&u\\\\1&0\\end{bmatrix}$, que em $(0,2)$ vale $\\begin{bmatrix}1&1\\\\2&0\\\\1&0\\end{bmatrix}$. O produto $Jg(f(1,1))\\cdot Jf(1,1)$ dá a resposta. O erro mais comum é calcular $Jg$ no ponto $(1,1)$, em vez de $f(1,1)$: a segunda linha sairia $(4,0)$. E a matriz tem $3$ linhas e $2$ colunas, pois $g\\circ f$ vai de $\\R^2$ em $\\R^3$.",
+  "d": 2,
+  "id": "cap4-653f48"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 4.3 das notas",
+  "q": "Sejam $g(x,y)=\\dfrac{x^2y}{x^4+y^2}$ para $(x,y)\\neq\\zero$, $g(\\zero)=0$, e $f(t)=(t,t^2)$. As derivadas parciais de $g$ na origem são nulas. Quanto vale $(g\\circ f)'(0)$?",
+  "o": [
+   "Não existe: $g\\circ f$ vale $\\tfrac12$ para $t\\neq0$ e $0$ em $t=0$.",
+   "Vale $0$, pela Regra da Cadeia, pois as derivadas parciais de $g$ são nulas.",
+   "Vale $\\tfrac12$, que é o valor de $g$ ao longo da parábola $y=x^2$.",
+   "Vale $1$, que é a derivada direcional de $g$ na direção de $(1,1)$."
+  ],
+  "e": "$g(t,t^2)=\\dfrac{t^4}{2t^4}=\\tfrac12$ para $t\\neq0$, e $g(f(0))=0$: a composta nem é contínua em $0$. A Regra da Cadeia exige que $g$ seja diferenciável no ponto $f(0)$; não basta ter derivadas parciais, nem todas as derivadas direcionais, como é o caso desta $g$. A «fórmula» com as derivadas parciais daria $0$, que está errado.",
+  "d": 3,
+  "id": "cap4-5a2ed4"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 4.4 das notas",
+  "q": "Seja $\\lambda\\colon[\\alpha,\\beta]\\longrightarrow\\R^n$ um caminho diferenciável com $|\\lambda'(t)|\\le M$ para todo $t$. Para provar que $|\\lambda(\\beta)-\\lambda(\\alpha)|\\le M(\\beta-\\alpha)$, aplica-se o Teorema do Valor Médio da reta a qual função real?",
+  "o": [
+   "$\\varphi(t)=\\langle z,\\lambda(t)\\rangle$, com $z=\\lambda(\\beta)-\\lambda(\\alpha)$.",
+   "$\\varphi(t)=|\\lambda(t)|$, a norma do ponto $\\lambda(t)$.",
+   "$\\varphi(t)=\\lambda_1(t)$, a primeira coordenada de $\\lambda(t)$.",
+   "$\\varphi(t)=|\\lambda'(t)|$, a norma do vetor velocidade."
+  ],
+  "e": "Com $z=\\lambda(\\beta)-\\lambda(\\alpha)$, temos $\\varphi(\\beta)-\\varphi(\\alpha)=|z|^2$ e $\\varphi'(t)=\\langle z,\\lambda'(t)\\rangle\\le|z|\\,M$, por Cauchy–Schwarz; o Teorema do Valor Médio dá $|z|^2\\le|z|\\,M(\\beta-\\alpha)$. Projetar numa direção fixa reduz o problema ao caso real, e a melhor direção é a do próprio vetor que se quer estimar. Uma coordenada só controlaria essa coordenada; e $|\\lambda(t)|$ pode não ser derivável onde $\\lambda(t)=\\zero$.",
+  "d": 2,
+  "id": "cap4-0a94f8"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 4.4 das notas",
+  "q": "Sejam $U\\subset\\R^m$ aberto e conexo, $A\\in\\Lin(\\R^m;\\R^n)$ e $f\\colon U\\longrightarrow\\R^n$ diferenciável com $f'(x)=A$ para todo $x\\in U$. Então:",
+  "o": [
+   "existe $b\\in\\R^n$ com $f(x)=Ax+b$ para todo $x\\in U$.",
+   "$f$ é a restrição de $A$ a $U$, isto é, $f(x)=Ax$ em $U$.",
+   "em cada bola de $U$ vale $f(x)=Ax+b$, mas $b$ pode mudar com a bola.",
+   "nada se conclui sem supor que $f$ é de classe $C^2$."
+  ],
+  "e": "A aplicação $g(x)=f(x)-Ax$ é diferenciável, com $g'(x)=f'(x)-A=0$ em todo ponto; como $U$ é conexo, $g$ é constante, igual a algum $b$. É a técnica de subtrair uma aplicação linear para recair num caso conhecido. A constante $b$ não precisa ser nula (as translações têm derivada $I$), e é a conexidade de $U$ que impede $b$ de mudar de uma bola para outra.",
+  "d": 2,
+  "id": "cap4-ebfc1d"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 4.8 das notas",
+  "q": "Qual é o polinômio de Taylor de ordem $2$ de $g(x,y)=x^2y+y^3$ no ponto $(1,1)$, escrito em $v=(h,k)$?",
+  "o": [
+   "$2+2h+4k+h^2+2hk+3k^2$.",
+   "$2+2h+4k+2h^2+4hk+6k^2$.",
+   "$2+2h+4k+h^2+hk+3k^2$.",
+   "$2+2h+4k+2h^2+2hk+6k^2$."
+  ],
+  "e": "$g(1,1)=2$; $\\nabla g=(2xy,\\,x^2+3y^2)$ vale $(2,4)$; e as derivadas segundas $2y$, $2x$ e $6y$ valem $2$, $2$ e $6$. O termo de ordem $2$ é $\\tfrac12\\bigl(2h^2+2\\cdot2\\,hk+6k^2\\bigr)=h^2+2hk+3k^2$. Os dois erros comuns são esquecer o fator $\\tfrac12$ e contar o termo misto uma só vez: em $f''(a)\\cdot(v,v)$ ele aparece duas vezes, como $hk$ e como $kh$.",
+  "d": 2,
+  "id": "cap4-ec7c61"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 4.8 das notas",
+  "q": "Seja $f\\colon U\\longrightarrow\\R^n$ de classe $C^{k+1}$, com $n\\ge2$ e $[a,a+v]\\subset U$. Qual afirmação sobre o resto $f(a+v)-p_k(v)$ da fórmula de Taylor é verdadeira?",
+  "o": [
+   "Vale a forma integral; a forma de Lagrange pode falhar.",
+   "Vale a forma de Lagrange; a integral só vale para $n=1$.",
+   "Valem as duas, pois cada coordenada de $f$ é uma função real.",
+   "Nenhuma das duas vale; só há a forma infinitesimal."
+  ],
+  "e": "A integral de um caminho em $\\R^n$ é definida coordenada a coordenada, e a fórmula com resto integral vale para todo $n$. A de Lagrange vale para cada coordenada, mas com um ponto $\\theta_i$ para cada uma, e eles podem não coincidir. Para $k=0$ ela seria o Teorema do Valor Médio como igualdade, que falha para $\\lambda(t)=(\\cos t,\\sen t)$ em $[0,2\\pi]$: $\\lambda(2\\pi)-\\lambda(0)=\\zero$, mas $\\lambda'(t)$ nunca se anula.",
+  "d": 3,
+  "id": "cap4-4f46b8"
  }
 ];
 var POR_TEMA = 4;

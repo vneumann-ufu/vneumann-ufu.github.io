@@ -179,7 +179,7 @@ var BANK = [
    "$\\{(x,y)\\colon x^2+y^2\\le1\\}$.",
    "$\\Q\\times\\R$."
   ],
-  "e": "É a interseção do disco aberto com o complementar da reta $y=0$, que é aberto por ser complementar de um fechado. Nos demais, há pontos não interiores: $(1,0)$ no segundo, $(1,0)$ no terceiro e qualquer ponto no último (toda bola contém pontos com primeira coordenada irracional).",
+  "e": "É a interseção do disco aberto com o complementar da reta $y=0$, que é aberto por ser complementar de um fechado. Nos demais, há pontos não interiores: $(1,0)$ em $\\{x\\gt 0,\\ y\\ge0\\}$ e no disco fechado, e qualquer ponto em $\\Q\\times\\R$ (toda bola contém pontos com primeira coordenada irracional).",
   "d": 1,
   "id": "cap2-4eff4f"
  },
@@ -221,7 +221,7 @@ var BANK = [
    "$\\{0\\}$.",
    "$[1/4,1/2)$."
   ],
-  "e": "$[0,1/2)=(-1,1/2)\\cap X$, interseção de $X$ com um aberto de $\\R$. Nos demais há pontos sem vizinhança relativa contida no conjunto: $1/2$ no segundo, $0$ no terceiro e $1/4$ no último.",
+  "e": "$[0,1/2)=(-1,1/2)\\cap X$, interseção de $X$ com um aberto de $\\R$. Nos demais há pontos sem vizinhança relativa contida no conjunto: $1/2$ em $[0,1/2]$, $0$ em $\\{0\\}$ e $1/4$ em $[1/4,1/2)$.",
   "d": 2,
   "id": "cap2-9a3fda"
  },
@@ -235,7 +235,7 @@ var BANK = [
    "$\\{(1/k,0)\\colon k\\in\\N\\}$.",
    "$\\Q\\times\\{0\\}$."
   ],
-  "e": "É a imagem inversa do fechado $[1,\\infty)$ pela função contínua $(x,y)\\longmapsto xy$. O disco aberto não contém os pontos do círculo; o terceiro não contém $\\zero$; o último não contém os pontos $(t,0)$ com $t$ irracional, que são aderentes a ele.",
+  "e": "É a imagem inversa do fechado $[1,\\infty)$ pela função contínua $(x,y)\\longmapsto xy$. O disco aberto não contém os pontos do círculo; o conjunto dos pontos $(1/k,0)$ não contém $\\zero$; e $\\Q\\times\\{0\\}$ não contém os pontos $(t,0)$ com $t$ irracional, que são aderentes a ele.",
   "d": 1,
   "id": "cap2-d48a88"
  },
@@ -319,7 +319,7 @@ var BANK = [
    "$\\{(x,y)\\colon x^2+y^2\\lt 1\\}$.",
    "$\\{(1/k,0)\\colon k\\in\\N\\}$."
   ],
-  "e": "É fechado (imagem inversa de $\\{1\\}$ por uma função contínua) e limitado ($|x|,|y|\\le1$). A hipérbole é fechada, mas ilimitada; o disco aberto não é fechado; e o último conjunto não contém seu ponto de acumulação $\\zero$.",
+  "e": "É fechado (imagem inversa de $\\{1\\}$ por uma função contínua) e limitado ($|x|,|y|\\le1$). A hipérbole é fechada, mas ilimitada; o disco aberto não é fechado; e o conjunto dos pontos $(1/k,0)$ não contém seu ponto de acumulação $\\zero$.",
   "d": 1,
   "id": "cap2-522717"
  },
@@ -448,6 +448,202 @@ var BANK = [
   "e": "A compacidade de $K$ fornece a subsequência convergente e garante $a\\in K$; a hipótese «$F$ fechado» é usada exatamente para concluir que $a\\in F$.",
   "d": 3,
   "id": "cap2-4c1c60"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2.1 das notas",
+  "q": "Qual é a negação de «$X\\subset\\R^n$ é aberto»?",
+  "o": [
+   "Existe $a\\in X$ tal que, para todo $r\\gt 0$, $B(a;r)$ contém algum ponto fora de $X$.",
+   "Para todo $a\\in X$ e para todo $r\\gt 0$, a bola $B(a;r)$ contém algum ponto fora de $X$.",
+   "Existem $a\\in X$ e $r\\gt 0$ tais que a bola $B(a;r)$ contém algum ponto fora de $X$.",
+   "O complementar de $X$ é aberto, isto é, $X$ é fechado."
+  ],
+  "e": "$X$ é aberto quando, para todo $a\\in X$, existe $r\\gt 0$ com $B(a;r)\\subset X$. Negando: existe um ponto $a\\in X$ para o qual nenhum raio serve. Basta um ponto ruim, e para ele todos os raios falham: o semiplano $\\{x\\in\\R^2\\colon x_2\\ge0\\}$ não é aberto por causa dos pontos com $x_2=0$, embora os outros sejam interiores. Já «existem $a$ e $r$» vale até para a bola aberta $B(\\zero;1)$, com $a=\\zero$ e $r=2$. E não ser aberto não é o mesmo que ser fechado: $[0,1)$ não é uma coisa nem outra.",
+  "d": 2,
+  "id": "cap2-52c980"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2.2 das notas",
+  "q": "Sejam $X\\subset\\R^n$ e $a\\in\\R^n$. Qual condição equivale a $a\\in\\overline X$?",
+  "o": [
+   "Toda bola $B(a;\\varepsilon)$ contém algum ponto de $X$.",
+   "Toda bola $B(a;\\varepsilon)$ contém algum ponto de $X$ diferente de $a$.",
+   "Alguma bola $B(a;\\varepsilon)$ está contida em $X$.",
+   "Toda bola $B(a;\\varepsilon)$ contém pontos de $X$ e pontos de $\\R^n\\setminus X$."
+  ],
+  "e": "Um ponto é aderente a $X$ quando é limite de uma sequência de pontos de $X$, o que equivale a toda bola centrada nele encontrar $X$ (o ponto encontrado pode ser o próprio $a$). Exigir um ponto de $X$ diferente de $a$ define ponto de acumulação: em $X=[1,2)\\cup\\{3\\}$, o ponto $3$ é aderente e não é de acumulação. As outras duas condições definem ponto interior e ponto de fronteira.",
+  "d": 2,
+  "id": "cap2-27544d"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2.2 das notas",
+  "q": "Seja $X=\\{1/k\\colon k\\in\\N\\}\\subset\\R$. Qual afirmação é verdadeira?",
+  "o": [
+   "Todo ponto de $X$ é isolado, e $X'=\\{0\\}$.",
+   "Todo ponto de $X$ é isolado; logo $X'=\\emptyset$.",
+   "$X$ é fechado, pois todos os seus pontos são isolados.",
+   "$X'=X\\cup\\{0\\}$."
+  ],
+  "e": "Para cada $k$, o intervalo de centro $1/k$ e raio $\\tfrac1k-\\tfrac1{k+1}$ só contém o ponto $1/k$ de $X$: todos os pontos de $X$ são isolados. Mas $0$ é ponto de acumulação, pois $1/k\\to0$ e $1/k\\neq0$. Um conjunto discreto pode ter pontos de acumulação fora dele; e, como $0\\notin X$, o conjunto não é fechado.",
+  "d": 2,
+  "id": "cap2-36bd78"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2.2 das notas",
+  "q": "Em $\\R^2$, seja $X=\\{x\\colon0\\lt|x|\\le1\\}\\cup\\{(2,0)\\}$. Qual é a fronteira de $X$?",
+  "o": [
+   "A esfera $S[\\zero;1]$, a origem e o ponto $(2,0)$.",
+   "A esfera $S[\\zero;1]$ e o ponto $(2,0)$, mas não a origem.",
+   "A esfera $S[\\zero;1]$ e a origem, mas não o ponto $(2,0)$.",
+   "Apenas a esfera $S[\\zero;1]$, sem a origem e sem o ponto $(2,0)$."
+  ],
+  "e": "$\\inte X=\\{x\\colon0\\lt|x|\\lt1\\}$ e $\\overline X=B[\\zero;1]\\cup\\{(2,0)\\}$; logo $\\fr X=\\overline X\\setminus\\inte X$ é formada pela origem, pela esfera e pelo ponto $(2,0)$. A origem não está em $X$, mas toda bola centrada nela contém pontos de $X$; o ponto $(2,0)$ está em $X$, mas é isolado, e toda bola centrada nele contém pontos fora de $X$. São os dois pontos que costumam ser esquecidos.",
+  "d": 3,
+  "id": "cap2-3e8e11"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2.1 das notas",
+  "q": "O segmento $X=(0,1)\\times\\{0\\}\\subset\\R^2$ é:",
+  "o": [
+   "nem aberto nem fechado em $\\R^2$.",
+   "aberto em $\\R^2$, pois $(0,1)$ é aberto em $\\R$.",
+   "fechado em $\\R^2$, pois $\\{0\\}$ é fechado em $\\R$.",
+   "aberto e fechado em $\\R^2$."
+  ],
+  "e": "Toda bola centrada em $(t,0)$ contém pontos com segunda coordenada não nula, logo nenhum ponto de $X$ é interior: $X$ não é aberto. E $(1/k,0)\\to(0,0)\\notin X$, logo $X$ não é fechado. Ser aberto depende do espaço ambiente: $(0,1)$ é aberto em $\\R$, mas a sua cópia dentro de $\\R^2$ não é aberta em $\\R^2$.",
+  "d": 1,
+  "id": "cap2-2873cd"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2.2 das notas",
+  "q": "Para quaisquer $X,Y\\subset\\R^n$, qual afirmação sobre fechos é verdadeira?",
+  "o": [
+   "$\\overline{X\\cup Y}=\\overline X\\cup\\overline Y$, e $\\overline{X\\cap Y}\\subset\\overline X\\cap\\overline Y$, podendo esta inclusão ser estrita.",
+   "$\\overline{X\\cup Y}=\\overline X\\cup\\overline Y$ e $\\overline{X\\cap Y}=\\overline X\\cap\\overline Y$.",
+   "$\\overline{X\\cap Y}=\\overline X\\cap\\overline Y$, e $\\overline X\\cup\\overline Y\\subset\\overline{X\\cup Y}$, podendo esta inclusão ser estrita.",
+   "$\\overline X\\cap\\overline Y\\subset\\overline{X\\cap Y}$, podendo esta inclusão ser estrita."
+  ],
+  "e": "Uma sequência em $X\\cup Y$ tem infinitos termos em $X$ ou infinitos termos em $Y$; por isso o fecho da reunião é a reunião dos fechos. Para a interseção só vale uma inclusão: com $X=(0,1)$ e $Y=(1,2)$ em $\\R$, $X\\cap Y=\\emptyset$, mas $\\overline X\\cap\\overline Y=\\{1\\}$. O ponto $1$ é aderente aos dois conjuntos, por sequências diferentes.",
+  "d": 3,
+  "id": "cap2-8ba310"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2.3 das notas",
+  "q": "Seja $X=[0,1)\\cup\\{2\\}\\subset\\R$. O conjunto $A=[0,1)$ é:",
+  "o": [
+   "aberto e fechado em $X$, embora não seja aberto nem fechado em $\\R$.",
+   "aberto em $X$, mas não fechado em $X$, pois $1$ é aderente a $A$ e não pertence a $A$.",
+   "fechado em $X$, mas não aberto em $X$, pois $0$ não é ponto interior de $A$.",
+   "nem aberto nem fechado em $X$."
+  ],
+  "e": "$A=(-1,\\tfrac32)\\cap X$ é a interseção de $X$ com um aberto de $\\R$, e $A=[0,1]\\cap X$ é a interseção de $X$ com um fechado de $\\R$. O ponto $1$ é aderente a $A$, mas não pertence a $X$: para ser fechado em $X$ só contam os limites que estão em $X$. E em torno de $0$ só contam os pontos de $X$: $B(0;r)\\cap X\\subset A$ para todo $r\\le1$.",
+  "d": 3,
+  "id": "cap2-38705b"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 2.4 das notas",
+  "q": "Qual afirmação equivale a «$K\\subset\\R^n$ é compacto»?",
+  "o": [
+   "Toda cobertura aberta de $K$ possui subcobertura finita.",
+   "Existe uma cobertura aberta finita de $K$.",
+   "Toda cobertura de $K$, por conjuntos quaisquer, possui subcobertura finita.",
+   "Toda cobertura aberta de $K$ é formada por um número finito de abertos."
+  ],
+  "e": "É o Teorema de Borel–Lebesgue. A palavra «toda» é essencial: qualquer conjunto tem alguma cobertura aberta finita, por exemplo a formada só por $\\R^n$. E a cobertura precisa ser aberta: os conjuntos $\\{x\\}$, com $x\\in[0,1]$, cobrem o compacto $[0,1]$, e nenhuma quantidade finita deles o cobre.",
+  "d": 2,
+  "id": "cap2-a7142b"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 2.4 das notas",
+  "q": "Seja $K=\\{(1/k,1/l)\\colon k,l\\in\\N\\}\\subset\\R^2$. Então:",
+  "o": [
+   "$K$ é limitado, mas não é fechado; logo não é compacto.",
+   "$K$ é compacto, pois é limitado e todos os seus pontos são isolados.",
+   "$K$ não é compacto, mas $K\\cup\\{(0,0)\\}$ é.",
+   "$K$ é fechado, mas não é limitado; logo não é compacto."
+  ],
+  "e": "$K\\subset[0,1]\\times[0,1]$ é limitado. Não é fechado: $(1/k,1)\\to(0,1)$, e $(0,1)\\notin K$. Acrescentar a origem não basta, pois todos os pontos $(0,1/l)$ e $(1/k,0)$ também são limites de pontos de $K$. E ter só pontos isolados não torna um conjunto fechado.",
+  "d": 3,
+  "id": "cap2-61f823"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 2.4 das notas",
+  "q": "Qual afirmação sobre conjuntos compactos de $\\R^n$ é verdadeira?",
+  "o": [
+   "A reunião de infinitos compactos pode não ser compacta.",
+   "A reunião de qualquer família de compactos é compacta.",
+   "Todo subconjunto limitado de um conjunto compacto é compacto.",
+   "A interseção de dois compactos pode não ser compacta."
+  ],
+  "e": "Cada $[-k,k]$ é compacto e a reunião deles é $\\R$; cada $\\{1/k\\}$ é compacto e a reunião deles não é fechada. Só a reunião de um número finito de compactos é sempre compacta. A interseção de compactos é sempre compacta, e só os subconjuntos fechados de um compacto são compactos: $(0,1)\\subset[0,1]$ é limitado e não é compacto.",
+  "d": 1,
+  "id": "cap2-175430"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 2.5 das notas",
+  "q": "Sejam $a\\in\\R^n$ e $X\\subset\\R^n$ não vazio. Qual afirmação sobre a distância $d(a,X)$ é verdadeira?",
+  "o": [
+   "Se $X$ é fechado, existe $x_0\\in X$ com $|x_0-a|=d(a,X)$.",
+   "Existe sempre $x_0\\in X$ com $|x_0-a|=d(a,X)$, pela definição de ínfimo.",
+   "Se $X$ é fechado, existe um único $x_0\\in X$ com $|x_0-a|=d(a,X)$.",
+   "Se $X$ é limitado, existe $x_0\\in X$ com $|x_0-a|=d(a,X)$."
+  ],
+  "e": "Uma sequência $x_k\\in X$ com $|x_k-a|\\to d(a,X)$ é limitada; uma subsequência converge, e o limite está em $X$ porque $X$ é fechado. Sem «fechado» o ínfimo pode não ser atingido: em $\\R$, $d\\bigl(0,(1,2)\\bigr)=1$, e nenhum ponto do conjunto limitado $(1,2)$ dista $1$ de $0$. A unicidade falha para $a=\\zero$ e $X=S[\\zero;1]$: todos os pontos da esfera realizam a distância.",
+  "d": 3,
+  "id": "cap2-76205d"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 2.5 das notas",
+  "q": "Em $\\R^2$, quanto vale $d(X,Y)$ para $X=B[\\zero;1]$ e $Y=B[(5,0);2]$?",
+  "o": [
+   "$2$.",
+   "$5$.",
+   "$3$.",
+   "$4$."
+  ],
+  "e": "Se $x\\in X$ e $y\\in Y$, então $|x-y|\\ge|(5,0)|-|x|-|y-(5,0)|\\ge5-1-2=2$, e os pontos $(1,0)\\in X$ e $(3,0)\\in Y$ estão à distância $2$. O valor $5$ é a distância entre os centros; é preciso descontar os dois raios.",
+  "d": 1,
+  "id": "cap2-1bc11e"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 2.5 das notas",
+  "q": "Sejam $X\\subset\\R^n$ não vazio e $a\\in\\R^n$. A igualdade $d(a,X)=0$ equivale a:",
+  "o": [
+   "$a\\in\\overline X$.",
+   "$a\\in X$.",
+   "$a\\in X'$.",
+   "$a\\in\\fr X$."
+  ],
+  "e": "$d(a,X)=0$ significa que, para todo $\\varepsilon\\gt 0$, existe $x\\in X$ com $|x-a|\\lt\\varepsilon$, isto é, que $a$ é aderente a $X$. Não é preciso que $a$ pertença a $X$: $d\\bigl(1,(0,1)\\bigr)=0$. E $a$ pode ser um ponto isolado de $X$, caso em que $a\\notin X'$, ou um ponto interior de $X$, caso em que $a\\notin\\fr X$.",
+  "d": 2,
+  "id": "cap2-db2965"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 2.4 das notas",
+  "q": "Seja $(C_\\lambda)_{\\lambda\\in L}$ uma cobertura de $X\\subset\\R^n$. O número $\\delta\\gt 0$ é um número de Lebesgue dessa cobertura quando:",
+  "o": [
+   "todo $Y\\subset X$ não vazio com $\\diam Y\\lt\\delta$ está contido em algum $C_\\lambda$.",
+   "existe $\\lambda$ tal que todo $Y\\subset X$ não vazio com $\\diam Y\\lt\\delta$ está contido em $C_\\lambda$.",
+   "todo $C_\\lambda$ tem diâmetro menor que $\\delta$.",
+   "todo $Y\\subset X$ contido em algum $C_\\lambda$ tem $\\diam Y\\lt\\delta$."
+  ],
+  "e": "Conjuntos pequenos cabem inteiros em um só elemento da cobertura; o índice $\\lambda$ depende de $Y$, e $\\delta$ não. Se um mesmo $C_\\lambda$ servisse para todos os conjuntos pequenos, ele conteria cada ponto de $X$, isto é, $X\\subset C_\\lambda$: a cobertura de $[0,1]$ por $(-1,\\tfrac23)$ e $(\\tfrac13,2)$ tem $\\tfrac13$ como número de Lebesgue, e nenhum dos dois abertos contém $[0,1]$. As outras duas alternativas falam do tamanho dos $C_\\lambda$, que não tem relação com $\\delta$.",
+  "d": 3,
+  "id": "cap2-da4b14"
  }
 ];
 var POR_TEMA = 4;

@@ -305,7 +305,7 @@ var BANK = [
    "Existe $\\varepsilon\\gt 0$ tal que $\\|x_k-a\\|\\ge\\varepsilon$ para todo $k\\in\\N$.",
    "Para todo $\\varepsilon\\gt 0$ e todo $k_0\\in\\N$, existe $k\\gt k_0$ com $\\|x_k-a\\|\\ge\\varepsilon$."
   ],
-  "e": "Ao negar, cada «para todo» vira «existe», cada «existe» vira «para todo», e nega-se a desigualdade final. A terceira opção diz mais do que a negação: $x_k=((-1)^k,0)$ não converge para $(1,0)$, embora metade de seus termos seja igual a $(1,0)$.",
+  "e": "Ao negar, cada «para todo» vira «existe», cada «existe» vira «para todo», e nega-se a desigualdade final. Exigir $\\|x_k-a\\|\\ge\\varepsilon$ para todo $k\\in\\N$ é dizer mais do que a negação: $x_k=((-1)^k,0)$ não converge para $(1,0)$, embora metade de seus termos seja igual a $(1,0)$.",
   "d": 2,
   "id": "cap1-dc08fc"
  },
@@ -445,7 +445,7 @@ var BANK = [
    "Existe $c\\ge0$ com $|\\varphi(x,y)|\\le c\\,(|x|+|y|)$ para quaisquer $x,y$.",
    "$\\varphi(x,y)=\\varphi(y,x)$ quando $m=p$."
   ],
-  "e": "É a estimativa da Seção 1.6. Como $\\varphi(tx,ty)=t^2\\varphi(x,y)$, uma aplicação bilinear não nula não é linear nem satisfaz a terceira estimativa; e o determinante de matrizes $2\\times2$, visto nas duas colunas, não é simétrico.",
+  "e": "É a estimativa da Seção 1.6. Como $\\varphi(tx,ty)=t^2\\varphi(x,y)$, uma aplicação bilinear não nula não é linear nem satisfaz a estimativa com $c\\,(|x|+|y|)$; e o determinante de matrizes $2\\times2$, visto nas duas colunas, não é simétrico.",
   "d": 3,
   "id": "cap1-5c50e0"
  },
@@ -459,7 +459,7 @@ var BANK = [
    "$\\|x\\|_1=\\|x\\|_2$ para todo $x$.",
    "As bolas das duas normas são os mesmos conjuntos."
   ],
-  "e": "As constantes não dependem de $x$. Na segunda opção a ordem dos quantificadores está trocada, e a afirmação vale para quaisquer duas normas, sem dizer nada. As bolas não precisam coincidir: cada bola de uma contém uma bola da outra.",
+  "e": "As constantes não dependem de $x$. Em «para todo $x$ existem $a,b\\gt 0$» a ordem dos quantificadores está trocada, e a afirmação vale para quaisquer duas normas, sem dizer nada. As bolas não precisam coincidir: cada bola de uma contém uma bola da outra.",
   "d": 2,
   "id": "cap1-676feb"
  },
@@ -518,6 +518,146 @@ var BANK = [
   "e": "$|BAx|\\le|B|\\,|Ax|\\le|B|\\,|A|\\,|x|$. Pode ser estrita: se $A(x_1,x_2)=(x_1,0)$ e $B(x_1,x_2)=(0,x_2)$, então $BA=0$ e $|A|=|B|=1$.",
   "d": 2,
   "id": "cap1-2e1e26"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Fixada uma norma $\\|\\cdot\\|$ em $\\R^n$, qual é a negação de «$X\\subset\\R^n$ é limitado»?",
+  "o": [
+   "Para todo $c\\gt 0$ existe $x\\in X$ com $\\|x\\|\\gt c$.",
+   "Existe $c\\gt 0$ tal que $\\|x\\|\\gt c$ para todo $x\\in X$.",
+   "Existe $x\\in X$ tal que $\\|x\\|\\gt c$ para todo $c\\gt 0$.",
+   "Para todo $x\\in X$ existe $c\\gt 0$ com $\\|x\\|\\gt c$."
+  ],
+  "e": "$X$ é limitado quando existe $c\\gt 0$ tal que $\\|x\\|\\le c$ para todo $x\\in X$. Negando: para todo $c\\gt 0$ existe $x\\in X$, que depende de $c$, com $\\|x\\|\\gt c$. Com os quantificadores em outra ordem a afirmação muda: «existe $c$ tal que $\\|x\\|\\gt c$ para todo $x\\in X$» vale para a esfera $S[\\zero;1]$, que é limitada, com $c=1/2$; e nenhum ponto tem norma maior que todos os números $c$.",
+  "d": 2,
+  "id": "cap1-7ab478"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.2 das notas",
+  "q": "Para $x,y\\in\\R^2$, qual das expressões abaixo define um produto interno em $\\R^2$?",
+  "o": [
+   "$2x_1y_1+x_1y_2+x_2y_1+x_2y_2$.",
+   "$x_1y_1+2x_1y_2+2x_2y_1+x_2y_2$.",
+   "$x_1y_1+x_1y_2+x_2y_1+x_2y_2$.",
+   "$2x_1y_1+x_1y_2-x_2y_1+x_2y_2$."
+  ],
+  "e": "As quatro são lineares em cada variável; o que decide são a simetria (P1) e a positividade (P3). Em $2x_1y_1+x_1y_2+x_2y_1+x_2y_2$, pondo $y=x$ obtemos $2x_1^2+2x_1x_2+x_2^2=x_1^2+(x_1+x_2)^2$, que é positivo se $x\\neq\\zero$. Com os coeficientes $1,2,2,1$, pondo $y=x$ obtemos $x_1^2+4x_1x_2+x_2^2$, que vale $-2$ em $x=(1,-1)$; com todos os coeficientes iguais a $1$ obtemos $(x_1+x_2)^2$, que se anula em $x=(1,-1)$; e a expressão com o termo $-x_2y_1$ não é simétrica: vale $1$ em $(e_1,e_2)$ e $-1$ em $(e_2,e_1)$.",
+  "d": 3,
+  "id": "cap1-6ada37"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.2 das notas",
+  "q": "Para $x,y\\in\\R^n$, com a norma euclidiana, $|x+y|^2-|x-y|^2$ é igual a:",
+  "o": [
+   "$4\\langle x,y\\rangle$.",
+   "$2\\langle x,y\\rangle$.",
+   "$2|x|^2+2|y|^2$.",
+   "$4|x|\\,|y|$."
+  ],
+  "e": "Pela expansão $|x\\pm y|^2=|x|^2\\pm2\\langle x,y\\rangle+|y|^2$, a diferença é $4\\langle x,y\\rangle$: é a identidade de polarização, que recupera o produto interno a partir da norma. Quem vale $2|x|^2+2|y|^2$ é a soma $|x+y|^2+|x-y|^2$ (lei do paralelogramo).",
+  "d": 2,
+  "id": "cap1-f06826"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 1.4 das notas",
+  "q": "Em $\\R^2$, seja $x_k=(0,0)$ se $k$ é ímpar e $x_k=(k,0)$ se $k$ é par. Então a sequência $(x_k)$:",
+  "o": [
+   "tem um único valor de aderência, $(0,0)$, e não converge.",
+   "converge para $(0,0)$, pois tem um único valor de aderência.",
+   "não tem valor de aderência, pois não é limitada.",
+   "tem exatamente dois valores de aderência."
+  ],
+  "e": "A subsequência dos índices ímpares é constante igual a $(0,0)$. Qualquer outra subsequência convergente é limitada, logo tem só um número finito de termos de índice par, e também converge para $(0,0)$. Mas a sequência não converge, porque não é limitada. Um único valor de aderência só garante a convergência de sequências limitadas: é na hipótese «limitada» que entra o Teorema de Bolzano–Weierstrass.",
+  "d": 3,
+  "id": "cap1-ed772a"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 1.4 das notas",
+  "q": "Qual das afirmações abaixo é a definição de «$x_k\\to a$» em $\\R^n$?",
+  "o": [
+   "Para todo $\\varepsilon\\gt 0$ existe $k_0\\in\\N$ tal que $\\|x_k-a\\|\\lt\\varepsilon$ para todo $k\\gt k_0$.",
+   "Existe $k_0\\in\\N$ tal que, para todo $\\varepsilon\\gt 0$, $\\|x_k-a\\|\\lt\\varepsilon$ para todo $k\\gt k_0$.",
+   "Para todo $\\varepsilon\\gt 0$ e todo $k_0\\in\\N$, existe $k\\gt k_0$ com $\\|x_k-a\\|\\lt\\varepsilon$.",
+   "Para todo $\\varepsilon\\gt 0$ existe $k\\in\\N$ com $\\|x_k-a\\|\\lt\\varepsilon$."
+  ],
+  "e": "O índice $k_0$ é escolhido depois de $\\varepsilon$ e depende dele. Se $k_0$ viesse antes, servindo para todo $\\varepsilon$, teríamos $x_k=a$ para todo $k\\gt k_0$: só as sequências constantes a partir de certo índice. E pedir apenas que, depois de cada $k_0$, exista algum termo perto de $a$ diz que $a$ é valor de aderência, não que é o limite: isso vale para $x_k=((-1)^k,0)$ e $a=(1,0)$.",
+  "d": 2,
+  "id": "cap1-3e1664"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 1.4 das notas",
+  "q": "Seja $(x_k)$ uma sequência em $\\R^n$. Qual das condições abaixo garante que $(x_k)$ converge?",
+  "o": [
+   "$|x_{k+1}-x_k|\\le1/k^2$ para todo $k$.",
+   "$|x_{k+1}-x_k|\\le1/k$ para todo $k$.",
+   "$|x_{k+1}-x_k|\\to0$.",
+   "$(x_k)$ é limitada e $|x_{k+1}-x_k|\\to0$."
+  ],
+  "e": "Se $|x_{k+1}-x_k|\\le1/k^2$, então, para $l\\gt k$, $|x_l-x_k|\\le\\sum_{j\\ge k}1/j^2$, que tende a $0$ porque a série $\\sum1/j^2$ converge: a sequência é de Cauchy e, pela completude de $\\R^n$, converge. Com $1/k$ no lugar de $1/k^2$ o argumento falha: em $\\R$, $x_k=1+\\tfrac12+\\dots+\\tfrac1k$ tem $x_{k+1}-x_k=\\tfrac1{k+1}$ e não converge. E $x_k=\\sen\\sqrt k$ é limitada, tem $|x_{k+1}-x_k|\\le\\sqrt{k+1}-\\sqrt k\\to0$ e não converge.",
+  "d": 3,
+  "id": "cap1-1d75dd"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 1.4 das notas",
+  "q": "Qual é o limite de $x_k=\\bigl(k-\\sqrt{k^2+k},\\ e^{-k}\\bigr)$ em $\\R^2$?",
+  "o": [
+   "$(-1/2,\\,0)$.",
+   "$(0,0)$.",
+   "$(1/2,\\,0)$.",
+   "Não existe, pois a primeira coordenada é uma diferença de duas parcelas que tendem a infinito."
+  ],
+  "e": "Coordenada a coordenada: $k-\\sqrt{k^2+k}=\\dfrac{k^2-(k^2+k)}{k+\\sqrt{k^2+k}}=\\dfrac{-1}{1+\\sqrt{1+1/k}}\\to-\\dfrac12$, e $e^{-k}\\to0$. Uma diferença de duas parcelas que tendem a infinito pode ter limite; é preciso fazer a conta.",
+  "d": 2,
+  "id": "cap1-e3d959"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 1.6 das notas",
+  "q": "Seja $A\\in\\Lin(\\R^2)$, $A(x_1,x_2)=(x_1+x_2,\\,0)$. Com a norma euclidiana, quanto vale $|A|$?",
+  "o": [
+   "$\\sqrt2$.",
+   "$1$.",
+   "$2$.",
+   "$0$, pois $\\det A=0$."
+  ],
+  "e": "Por Cauchy–Schwarz, $|Ax|=|x_1+x_2|\\le\\sqrt2\\,|x|$, logo $|A|\\le\\sqrt2$; e o vetor unitário $u=(1,1)/\\sqrt2$ tem $|Au|=\\sqrt2$, logo $|A|\\ge\\sqrt2$. O valor $1$ é o que se obtém testando só $e_1$ e $e_2$: o supremo é sobre todos os vetores de norma no máximo $1$, não só os da base.",
+  "d": 2,
+  "id": "cap1-468200"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 1.6 das notas",
+  "q": "Seja $A\\in\\GL(\\R^n)$. Qual afirmação é sempre verdadeira?",
+  "o": [
+   "$|A^{-1}|\\ge1/|A|$, e a desigualdade pode ser estrita.",
+   "$|A^{-1}|=1/|A|$.",
+   "$|A^{-1}|\\le1/|A|$, e a desigualdade pode ser estrita.",
+   "$|A|\\ge1$."
+  ],
+  "e": "De $I=A^{-1}A$ e de $|BA|\\le|B|\\,|A|$ vem $1=|I|\\le|A^{-1}|\\,|A|$. A desigualdade pode ser estrita: para $A(x_1,x_2)=(2x_1,x_2)$ temos $|A|=2$ e $|A^{-1}|=1\\gt 1/2$, pois $A^{-1}(x_1,x_2)=(x_1/2,x_2)$ não encolhe o vetor $e_2$. E $A=\\tfrac12I$ é invertível, com $|A|=\\tfrac12$.",
+  "d": 3,
+  "id": "cap1-a01e37"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 1.5 das notas",
+  "q": "Sejam $\\|\\cdot\\|_1$ e $\\|\\cdot\\|_2$ normas em $\\R^n$ e $a\\gt 0$ tal que $\\|x\\|_1\\le a\\|x\\|_2$ para todo $x$. Qual afirmação sobre as bolas fechadas dessas normas vale necessariamente?",
+  "o": [
+   "$B_2[\\zero;1]\\subset B_1[\\zero;a]$.",
+   "$B_1[\\zero;1]\\subset B_2[\\zero;a]$.",
+   "$B_1[\\zero;a]\\subset B_2[\\zero;1]$.",
+   "$B_1[\\zero;1]=B_2[\\zero;1]$ quando $a=1$."
+  ],
+  "e": "Se $\\|x\\|_2\\le1$, então $\\|x\\|_1\\le a\\|x\\|_2\\le a$: a norma menor tem a bola maior. As outras podem falhar: com $\\|\\cdot\\|_1=|\\cdot|_M$, $\\|\\cdot\\|_2=|\\cdot|_S$ e $a=1$ (pois $|x|_M\\le|x|_S$), o ponto $(1,1)$ de $\\R^2$ está em $B_M[\\zero;1]$ e não está em $B_S[\\zero;1]$.",
+  "d": 3,
+  "id": "cap1-173f26"
  }
 ];
 var POR_TEMA = 4;

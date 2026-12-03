@@ -221,7 +221,7 @@ var BANK = [
    "$f(\\R^n)$.",
    "$f(B(\\zero;1))$."
   ],
-  "e": "É a imagem inversa do fechado $\\{0\\}$. O segundo é aberto (e pode não ser fechado). A imagem de um fechado pode não ser fechada: $\\arctan(\\R)=(-\\pi/2,\\pi/2)$, e $f(x)=|x|^2$ leva a bola aberta em $[0,1)$.",
+  "e": "É a imagem inversa do fechado $\\{0\\}$. Já $\\{x\\colon f(x)\\gt 0\\}$ é aberto (e pode não ser fechado). A imagem de um fechado pode não ser fechada: $\\arctan(\\R)=(-\\pi/2,\\pi/2)$, e $f(x)=|x|^2$ leva a bola aberta em $[0,1)$.",
   "d": 1,
   "id": "cap3-0f1e8b"
  },
@@ -487,9 +487,219 @@ var BANK = [
    "$A=X$ e $B=\\emptyset$.",
    "Não existe: $X$ é conexo."
   ],
-  "e": "$A$ e $B$ são abertos em $X$ (interseções de $X$ com semiplanos abertos), disjuntos e não vazios. Na segunda opção, $A$ não é aberto em $X$: o ponto $(1,1)\\in A$ é limite de pontos de $B$.",
+  "e": "$A$ e $B$ são abertos em $X$ (interseções de $X$ com semiplanos abertos), disjuntos e não vazios. Com $A=\\{(x,y)\\in X\\colon x\\ge1\\}$ e $B=\\{(x,y)\\in X\\colon x\\lt 1\\}$ não há cisão, pois esse $A$ não é aberto em $X$: o ponto $(1,1)\\in A$ é limite de pontos de $B$.",
   "d": 2,
   "id": "cap3-c34880"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 3.1 das notas",
+  "q": "Na definição de $\\lim_{x\\to a}f(x)=b$, para $f\\colon X\\longrightarrow\\R^n$, exige-se que $a$ seja ponto de acumulação de $X$. Por quê?",
+  "o": [
+   "Porque, sem isso, todo $b\\in\\R^n$ satisfaria a definição.",
+   "Porque $f$ precisa estar definida em $a$ para que o limite faça sentido.",
+   "Porque o limite, quando existe, tem de ser igual ao valor $f(a)$.",
+   "Porque a definição só faz sentido quando o domínio $X$ é aberto."
+  ],
+  "e": "Se $a\\notin X'$, existe $\\delta\\gt 0$ tal que nenhum $x\\in X$ satisfaz $0\\lt|x-a|\\lt\\delta$; a implicação da definição fica sem pontos a testar e vale para qualquer $b$: o limite não seria único. Já o ponto $a$ pode nem pertencer a $X$ e, se pertencer, o valor $f(a)$ não interfere: só entram os pontos $x\\neq a$.",
+  "d": 2,
+  "id": "cap3-1fc337"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 3.1 das notas",
+  "q": "Seja $f(x,y)=\\dfrac{x^2-y^2}{x^2+y^2}$ em $\\R^2\\setminus\\{\\zero\\}$, e considere os limites iterados $L_1=\\lim_{x\\to0}\\bigl(\\lim_{y\\to0}f(x,y)\\bigr)$ e $L_2=\\lim_{y\\to0}\\bigl(\\lim_{x\\to0}f(x,y)\\bigr)$. Então:",
+  "o": [
+   "$L_1=1$, $L_2=-1$, e o limite de $f$ em $\\zero$ não existe.",
+   "$L_1=L_2=0$, e o limite de $f$ em $\\zero$ é $0$.",
+   "$L_1=1$, $L_2=-1$, e o limite de $f$ em $\\zero$ é $0$, a média dos dois.",
+   "$L_1$ e $L_2$ não existem, pois o limite de $f$ em $\\zero$ não existe."
+  ],
+  "e": "Para $x\\neq0$ fixado, $\\lim_{y\\to0}f(x,y)=x^2/x^2=1$; para $y\\neq0$ fixado, $\\lim_{x\\to0}f(x,y)=-y^2/y^2=-1$. Como $f(1/k,0)=1$ e $f(0,1/k)=-1$, há duas sequências tendendo a $\\zero$ cujas imagens têm limites diferentes, e o limite não existe. Os limites iterados olham uma variável de cada vez; a existência deles não diz nada sobre o limite em $\\R^2$.",
+  "d": 2,
+  "id": "cap3-85c234"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 3.2 das notas",
+  "q": "O conjunto $X=\\{(x,y)\\in\\R^2\\colon0\\lt x\\le y\\}$ é:",
+  "o": [
+   "nem aberto nem fechado em $\\R^2$.",
+   "fechado, pois é definido por desigualdades entre funções contínuas.",
+   "aberto, pois a desigualdade $0\\lt x$ é estrita.",
+   "aberto e fechado."
+  ],
+  "e": "Não é aberto: $(1,1)\\in X$, e os pontos $(1,1-\\tfrac1k)$, que não estão em $X$, convergem para $(1,1)$. Não é fechado: os pontos $(\\tfrac1k,1)\\in X$ convergem para $(0,1)\\notin X$. Desigualdades estritas entre funções contínuas definem abertos, e as não estritas definem fechados; aqui há uma de cada tipo, e a interseção de um aberto com um fechado pode não ser uma coisa nem outra.",
+  "d": 2,
+  "id": "cap3-629b66"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 3.3 das notas",
+  "q": "A afirmação «toda função contínua $f\\colon X\\longrightarrow\\R$ é uniformemente contínua» é falsa. Em que frase a «demonstração» abaixo falha? (1) Seja $\\varepsilon\\gt 0$. (2) Para cada $a\\in X$ existe $\\delta_a\\gt 0$ tal que $|x-a|\\lt\\delta_a$ implica $|f(x)-f(a)|\\lt\\varepsilon$. (3) Seja $\\delta=\\min\\{\\delta_a\\colon a\\in X\\}$; então $\\delta\\gt 0$. (4) Se $|x-y|\\lt\\delta$, então $|x-y|\\lt\\delta_y$, logo $|f(x)-f(y)|\\lt\\varepsilon$.",
+  "o": [
+   "Na frase (3): o mínimo pode não existir, e o ínfimo dos $\\delta_a$ pode ser $0$.",
+   "Na frase (2): a continuidade em $a$ não garante a existência de $\\delta_a\\gt 0$.",
+   "Na frase (4): de $|x-y|\\lt\\delta_y$ não se conclui que $|f(x)-f(y)|\\lt\\varepsilon$.",
+   "Na frase (1): o número $\\varepsilon$ deveria ser escolhido depois dos pontos $a\\in X$."
+  ],
+  "e": "A frase (2) é a definição de continuidade em cada ponto, e a frase (4) estaria correta se $\\delta$ fosse positivo e menor ou igual a todos os $\\delta_a$. O erro é a frase (3): para $f(t)=1/t$ em $(0,1)$, os $\\delta_a$ que servem tendem a $0$ quando $a\\to0$, e não há um $\\delta\\gt 0$ comum. Quando $X$ é compacto, um $\\delta$ comum existe, mas a demonstração é outra: passa-se a uma subsequência convergente.",
+  "d": 3,
+  "id": "cap3-7a3c6d"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 3.2 das notas",
+  "q": "Seja $f\\colon\\R^m\\longrightarrow\\R^n$ contínua. Qual afirmação é sempre verdadeira?",
+  "o": [
+   "A imagem inversa de um fechado é fechada.",
+   "A imagem inversa de um compacto é compacta.",
+   "A imagem de um aberto é aberta.",
+   "A imagem de um fechado é fechada."
+  ],
+  "e": "A continuidade se traduz em imagens inversas: $f^{-1}(F)$ é fechado para todo fechado $F$. Mas a imagem inversa de um limitado pode ser ilimitada: se $f$ é constante, a imagem inversa do compacto $\\{f(\\zero)\\}$ é $\\R^m$. Para imagens diretas, com $m=n=1$: $x\\longmapsto x^2$ leva o aberto $(-1,1)$ em $[0,1)$, e $x\\longmapsto e^x$ leva o fechado $\\R$ em $(0,\\infty)$.",
+  "d": 2,
+  "id": "cap3-6d3655"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 3.2 das notas",
+  "q": "Seja $f\\colon\\Z\\longrightarrow\\R$ uma função qualquer, com $\\Z\\subset\\R$. Então $f$:",
+  "o": [
+   "é contínua, pois todo ponto de $\\Z$ é isolado.",
+   "só é contínua se for constante.",
+   "pode ser descontínua em algum ponto, se os valores oscilarem.",
+   "é contínua somente se existir $\\lim_{k\\to\\infty}f(k)$."
+  ],
+  "e": "Dado $a\\in\\Z$, com $\\delta=\\tfrac12$ o único $x\\in\\Z$ com $|x-a|\\lt\\delta$ é o próprio $a$, e $|f(a)-f(a)|=0\\lt\\varepsilon$ para qualquer $\\varepsilon$. Num ponto isolado do domínio toda função é contínua: a continuidade só compara $f(a)$ com os valores de $f$ nos pontos do domínio próximos de $a$.",
+  "d": 2,
+  "id": "cap3-ef785e"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 3.4 das notas",
+  "q": "A função $g\\colon\\R\\longrightarrow\\R$, $g(x)=\\dfrac1{1+x^2}$, é contínua. Então $g$:",
+  "o": [
+   "é limitada e atinge o máximo, mas não atinge o ínfimo.",
+   "atinge o máximo e o mínimo, pois é contínua e limitada.",
+   "não atinge o máximo nem o mínimo, pois $\\R$ não é compacto.",
+   "não é limitada, pois $\\R$ não é limitado."
+  ],
+  "e": "$0\\lt g(x)\\le1=g(0)$, e $g(x)\\to0$ quando $|x|\\to\\infty$: o ínfimo é $0$ e não é atingido. O Teorema de Weierstrass pede domínio compacto; ser contínua e limitada não basta para ter mínimo. E a falta de compacidade permite que o máximo ou o mínimo falhem, mas não obriga: aqui o máximo existe.",
+  "d": 2,
+  "id": "cap3-0f3a2d"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 3.4 das notas",
+  "q": "Qual hipótese sobre $X\\subset\\R^m$ garante que toda função contínua $f\\colon X\\longrightarrow\\R$ é uniformemente contínua?",
+  "o": [
+   "$X$ compacto.",
+   "$X$ limitado.",
+   "$X$ fechado.",
+   "$X$ conexo."
+  ],
+  "e": "Em compactos, contínua implica uniformemente contínua. Cada uma das outras hipóteses é insuficiente: $1/t$ em $(0,1)$, que é limitado e conexo, e $t^2$ em $\\R$, que é fechado e conexo, são contínuas e não são uniformemente contínuas.",
+  "d": 1,
+  "id": "cap3-2190cd"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 3.4 das notas",
+  "q": "Sejam $K\\subset\\R^n$ compacto e não vazio e $f\\colon K\\longrightarrow K$ tal que $|f(x)-f(y)|\\lt|x-y|$ sempre que $x\\neq y$. Então:",
+  "o": [
+   "$f$ tem exatamente um ponto fixo.",
+   "$f$ pode não ter ponto fixo.",
+   "$f$ tem ponto fixo, mas pode ter mais de um.",
+   "existe $\\lambda\\lt 1$ com $|f(x)-f(y)|\\le\\lambda|x-y|$ para quaisquer $x,y\\in K$."
+  ],
+  "e": "$f$ é lipschitziana, logo contínua, e $x\\longmapsto|f(x)-x|$ atinge o mínimo num ponto $x_0$ do compacto $K$. Se fosse $f(x_0)\\neq x_0$, teríamos $|f(f(x_0))-f(x_0)|\\lt|f(x_0)-x_0|$, contra a minimalidade; logo $f(x_0)=x_0$. Dois pontos fixos distintos dariam $|x-y|=|f(x)-f(y)|\\lt|x-y|$. Mas $f$ não precisa ser uma contração: em $K=[0,1]$, $f(x)=x-x^2/2$ satisfaz a hipótese, e o quociente $|f(x)-f(0)|/|x-0|=1-x/2$ fica arbitrariamente perto de $1$.",
+  "d": 3,
+  "id": "cap3-a0d28f"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 3.4 das notas",
+  "q": "Qual das propriedades abaixo não é preservada por homeomorfismos?",
+  "o": [
+   "Ser limitado.",
+   "Ser compacto.",
+   "Ser conexo.",
+   "Ser conexo por caminhos."
+  ],
+  "e": "$t\\longmapsto\\dfrac t{1-|t|}$ é um homeomorfismo do intervalo limitado $(-1,1)$ sobre $\\R$, que não é limitado. Já a imagem de um compacto por uma aplicação contínua é compacta, a de um conexo é conexa, e a de um caminho é um caminho; aplicando isso a $f$ e a $f^{-1}$, essas três propriedades passam de um conjunto para o outro.",
+  "d": 2,
+  "id": "cap3-7ec8fd"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 3.4 das notas",
+  "q": "Para provar que toda $f\\colon K\\longrightarrow\\R^n$ contínua, com $K$ compacto, é uniformemente contínua, supõe-se o contrário e obtêm-se $\\varepsilon\\gt 0$ e pontos $x_k,y_k\\in K$ com $|x_k-y_k|\\lt1/k$ e $|f(x_k)-f(y_k)|\\ge\\varepsilon$. Como se chega à contradição?",
+  "o": [
+   "Passa-se a uma subsequência com $x_{k_j}\\to a\\in K$; então $y_{k_j}\\to a$, e as duas imagens tendem a $f(a)$.",
+   "Como $|x_k-y_k|\\to0$, as sequências $(x_k)$ e $(y_k)$ convergem para o mesmo ponto, e basta usar a continuidade nele.",
+   "Como $f$ é limitada em $K$, a diferença $f(x_k)-f(y_k)$ tende a $\\zero$.",
+   "Toma-se $\\delta$ igual ao menor dos $\\delta_a$, com $a\\in K$, dados pela continuidade em cada ponto."
+  ],
+  "e": "As sequências não precisam convergir: só se aproximam uma da outra. É a compacidade que fornece uma subsequência convergente, com limite em $K$. Então $f(x_{k_j})\\to f(a)$ e $f(y_{k_j})\\to f(a)$, logo $f(x_{k_j})-f(y_{k_j})\\to\\zero$, o que contradiz $|f(x_k)-f(y_k)|\\ge\\varepsilon$. É a técnica da seção: passar a uma subsequência convergente dentro do compacto.",
+  "d": 3,
+  "id": "cap3-fe3bf7"
+ },
+ {
+  "t": 2,
+  "ref": "Seções 3.4 e 3.5 das notas",
+  "q": "Sejam $X\\subset\\R^m$ compacto, conexo e não vazio e $f\\colon X\\longrightarrow\\R$ contínua. Então $f(X)$ é:",
+  "o": [
+   "um intervalo fechado e limitado $[c,d]$.",
+   "um intervalo limitado, que pode ser aberto.",
+   "um compacto, que pode não ser um intervalo.",
+   "um intervalo fechado, que pode ser ilimitado."
+  ],
+  "e": "$f(X)$ é compacto, por ser imagem contínua de um compacto, e conexo, por ser imagem contínua de um conexo. Os conexos de $\\R$ são os intervalos, e um intervalo compacto e não vazio é da forma $[c,d]$, com $c\\le d$: $c$ e $d$ são o mínimo e o máximo de $f$, e todos os valores entre eles são assumidos.",
+  "d": 2,
+  "id": "cap3-f15c7c"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 3.5 das notas",
+  "q": "Qual afirmação sobre subconjuntos conexos de $\\R^n$ é verdadeira?",
+  "o": [
+   "A reunião de dois conexos com um ponto em comum é conexa.",
+   "A reunião de dois conexos é conexa.",
+   "A interseção de dois conexos é conexa.",
+   "Se $f\\colon X\\longrightarrow\\R$ é contínua e $f(X)$ é um intervalo, então $X$ é conexo."
+  ],
+  "e": "Se dois conexos têm um ponto em comum, uma cisão não trivial da reunião induziria uma cisão não trivial de um deles. Sem o ponto comum é falso: $[0,1]\\cup[2,3]$. A interseção de conexos pode ser desconexa: as metades superior e inferior do círculo $S^1$, cada uma com os pontos $(1,0)$ e $(-1,0)$, são conexas e se cortam só nesses dois pontos. E uma função constante em $[0,1]\\cup[2,3]$ tem imagem conexa e domínio desconexo.",
+  "d": 3,
+  "id": "cap3-35815a"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 3.5 das notas",
+  "q": "Por que o intervalo $[0,1]$ e o círculo $S^1$ não são homeomorfos?",
+  "o": [
+   "Porque $[0,1]$ menos o ponto $\\tfrac12$ é desconexo, e $S^1$ menos um ponto é conexo.",
+   "Porque $S^1$ é compacto e $[0,1]$ não é, e homeomorfismos preservam a compacidade.",
+   "Porque $[0,1]$ é conexo e $S^1$ não é, e homeomorfismos preservam a conexidade.",
+   "Eles são homeomorfos: $t\\longmapsto(\\cos2\\pi t,\\sen2\\pi t)$ é um homeomorfismo."
+  ],
+  "e": "Se $h\\colon[0,1]\\longrightarrow S^1$ fosse um homeomorfismo, sua restrição seria um homeomorfismo de $[0,1]\\setminus\\{\\tfrac12\\}$ sobre $S^1\\setminus\\{h(\\tfrac12)\\}$. O primeiro é desconexo; o segundo é conexo, pois é a imagem de um intervalo aberto por $t\\longmapsto(\\cos t,\\sen t)$. Os dois conjuntos são compactos e conexos, de modo que essas propriedades não os distinguem; e $t\\longmapsto(\\cos2\\pi t,\\sen2\\pi t)$ não é injetiva em $[0,1]$, pois leva $0$ e $1$ no mesmo ponto.",
+  "d": 3,
+  "id": "cap3-320809"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 3.5 das notas",
+  "q": "Para $X=[0,1]\\cup[2,3]\\subset\\R$, a decomposição $X=A\\cup B$ com $A=[0,1]$ e $B=[2,3]$:",
+  "o": [
+   "é uma cisão não trivial: $A$ e $B$ são abertos em $X$.",
+   "não é uma cisão, pois $A$ e $B$ não são abertos em $\\R$.",
+   "não é uma cisão, pois $A$ e $B$ são fechados em $X$.",
+   "é a cisão trivial de $X$, pois $A\\cup B=X$."
+  ],
+  "e": "$A=(-1,\\tfrac32)\\cap X$ e $B=(\\tfrac32,4)\\cap X$ são interseções de $X$ com abertos de $\\R$, logo são abertos em $X$; são disjuntos e não vazios. Numa cisão o que conta é ser aberto em $X$, não em $\\R$; e os dois conjuntos são também fechados em $X$, pois cada um é o complementar do outro. A cisão trivial é $X=X\\cup\\emptyset$.",
+  "d": 2,
+  "id": "cap3-ee6078"
  }
 ];
 var POR_TEMA = 4;

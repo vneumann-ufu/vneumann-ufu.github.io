@@ -188,7 +188,7 @@ var BANK = [
   "ref": "Seção 7.1 das notas",
   "q": "Ao usar coordenadas polares em $X=[0,r]\\times[0,2\\pi]$, a aplicação não é injetiva em $\\rho=0$ nem em $\\theta\\in\\{0,2\\pi\\}$, e o jacobiano se anula em $\\rho=0$. Por que isso não atrapalha?",
   "o": [
-   "Porque esses problemas ocorrem só na fronteira de $X$, e a versão da fórmula do Corolário 7.10 exige injetividade e jacobiano não nulo apenas no interior.",
+   "Porque esses problemas ocorrem só na fronteira de $X$, e o corolário do Teorema de Mudança de Variáveis exige injetividade e jacobiano não nulo apenas no interior.",
    "Porque o jacobiano é positivo em todo $X$.",
    "Porque a aplicação é um difeomorfismo de $\\R^2$ em $\\R^2$.",
    "Atrapalha: a fórmula só vale para o disco sem a origem."
@@ -235,7 +235,7 @@ var BANK = [
    "$h$ é de classe $C^1$ com $\\det h'\\neq0$ em todos os pontos, e $X$ é compacto.",
    "$h$ é um difeomorfismo de classe $C^1$, e $X$ é aberto."
   ],
-  "e": "A terceira opção não garante a injetividade: derivada invertível em todos os pontos dá apenas um difeomorfismo local. E $X$ precisa ser J-mensurável para que as integrais façam sentido.",
+  "e": "Ter $h$ de classe $C^1$ com $\\det h'\\neq0$ em todos os pontos não garante a injetividade: derivada invertível em todos os pontos dá apenas um difeomorfismo local. E $X$ precisa ser J-mensurável para que as integrais façam sentido.",
   "d": 2,
   "id": "cap7-fe00f6"
  },
@@ -476,6 +476,202 @@ var BANK = [
   "e": "Ela altera só a primeira coordenada, com $\\psi(x,y)=x+y$ e $\\det h'=\\frac{\\partial\\psi}{\\partial x}=1$.",
   "d": 1,
   "id": "cap7-fe76f8"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 7.1 das notas",
+  "q": "Sejam $X\\subset\\R^n$ compacto e J-mensurável e $h$ uma aplicação definida num aberto que contém $X$. Qual afirmação é verdadeira?",
+  "o": [
+   "Se $h$ é um difeomorfismo de classe $C^1$ com $|\\det h'(x)|=1$ para todo $x$, então $\\vol h(X)=\\vol X$.",
+   "Se $h$ é de classe $C^1$ com $\\det h'(x)\\neq0$ para todo $x$ do domínio, então $\\vol h(X)=\\int_X|\\det h'|$.",
+   "Se $h$ é um difeomorfismo de classe $C^1$, então $\\vol h(X)=\\int_X\\det h'$.",
+   "Se $h$ é um difeomorfismo de classe $C^1$, então $\\vol h(X)=\\vol X$."
+  ],
+  "e": "Pelo Teorema de Mudança de Variáveis com $f\\equiv1$, $\\vol h(X)=\\int_X|\\det h'|$ para todo difeomorfismo de classe $C^1$; se o integrando é $1$, o volume se conserva. Sem injetividade a fórmula falha: as coordenadas polares em $X=[1,2]\\times[0,4\\pi]$ têm jacobiano $\\rho\\neq0$, e $\\int_X\\rho=6\\pi$ é o dobro da área $3\\pi$ da coroa. Sem o módulo falha o sinal: para $h(x)=-x$ a integral de $\\det h'$ é negativa. E um difeomorfismo qualquer não conserva volumes: $h(x)=2x$.",
+  "d": 3,
+  "id": "cap7-5a2ae3"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 7.1 das notas",
+  "q": "Sejam $h\\colon U\\longrightarrow V$ um difeomorfismo de classe $C^1$ entre abertos de $\\R^n$ e $X\\subset U$ compacto e J-mensurável. Por que $h(X)$ é J-mensurável?",
+  "o": [
+   "Porque $\\fr h(X)=h(\\fr X)$, que tem medida nula, pois $h$ é de classe $C^1$.",
+   "Porque $h$ preserva volumes, e o volume de $X$ está definido.",
+   "Porque $h(X)$ é aberto, e todo aberto limitado é J-mensurável.",
+   "Porque $|\\det h'|$ é contínua e, portanto, constante em $X$."
+  ],
+  "e": "Um conjunto limitado é J-mensurável quando sua fronteira tem medida nula. Como $h$ é um homeomorfismo entre abertos, leva interior em interior e fronteira em fronteira; e $\\fr X$ tem medida nula porque $X$ é J-mensurável. É aqui que entra a hipótese $C^1$: aplicações de classe $C^1$ preservam conjuntos de medida nula. Já os volumes em geral mudam (o fator é $|\\det h'|$, que não precisa ser constante), e $h(X)$ é compacto, não aberto.",
+  "d": 3,
+  "id": "cap7-b16203"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 7.1 das notas",
+  "q": "Sejam $I=[0,1]$, $h(t)=-2t$ e $f(y)=y^2$. Quanto vale $\\int_{h(I)}f(y)\\,dy$, e o que dá a fórmula de mudança de variáveis?",
+  "o": [
+   "$\\tfrac83$; a fórmula dá $\\int_0^1f(h(t))\\,|h'(t)|\\,dt=\\tfrac83$.",
+   "$-\\tfrac83$; a fórmula dá $\\int_0^1f(h(t))\\,h'(t)\\,dt=-\\tfrac83$.",
+   "$\\tfrac83$; mas a fórmula não se aplica, pois $h$ é decrescente.",
+   "$\\tfrac43$; a fórmula dá $\\int_0^1f(h(t))\\,dt=\\tfrac43$."
+  ],
+  "e": "$h(I)=[-2,0]$ e $\\int_{-2}^0y^2\\,dy=\\tfrac83$, positivo, pois $f\\ge0$. Do outro lado, $f(h(t))\\,|h'(t)|=4t^2\\cdot2$, com integral $\\tfrac83$. Sem o módulo sairia $-\\tfrac83$: integra-se sobre o conjunto $h(I)$, sem orientação, e por isso o fator é $|h'|$. Esquecer o fator dá $\\int_0^14t^2\\,dt=\\tfrac43$.",
+  "d": 2,
+  "id": "cap7-ef1464"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 7.1 das notas",
+  "q": "Sejam $g(x,y)=(x,\\,y+x^2)$ e $Q=[0,1]^2$. Qual é a área de $g(Q)$?",
+  "o": [
+   "$1$.",
+   "$\\tfrac43$.",
+   "$2$.",
+   "$\\tfrac13$."
+  ],
+  "e": "$g$ é um difeomorfismo de $\\R^2$, com inversa $(x,y)\\longmapsto(x,\\,y-x^2)$, e $\\det g'=\\det\\begin{bmatrix}1&0\\\\2x&1\\end{bmatrix}=1$; logo $\\vol g(Q)=\\int_Q1=1$. De fato, $g(Q)$ é a região $0\\le x\\le1$, $x^2\\le y\\le1+x^2$, de área $\\int_0^1\\bigl((1+x^2)-x^2\\bigr)dx=1$: cada segmento vertical desliza sem mudar de comprimento. O valor $\\tfrac43$ é a área abaixo do gráfico de $1+x^2$.",
+  "d": 2,
+  "id": "cap7-246d0b"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 7.2 das notas",
+  "q": "Em $\\R^2$, quanto vale $\\displaystyle\\int_{B[\\zero;r]}e^{-(x^2+y^2)}\\,dx\\,dy$?",
+  "o": [
+   "$\\pi\\bigl(1-e^{-r^2}\\bigr)$.",
+   "$2\\pi\\bigl(1-e^{-r^2}\\bigr)$.",
+   "$\\pi r^2e^{-r^2}$.",
+   "$2\\pi\\int_0^re^{-\\rho^2}\\,d\\rho$, que não tem expressão elementar."
+  ],
+  "e": "Em coordenadas polares o integrando é $e^{-\\rho^2}$ e o jacobiano é $\\rho$: $\\int_0^{2\\pi}\\int_0^r\\rho\\,e^{-\\rho^2}\\,d\\rho\\,d\\theta=2\\pi\\cdot\\tfrac12\\bigl(1-e^{-r^2}\\bigr)$. É o jacobiano $\\rho$ que torna a integral calculável; sem ele sobraria $\\int_0^re^{-\\rho^2}\\,d\\rho$, que não tem primitiva elementar. Fazendo $r\\to\\infty$ chega-se a $\\int_{-\\infty}^\\infty e^{-t^2}\\,dt=\\sqrt\\pi$.",
+  "d": 2,
+  "id": "cap7-47c0cf"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 7.2 das notas",
+  "q": "Seja $R$ a região do primeiro quadrante limitada pelas curvas $xy=1$, $xy=2$, $y=x$ e $y=4x$. Com $u=xy$ e $v=y/x$, $R$ corresponde ao retângulo $[1,2]\\times[1,4]$ do plano $(u,v)$. Qual é a área de $R$?",
+  "o": [
+   "$\\log2$.",
+   "$3$.",
+   "$15$.",
+   "$2\\log2$."
+  ],
+  "e": "O jacobiano de $(x,y)\\longmapsto(u,v)$ é o determinante de $\\begin{bmatrix}y&x\\\\-y/x^2&1/x\\end{bmatrix}$, igual a $2y/x=2v$; o da aplicação inversa $(u,v)\\longmapsto(x,y)$, que é o que entra na fórmula, é $\\dfrac1{2v}$. Logo a área é $\\int_1^2\\int_1^4\\dfrac{dv\\,du}{2v}=\\dfrac{\\log4}2=\\log2$. O valor $3$ é a área do retângulo (sem jacobiano), e $15$ resulta de usar $2v$ no lugar de $\\dfrac1{2v}$.",
+  "d": 3,
+  "id": "cap7-da4a59"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 7.2 das notas",
+  "q": "Seja $X=\\{(x,y)\\colon|x|+|y|\\le1\\}$. Usando $u=x+y$ e $v=x-y$, quanto vale $\\displaystyle\\int_X(x-y)^2e^{x+y}\\,dx\\,dy$?",
+  "o": [
+   "$\\dfrac{e-e^{-1}}3$.",
+   "$\\dfrac{2(e-e^{-1})}3$.",
+   "$\\dfrac{4(e-e^{-1})}3$.",
+   "$\\dfrac{e-1}3$."
+  ],
+  "e": "Nas variáveis $(u,v)$, $X$ é o quadrado $[-1,1]^2$, e o módulo do jacobiano de $(u,v)\\longmapsto(x,y)$ é $\\tfrac12$. Logo a integral é $\\tfrac12\\int_{-1}^1v^2\\,dv\\int_{-1}^1e^u\\,du=\\tfrac12\\cdot\\tfrac23\\cdot(e-e^{-1})$. Sem o fator $\\tfrac12$ o resultado dobra; com o jacobiano da aplicação inversa, que é $2$, ele quadruplica.",
+  "d": 3,
+  "id": "cap7-b9133e"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 7.2 das notas",
+  "q": "Sejam $X\\subset\\R^n$ compacto e J-mensurável, com $\\vol X\\gt 0$, e $T\\in\\Lin(\\R^n)$ não invertível. Então:",
+  "o": [
+   "$\\vol T(X)=0$, e a fórmula $\\vol T(X)=|\\det T|\\vol X$ continua valendo.",
+   "a fórmula $\\vol T(X)=|\\det T|\\vol X$ não vale para $T$, e $\\vol T(X)$ pode ser positivo.",
+   "$T(X)$ não é J-mensurável.",
+   "$\\vol T(X)=\\vol X$."
+  ],
+  "e": "Se $T$ não é invertível, $T(\\R^n)$ é um subespaço próprio, que tem medida nula; logo o compacto $T(X)$ tem volume zero, e $|\\det T|=0$. A fórmula $\\vol T(X)=|\\det T|\\vol X$ vale para toda transformação linear; é o Teorema de Mudança de Variáveis que só trata do caso invertível.",
+  "d": 2,
+  "id": "cap7-b73e70"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 7.2 das notas",
+  "q": "Nas coordenadas esféricas $x=\\rho\\sen\\phi\\cos\\theta$, $y=\\rho\\sen\\phi\\sen\\theta$, $z=\\rho\\cos\\phi$, em qual conjunto devem variar $(\\rho,\\phi,\\theta)$ para calcular integrais na bola $B[\\zero;r]\\subset\\R^3$?",
+  "o": [
+   "$[0,r]\\times[0,\\pi]\\times[0,2\\pi]$.",
+   "$[0,r]\\times[0,2\\pi]\\times[0,2\\pi]$.",
+   "$[0,r]\\times[0,\\pi]\\times[0,\\pi]$.",
+   "$[-r,r]\\times[0,\\pi]\\times[0,2\\pi]$."
+  ],
+  "e": "Com $\\phi\\in[0,\\pi]$ (do polo norte ao polo sul) e $\\theta\\in[0,2\\pi]$ (uma volta), a aplicação é injetiva no interior do conjunto, tem jacobiano $\\rho^2\\sen\\phi\\gt 0$ ali, e a imagem é $B[\\zero;r]$. Com $\\phi\\in[0,2\\pi]$ ou com $\\rho\\in[-r,r]$, cada ponto da bola é coberto duas vezes, e o resultado sai dobrado; com $\\theta\\in[0,\\pi]$ cobre-se só meia bola. Descrever errado o domínio nas novas variáveis é um dos erros mais comuns.",
+  "d": 2,
+  "id": "cap7-d63ace"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 7.4 das notas",
+  "q": "Na prova de que a composta $h_1\\circ h_2$ de dois difeomorfismos admissíveis é admissível, como se trata o fator $|\\det(h_1\\circ h_2)'(x)|$?",
+  "o": [
+   "Pela Regra da Cadeia e por $\\det(AB)=\\det A\\det B$, ele é um produto de dois fatores.",
+   "Pelo Teorema de Fubini, integrando uma coordenada de cada vez, como nos primitivos.",
+   "Pelo Teorema da Aplicação Inversa, aplicado a $h_1\\circ h_2$.",
+   "Pela igualdade $\\det(h_1\\circ h_2)'(x)=\\det h_1'(x)+\\det h_2'(x)$."
+  ],
+  "e": "Aplica-se a fórmula primeiro a $h_1$, no compacto J-mensurável $h_2(Q)$, e depois a $h_2$, no bloco $Q$, com a função $(f\\circ h_1)\\,|\\det h_1'|$. Aparece o produto de $|\\det h_1'(h_2(x))|$ por $|\\det h_2'(x)|$, que é $|\\det(h_1\\circ h_2)'(x)|$ pela Regra da Cadeia e pela multiplicatividade do determinante. O Teorema de Fubini entra em outra etapa (a dos primitivos), e o da Aplicação Inversa, na decomposição local.",
+  "d": 2,
+  "id": "cap7-580d54"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 7.3 das notas",
+  "q": "Por que o caso $n=1$ do Teorema de Mudança de Variáveis é provado para funções apenas limitadas, com integrais superior e inferior, e não só para funções contínuas?",
+  "o": [
+   "Porque será aplicado a fatias, que podem não ser integráveis.",
+   "Porque em dimensão $1$ não se pode usar o Teorema Fundamental do Cálculo.",
+   "Porque $h$ pode não ser injetiva no intervalo $I$.",
+   "Porque a função $f$ pode ser ilimitada no intervalo $h(I)$."
+  ],
+  "e": "Para funções contínuas, o caso $n=1$ sai do Teorema Fundamental do Cálculo. Mas, na etapa dos difeomorfismos primitivos, o Teorema de Fubini escreve a integral em $\\R^n$ como integral, nas outras variáveis, de integrais em uma variável das fatias de $f$; e uma fatia de uma função integrável pode não ser integrável. Por isso o Teorema de Fubini é enunciado com integrais inferiores e superiores, e o caso $n=1$ precisa valer para elas.",
+  "d": 3,
+  "id": "cap7-a02545"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 7.5 das notas",
+  "q": "Seja $h(x,y)=(y,\\,x+y^2)$, e sejam $\\tau(u,v)=(v,u)$ e $g_1(x,y)=(x+y^2,\\,y)$. Qual decomposição de $h$ é correta?",
+  "o": [
+   "$h=\\tau\\circ g_1$: um primitivo seguido de uma permutação de coordenadas.",
+   "$h=g_1\\circ\\tau$: uma permutação de coordenadas seguida de um primitivo.",
+   "$h$ já é um difeomorfismo primitivo.",
+   "$h=\\tau\\circ g$, com $g(x,y)=(x,\\,y+x^2)$: um primitivo e uma permutação."
+  ],
+  "e": "$\\tau(g_1(x,y))=\\tau(x+y^2,\\,y)=(y,\\,x+y^2)=h(x,y)$. Na outra ordem, $g_1(\\tau(x,y))=g_1(y,x)=(y+x^2,\\,x)$, que é outra aplicação: a composição não comuta. $h$ não é primitivo, pois altera as duas coordenadas; a permutação aparece porque $\\partial h_1/\\partial x=0$, e é a segunda coordenada de $h$ que serve para construir $g_1$.",
+  "d": 3,
+  "id": "cap7-449207"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 7.4 das notas",
+  "q": "Um difeomorfismo $h\\colon U\\longrightarrow V$ de classe $C^1$, entre abertos de $\\R^n$, é admissível quando:",
+  "o": [
+   "a fórmula de mudança de variáveis vale para $h$ em todo bloco $Q\\subset U$.",
+   "altera no máximo uma das coordenadas e deixa fixas todas as outras coordenadas.",
+   "$|\\det h'(x)|=1$ para todo $x\\in U$, isto é, $h$ preserva volumes.",
+   "é uma composta de permutações de coordenadas."
+  ],
+  "e": "«Admissível» é o nome dado, durante a demonstração, aos difeomorfismos para os quais a fórmula $\\int_{h(Q)}f=\\int_Q(f\\circ h)\\,|\\det h'|$ já está provada para todo bloco $Q\\subset U$ e toda $f$ integrável em $h(Q)$. Alterar no máximo uma coordenada é a definição de primitivo; os primitivos e as permutações são admissíveis, mas a noção é mais ampla: no fim da demonstração, todo difeomorfismo de classe $C^1$ é admissível.",
+  "d": 1,
+  "id": "cap7-0e1918"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 7.5 das notas",
+  "q": "Na decomposição local $h|_W=\\sigma\\circ g_n\\circ\\dots\\circ g_1$ em difeomorfismos primitivos, por que pode ser necessária a permutação de coordenadas $\\sigma$?",
+  "o": [
+   "Porque a derivada parcial exigida no passo $k$ pode ser nula, e usa-se outra coordenada de $h$.",
+   "Porque $h$ pode não ser injetiva em $W$.",
+   "Porque as permutações de coordenadas são os únicos difeomorfismos admissíveis conhecidos de antemão.",
+   "Porque $\\det h'(a)$ pode ser negativo."
+  ],
+  "e": "No passo $k$, $g_k$ põe na coordenada $k$ uma das funções coordenadas de $h$, e, para $g_k$ ser um difeomorfismo local (Teorema da Aplicação Inversa), a derivada parcial correspondente em relação a $x_k$ tem de ser não nula. Como $h'(a)$ é invertível, alguma coordenada de $h$ serve, mas talvez não a de índice $k$; a troca é desfeita por $\\sigma$. Para $h(x,y)=(y,\\,x+y^2)$, $\\partial h_1/\\partial x=0$, e usa-se $h_2$. O sinal de $\\det h'(a)$ não importa: o primitivo $(x,y)\\longmapsto(-x,y)$ já tem determinante negativo.",
+  "d": 2,
+  "id": "cap7-5a33a9"
  }
 ];
 var POR_TEMA = 4;

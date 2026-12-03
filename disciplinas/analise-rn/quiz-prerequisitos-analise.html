@@ -728,6 +728,174 @@ var BANK = [
   "e": "A matriz é triangular por blocos, com blocos diagonais $\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}$ (determinante $-2$) e $[2]$. Logo o determinante é $(-2)\\cdot2=-4$.",
   "d": 1,
   "id": "pre-190d8d"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2 do resumo de pré-requisitos",
+  "q": "Seja $X\\subset\\R$ não vazio e seja $s$ uma cota superior de $X$. Qual condição equivale a $s=\\sup X$?",
+  "o": [
+   "Para todo $\\varepsilon\\gt 0$ existe $x\\in X$ com $x\\gt s-\\varepsilon$.",
+   "Existe $\\varepsilon\\gt 0$ tal que $x\\gt s-\\varepsilon$ para todo $x\\in X$.",
+   "Para todo $\\varepsilon\\gt 0$ e todo $x\\in X$, vale $x\\gt s-\\varepsilon$.",
+   "Para todo $\\varepsilon\\gt 0$, o número $s-\\varepsilon$ pertence a $X$."
+  ],
+  "e": "Dizer que $s$ é a menor cota superior é dizer que nenhum número menor, $s-\\varepsilon$, é cota superior: algum $x\\in X$ o ultrapassa. Com os quantificadores na outra ordem (um mesmo $\\varepsilon$ para todos os $x$), a condição vale para $X=[0,1]$ e $s=5$, com $\\varepsilon=6$, e $5$ não é o supremo. As outras duas falham para $X=[0,1]$ e $s=1$: tome $x=0$ e $\\varepsilon=1/2$ numa, e $\\varepsilon=2$ na outra.",
+  "d": 2,
+  "id": "pre-12a00c"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 2 do resumo de pré-requisitos",
+  "q": "Sejam $X,Y\\subset\\R$ não vazios tais que $x\\le y$ para todo $x\\in X$ e todo $y\\in Y$. Então:",
+  "o": [
+   "$\\sup X\\le\\inf Y$, e a igualdade pode ocorrer mesmo com $X\\cap Y=\\emptyset$.",
+   "$\\sup X\\lt \\inf Y$.",
+   "$\\sup X\\le\\inf Y$, e a igualdade só ocorre se $X\\cap Y\\neq\\emptyset$.",
+   "$\\sup X$ existe, mas $Y$ pode não ser limitado inferiormente."
+  ],
+  "e": "Cada $y\\in Y$ é cota superior de $X$, logo $\\sup X\\le y$; assim $\\sup X$ é cota inferior de $Y$, e $\\sup X\\le\\inf Y$. Para $X=(0,1)$ e $Y=(1,2)$, que são disjuntos, $\\sup X=1=\\inf Y$: o supremo e o ínfimo não precisam pertencer aos conjuntos, e por isso a desigualdade não fica estrita.",
+  "d": 3,
+  "id": "pre-75ee9f"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 3 do resumo de pré-requisitos",
+  "q": "Sejam $(x_k)$ uma sequência de números reais e $a\\in\\R$. Qual afirmação equivale a dizer que $(x_k)$ não converge para $a$?",
+  "o": [
+   "Existe $\\varepsilon\\gt 0$ tal que $|x_k-a|\\ge\\varepsilon$ para infinitos índices $k$.",
+   "Existe $\\varepsilon\\gt 0$ tal que $|x_k-a|\\ge\\varepsilon$ para todo $k$.",
+   "Para todo $\\varepsilon\\gt 0$ existe $k$ com $|x_k-a|\\ge\\varepsilon$.",
+   "Existem $\\varepsilon\\gt 0$ e $k_0$ tais que $|x_k-a|\\ge\\varepsilon$ para todo $k\\gt k_0$."
+  ],
+  "e": "Convergir para $a$ significa: para todo $\\varepsilon\\gt 0$ existe $k_0$ tal que $|x_k-a|\\lt \\varepsilon$ para todo $k\\gt k_0$. Na negação cada quantificador troca: existe $\\varepsilon\\gt 0$ tal que, para todo $k_0$, existe $k\\gt k_0$ com $|x_k-a|\\ge\\varepsilon$; isto é, a desigualdade vale para infinitos índices. Exigir que ela valha para todo $k$, ou para todo $k$ grande, é pedir demais: $x_k=(-1)^k$ não converge para $a=1$, mas $x_k=1$ para todo $k$ par.",
+  "d": 3,
+  "id": "pre-2188fb"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 3 do resumo de pré-requisitos",
+  "q": "Seja $(x_k)$ uma sequência convergente, com $x_k\\lt b$ para todo $k$ e $\\lim x_k=a$. Então, necessariamente:",
+  "o": [
+   "$a\\le b$, e pode ocorrer $a=b$.",
+   "$a\\lt b$.",
+   "$a\\lt b$, desde que $(x_k)$ seja monótona.",
+   "$a\\le b$, e só ocorre $a=b$ se a sequência for constante a partir de certo índice."
+  ],
+  "e": "Limites preservam desigualdades não estritas: de $x_k\\le b$ segue $a\\le b$. A desigualdade estrita pode se perder no limite: $x_k=b-1/k$ é crescente, satisfaz $x_k\\lt b$ para todo $k$ e converge para $b$. É por isso que conjuntos definidos por $\\le$ se comportam bem com limites, e os definidos por $\\lt$ não.",
+  "d": 2,
+  "id": "pre-5bd4ea"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 4 do resumo de pré-requisitos",
+  "q": "Seja $f\\colon[0,1]\\longrightarrow\\R$ contínua com $f(0)=f(1)$. Então, necessariamente:",
+  "o": [
+   "existe $x\\in[0,\\tfrac12]$ com $f(x+\\tfrac12)=f(x)$.",
+   "existe $c\\in(0,1)$ com $f'(c)=0$.",
+   "$f$ é constante.",
+   "o máximo e o mínimo de $f$ são atingidos em pontos de $(0,1)$."
+  ],
+  "e": "A função $g(x)=f(x+\\tfrac12)-f(x)$ é contínua em $[0,\\tfrac12]$, e $g(0)+g(\\tfrac12)=f(1)-f(0)=0$; logo $g(0)$ e $g(\\tfrac12)$ são nulos ou têm sinais opostos, e pelo Teorema do Valor Intermediário $g$ se anula. A conclusão $f'(c)=0$ é a do Teorema de Rolle, que exige $f$ derivável em $(0,1)$: $f(x)=|x-\\tfrac12|$ é contínua, tem $f(0)=f(1)$ e não tem ponto de derivada nula. Para essa mesma função, o máximo só é atingido em $0$ e em $1$.",
+  "d": 3,
+  "id": "pre-196b7d"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 5 do resumo de pré-requisitos",
+  "q": "Seja $f\\colon[a,b]\\longrightarrow\\R$ contínua, derivável em $(a,b)$, com $|f'(x)|\\le M$ para todo $x\\in(a,b)$. Então, necessariamente:",
+  "o": [
+   "$|f(x)-f(y)|\\le M|x-y|$ para quaisquer $x,y$.",
+   "$|f(x)|\\le M$ para todo $x\\in[a,b]$.",
+   "$f$ é monótona em $[a,b]$, crescente ou decrescente.",
+   "existe $c\\in(a,b)$ com $f'(c)=0$."
+  ],
+  "e": "Pelo Teorema do Valor Médio, $f(x)-f(y)=f'(c)(x-y)$ para algum $c$ entre $x$ e $y$, e $|f'(c)|\\le M$: a função é lipschitziana. A cota é sobre a derivada, não sobre a função: a função constante igual a $5$ tem $M=0$. Além disso, $f(x)=x$ não tem ponto de derivada nula, e $\\sen x$ em $[0,2\\pi]$ não é monótona. No $\\R^n$, essa estimativa é a Desigualdade do Valor Médio.",
+  "d": 2,
+  "id": "pre-cd8ac8"
+ },
+ {
+  "t": 3,
+  "ref": "Seção 6 do resumo de pré-requisitos",
+  "q": "Seja $f\\colon[a,b]\\longrightarrow\\R$ limitada. Qual condição equivale a $f$ ser integrável?",
+  "o": [
+   "Para todo $\\varepsilon\\gt 0$ existe uma partição $P$ com $S(f;P)-s(f;P)\\lt \\varepsilon$.",
+   "Existe uma partição $P$ com $S(f;P)=s(f;P)$.",
+   "$s(f;P)\\le S(f;Q)$ para quaisquer partições $P$ e $Q$.",
+   "Para todo $\\varepsilon\\gt 0$ e para toda partição $P$, vale $S(f;P)-s(f;P)\\lt \\varepsilon$."
+  ],
+  "e": "É o critério de Riemann: as integrais inferior e superior coincidem exatamente quando há somas inferiores e superiores arbitrariamente próximas, e a partição depende de $\\varepsilon$. A desigualdade $s(f;P)\\le S(f;Q)$ vale para toda função limitada, integrável ou não. E ter $S(f;P)=s(f;P)$ para alguma partição, ou diferença pequena para todas as partições, só acontece quando $f$ é constante: $f(x)=x$ é integrável e não satisfaz nenhuma das duas condições.",
+  "d": 2,
+  "id": "pre-99e28b"
+ },
+ {
+  "t": 3,
+  "ref": "Seção 6 do resumo de pré-requisitos",
+  "q": "Seja $f\\colon[-1,1]\\longrightarrow\\R$ com $f(x)=0$ se $x\\lt 0$ e $f(x)=1$ se $x\\ge0$, e seja $F(x)=\\int_{-1}^xf$. Então:",
+  "o": [
+   "$F$ é contínua, mas não é derivável em $0$.",
+   "$F$ é derivável em todo ponto, com $F'=f$, pelo Teorema Fundamental do Cálculo.",
+   "$F$ é descontínua em $0$, como $f$.",
+   "$F$ não está definida, pois $f$ não é contínua."
+  ],
+  "e": "$f$ é integrável (é monótona), e $F(x)=0$ para $x\\le0$, $F(x)=x$ para $x\\ge0$. $F$ é lipschitziana, logo contínua; em $0$ as derivadas laterais são $0$ e $1$. O Teorema Fundamental do Cálculo só garante $F'(x)=f(x)$ nos pontos em que $f$ é contínua.",
+  "d": 3,
+  "id": "pre-8468b9"
+ },
+ {
+  "t": 3,
+  "ref": "Seção 6 do resumo de pré-requisitos",
+  "q": "Sejam $f,g\\colon[a,b]\\longrightarrow\\R$ integráveis, com $f(x)\\le g(x)$ para todo $x$ e $\\int_a^bf=\\int_a^bg$. Então:",
+  "o": [
+   "$f$ e $g$ podem ser diferentes; mas, se as duas forem contínuas, então $f=g$.",
+   "$f=g$ em todos os pontos, porque a integral é monótona e as integrais coincidem.",
+   "$f$ e $g$ podem ser diferentes, mesmo que as duas sejam contínuas.",
+   "$f=g$, exceto possivelmente nos extremos $a$ e $b$."
+  ],
+  "e": "Se $g$ coincide com $f$ exceto num ponto, onde é maior, as integrais são iguais: alterar uma função num número finito de pontos não muda a integral. Se $f$ e $g$ são contínuas e $g(c)\\gt f(c)$ em algum ponto $c$, então $g-f\\ge\\eta\\gt 0$ num intervalo de comprimento $\\ell\\gt 0$ que contém $c$, e $\\int_a^b(g-f)\\ge\\eta\\ell\\gt 0$. A monotonicidade dá apenas $\\int_a^bf\\le\\int_a^bg$; não permite voltar das integrais para as funções.",
+  "d": 3,
+  "id": "pre-ff34d1"
+ },
+ {
+  "t": 4,
+  "ref": "Seção 7 do resumo de pré-requisitos",
+  "q": "Seja $T\\colon\\R^3\\longrightarrow\\R^5$ uma transformação linear. Qual afirmação é verdadeira?",
+  "o": [
+   "$T$ não é sobrejetiva, e é injetiva se, e somente se, seu posto é $3$.",
+   "$T$ é injetiva, pois a dimensão do domínio é menor que a do contradomínio.",
+   "$T$ é sobrejetiva quando seu posto é o maior possível.",
+   "O núcleo de $T$ tem dimensão pelo menos $2$, pois $5-3=2$."
+  ],
+  "e": "Pelo teorema do núcleo e da imagem, $3=\\dim\\ker T+\\posto T$. Logo o posto é no máximo $3\\lt 5$, e $T$ nunca é sobrejetiva; e $\\ker T=\\{\\zero\\}$ exatamente quando o posto é $3$. O domínio ter dimensão menor que o contradomínio permite a injetividade, mas não a garante: a transformação nula não é injetiva.",
+  "d": 2,
+  "id": "pre-34313e"
+ },
+ {
+  "t": 4,
+  "ref": "Seção 7 do resumo de pré-requisitos",
+  "q": "Para uma matriz $H$ de ordem $n$, seja $\\varphi(t)=\\det(I+tH)$, $t\\in\\R$. Para toda $H$, a derivada $\\varphi'(0)$ é igual a:",
+  "o": [
+   "$\\tr H$.",
+   "$\\det H$.",
+   "$n$.",
+   "$1$."
+  ],
+  "e": "O determinante é um polinômio nas entradas, e $\\det(I+tH)=1+t\\,\\tr H+r(t)$, em que $r(t)$ só tem termos de grau maior ou igual a $2$ em $t$; derivando em $t=0$ sobra $\\tr H$. Confira com $H=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}$: $\\det(I+tH)=(1+t)(1+4t)-6t^2=1+5t-2t^2$, cuja derivada em $0$ é $5=\\tr H$, enquanto $\\det H=-2$ e $n=2$.",
+  "d": 3,
+  "id": "pre-3bf8cb"
+ },
+ {
+  "t": 4,
+  "ref": "Seção 7 do resumo de pré-requisitos",
+  "q": "Seja $A$ uma matriz simétrica $n\\times n$ com autovalores $0\\lt \\lambda_1\\le\\dots\\le\\lambda_n$. Qual desigualdade vale, necessariamente, para todo $x\\in\\R^n$?",
+  "o": [
+   "$\\langle Ax,x\\rangle\\ge\\lambda_1|x|^2$.",
+   "$\\langle Ax,x\\rangle\\ge\\lambda_n|x|^2$.",
+   "$\\langle Ax,x\\rangle\\ge|x|^2$.",
+   "$\\langle Ax,x\\rangle\\le\\lambda_1|x|^2$."
+  ],
+  "e": "Pelo Teorema Espectral há uma base ortonormal $u_1,\\dots,u_n$ de autovetores. Escrevendo $x=\\sum c_iu_i$, temos $|x|^2=\\sum c_i^2$ e $\\langle Ax,x\\rangle=\\sum\\lambda_ic_i^2\\ge\\lambda_1\\sum c_i^2$. Com o maior autovalor a desigualdade é a contrária: $\\langle Ax,x\\rangle\\le\\lambda_n|x|^2$. Para a matriz diagonal de entradas $1/2$ e $2$: com $x=(1,0)$, $\\langle Ax,x\\rangle=1/2$ é menor que $\\lambda_n|x|^2=2$ e que $|x|^2=1$; com $x=(0,1)$, $\\langle Ax,x\\rangle=2$ é maior que $\\lambda_1|x|^2=1/2$.",
+  "d": 3,
+  "id": "pre-760c14"
  }
 ];
 var POR_TEMA = 4;

@@ -431,7 +431,7 @@ var BANK = [
    "O posto de $f'(x)$ é constante igual a $0$.",
    "O posto de $f'(x)$ é $2$."
   ],
-  "e": "O posto não é constante em nenhuma vizinhança de $0$. E não pode haver forma local $x\\longmapsto x$ ou $x\\mapsto0$ perto de $0$: $f$ não é injetiva nem constante em vizinhança alguma de $0$.",
+  "e": "O posto não é constante em nenhuma vizinhança de $0$. E não pode haver forma local $x\\longmapsto x$ ou $x\\longmapsto0$ perto de $0$: $f$ não é injetiva nem constante em vizinhança alguma de $0$.",
   "d": 1,
   "id": "cap5-4dda07"
  },
@@ -476,6 +476,202 @@ var BANK = [
   "e": "As duas primeiras linhas da matriz jacobiana, $(1,1)$ e $(1,-1)$, são linearmente independentes em todo ponto: o posto é $2$, e $F'(a)$ é injetiva. Uma transformação linear de $\\R^2$ em $\\R^3$ nunca é sobrejetiva.",
   "d": 3,
   "id": "cap5-a193ac"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 5.2 das notas",
+  "q": "Qual das aplicações abaixo satisfaz todas as hipóteses do Teorema do Ponto Fixo das Contrações?",
+  "o": [
+   "$\\varphi\\colon[0,1]\\longrightarrow[0,1]$, $\\varphi(x)=\\cos x$.",
+   "$\\varphi\\colon(0,1]\\longrightarrow(0,1]$, $\\varphi(x)=x/2$.",
+   "$\\varphi\\colon[0,1]\\longrightarrow\\R$, $\\varphi(x)=x/2+2$.",
+   "$\\varphi\\colon\\R\\longrightarrow\\R$, $\\varphi(x)=x+1$."
+  ],
+  "e": "O teorema pede um conjunto fechado e não vazio $F$, uma aplicação que leve $F$ em $F$ e uma constante $\\lambda\\lt 1$. O cosseno leva $[0,1]$ em $[\\cos1,1]\\subset[0,1]$ e, pelo Teorema do Valor Médio, $|\\cos x-\\cos y|\\le(\\sen1)|x-y|$, com $\\sen1\\lt 1$. Nas outras falha uma hipótese de cada vez, e nenhuma tem ponto fixo: $(0,1]$ não é fechado; $x/2+2$ não leva $[0,1]$ em $[0,1]$; e $x+1$ só satisfaz a desigualdade com $\\lambda=1$.",
+  "d": 2,
+  "id": "cap5-ad6fc8"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 5.2 das notas",
+  "q": "A aplicação $\\varphi\\colon[1,\\infty)\\longrightarrow[1,\\infty)$, $\\varphi(x)=x+1/x$, satisfaz $|\\varphi(x)-\\varphi(y)|\\lt|x-y|$ sempre que $x\\neq y$. Então:",
+  "o": [
+   "$\\varphi$ não tem ponto fixo, e não é uma contração: nenhum $\\lambda\\lt 1$ serve para todos os pares.",
+   "$\\varphi$ tem um único ponto fixo, pelo Teorema do Ponto Fixo das Contrações, pois $[1,\\infty)$ é fechado.",
+   "$\\varphi$ é uma contração, mas não tem ponto fixo, porque $[1,\\infty)$ não é limitado.",
+   "$\\varphi$ tem ponto fixo, mas ele pode não ser único."
+  ],
+  "e": "$\\varphi(x)=x+1/x\\gt x$ para todo $x$: não há ponto fixo. Pelo Teorema do Valor Médio, $\\varphi(x)-\\varphi(y)=\\varphi'(c)(x-y)$ com $\\varphi'(c)=1-1/c^2\\in[0,1)$, o que dá a desigualdade estrita; mas $\\varphi'(c)\\to1$ quando $c\\to\\infty$, e por isso não existe $\\lambda\\lt 1$ com $|\\varphi(x)-\\varphi(y)|\\le\\lambda|x-y|$ para todos os pares. O teorema não pede domínio limitado; pede a constante $\\lambda\\lt 1$.",
+  "d": 3,
+  "id": "cap5-1170ce"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 5.2 das notas",
+  "q": "Sejam $U\\subset\\R^n$ aberto, $\\varphi\\colon U\\longrightarrow\\R^n$ uma contração com constante $\\lambda$ e $f(x)=x+\\varphi(x)$. Qual desigualdade vale para quaisquer $x,y\\in U$?",
+  "o": [
+   "$|f(x)-f(y)|\\ge(1-\\lambda)|x-y|$.",
+   "$|f(x)-f(y)|\\le\\lambda|x-y|$.",
+   "$|f(x)-f(y)|\\ge(1+\\lambda)|x-y|$.",
+   "$|f(x)-f(y)|\\le(1-\\lambda)|x-y|$."
+  ],
+  "e": "$|f(x)-f(y)|\\ge|x-y|-|\\varphi(x)-\\varphi(y)|\\ge|x-y|-\\lambda|x-y|$. Como $1-\\lambda\\gt 0$, daí segue que $f$ é injetiva e que sua inversa é lipschitziana. A desigualdade triangular no outro sentido dá apenas $|f(x)-f(y)|\\le(1+\\lambda)|x-y|$. Com $\\varphi=0$, que é contração com $\\lambda=\\tfrac12$, $f$ é a identidade, e as outras três alternativas falham.",
+  "d": 2,
+  "id": "cap5-ddf74d"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 5.2 das notas",
+  "q": "Seja $\\varphi\\colon F\\longrightarrow F$ uma contração com constante $\\lambda=\\tfrac12$ e ponto fixo $x^*$, e seja $x_{k+1}=\\varphi(x_k)$, com $|x_1-x_0|=1$. A estimativa $|x_k-x^*|\\le\\dfrac{\\lambda^k}{1-\\lambda}|x_1-x_0|$ garante $|x_k-x^*|\\le10^{-3}$ a partir de qual $k$?",
+  "o": [
+   "$k=11$.",
+   "$k=10$.",
+   "$k=3$.",
+   "$k=1000$."
+  ],
+  "e": "Com $\\lambda=\\tfrac12$, a cota é $\\dfrac{2^{-k}}{1/2}=2^{1-k}$, e $2^{1-k}\\le10^{-3}$ equivale a $2^{k-1}\\ge1000$. Como $2^9=512$ e $2^{10}=1024$, o primeiro $k$ que serve é $11$. O erro cai como uma progressão geométrica: cada iteração divide a cota por $2$.",
+  "d": 2,
+  "id": "cap5-b82a76"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 5.2 das notas",
+  "q": "Seja $\\varphi\\colon\\R^n\\longrightarrow\\R^n$ uma contração e $f(x)=x+\\varphi(x)$. Então, necessariamente:",
+  "o": [
+   "$f$ é um homeomorfismo de $\\R^n$ sobre $\\R^n$.",
+   "$f$ é injetiva, mas pode não ser sobrejetiva.",
+   "$f$ é um difeomorfismo de $\\R^n$ sobre $\\R^n$.",
+   "$f$ é uma contração."
+  ],
+  "e": "Pela perturbação da identidade, $f$ é injetiva e sua inversa é lipschitziana. É sobrejetiva: se $B[x_0;r]\\subset\\R^n$, a imagem contém $B\\bigl(f(x_0);(1-\\lambda)r\\bigr)$, e aqui $r$ pode ser tão grande quanto se queira. Mas uma contração não precisa ser diferenciável: em $\\R$, $\\varphi(x)=|x|/2$ dá $f(x)=x+|x|/2$, que não é derivável em $0$. E $f$ não encolhe distâncias: $|f(x)-f(y)|\\ge(1-\\lambda)|x-y|$, e para $\\varphi=0$ ela é a identidade.",
+  "d": 3,
+  "id": "cap5-8db2b0"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 5.3 das notas",
+  "q": "Seja $f\\colon\\R\\longrightarrow\\R$, $f(t)=t+2t^2\\sen(1/t)$ para $t\\neq0$ e $f(0)=0$. Sabe-se que $f$ é derivável em todos os pontos, com $f'(0)=1$. Então:",
+  "o": [
+   "$f$ não é injetiva em nenhuma vizinhança de $0$; o teorema não se aplica, pois $f'$ não é contínua em $0$.",
+   "$f$ é um difeomorfismo local em $0$, pelo Teorema da Aplicação Inversa, pois $f$ é derivável em todos os pontos e $f'(0)\\neq0$.",
+   "$f$ é injetiva numa vizinhança de $0$, mas a inversa não é derivável.",
+   "$f$ contradiz o Teorema da Aplicação Inversa, que por isso só vale em dimensão $n\\ge2$."
+  ],
+  "e": "Para $t\\neq0$, $f'(t)=1+4t\\sen(1/t)-2\\cos(1/t)$, que vale $-1$ nos pontos $t=\\frac1{2k\\pi}$ e $3$ nos pontos $t=\\frac1{(2k+1)\\pi}$. Em todo intervalo em torno de $0$ a derivada troca de sinal; logo $f$ não é monótona e, sendo contínua, não é injetiva. O teorema exige classe $C^1$: é a continuidade de $f'$ que mantém a derivada invertível em toda uma vizinhança do ponto.",
+  "d": 3,
+  "id": "cap5-c0b827"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 5.3 das notas",
+  "q": "O sistema $2x+e^y=u$, $y+e^x=v$ tem a solução $(x,y)=(0,0)$ para $(u,v)=(1,1)$ e, pelo Teorema da Aplicação Inversa, define $(x,y)$ como função de classe $C^\\infty$ de $(u,v)$ perto de $(1,1)$. Quanto valem $\\dfrac{\\partial x}{\\partial u}$ e $\\dfrac{\\partial y}{\\partial u}$ no ponto $(1,1)$?",
+  "o": [
+   "$1$ e $-1$.",
+   "$2$ e $1$.",
+   "$\\tfrac12$ e $1$.",
+   "$1$ e $2$."
+  ],
+  "e": "Para $f(x,y)=(2x+e^y,\\,y+e^x)$, $Jf(0,0)=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}$, com determinante $1$. A jacobiana da inversa em $(1,1)$ é a inversa dessa matriz, $\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}$, e sua primeira coluna traz $\\partial x/\\partial u=1$ e $\\partial y/\\partial u=-1$. Os valores $2$ e $1$ são $\\partial u/\\partial x$ e $\\partial v/\\partial x$: não basta inverter cada entrada, é preciso inverter a matriz.",
+  "d": 2,
+  "id": "cap5-cbce8c"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 5.4 das notas",
+  "q": "Seja $f\\colon\\R^2\\longrightarrow\\R$ de classe $C^1$ com $f(0,0)=0$ e $\\dfrac{\\partial f}{\\partial y}(0,0)=0$. Sobre a equação $f(x,y)=0$ perto da origem:",
+  "o": [
+   "nada se conclui: ela pode definir ou não $y$ como função de $x$.",
+   "ela não define $y$ como função de $x$, pois a hipótese do teorema falha.",
+   "ela define $y$ como função contínua de $x$, mas não diferenciável.",
+   "ela define $x$ como função de $y$, pois as variáveis trocam de papel."
+  ],
+  "e": "A condição do Teorema da Função Implícita é suficiente, não necessária. Quando ela falha, tudo pode acontecer: $(x-y)^2=0$ é a reta $y=x$, gráfico de uma função $C^\\infty$; $x-y^3=0$ é o gráfico de $y=\\sqrt[3]x$, contínua e não derivável em $0$; e $x^2-y^2=0$ é a reunião das retas $y=x$ e $y=-x$, que não é gráfico de função em nenhuma vizinhança da origem, nem de $y$ em função de $x$, nem de $x$ em função de $y$.",
+  "d": 3,
+  "id": "cap5-2ab6df"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 5.4 das notas",
+  "q": "No Teorema da Função Implícita, com $f\\colon W\\longrightarrow\\R^n$, $W\\subset\\R^m\\times\\R^n$, e $f(x,\\xi(x))=c$, qual é a fórmula da derivada de $\\xi$? (As derivadas parciais são calculadas no ponto $(x,\\xi(x))$.)",
+  "o": [
+   "$\\xi'(x)=-\\Bigl[\\dfrac{\\partial f}{\\partial y}\\Bigr]^{-1}\\circ\\dfrac{\\partial f}{\\partial x}$.",
+   "$\\xi'(x)=-\\dfrac{\\partial f}{\\partial x}\\circ\\Bigl[\\dfrac{\\partial f}{\\partial y}\\Bigr]^{-1}$.",
+   "$\\xi'(x)=\\Bigl[\\dfrac{\\partial f}{\\partial y}\\Bigr]^{-1}\\circ\\dfrac{\\partial f}{\\partial x}$.",
+   "$\\xi'(x)=-\\Bigl[\\dfrac{\\partial f}{\\partial x}\\Bigr]^{-1}\\circ\\dfrac{\\partial f}{\\partial y}$."
+  ],
+  "e": "Derivando $f(x,\\xi(x))=c$ pela Regra da Cadeia: $\\dfrac{\\partial f}{\\partial x}+\\dfrac{\\partial f}{\\partial y}\\circ\\xi'(x)=0$. Como $\\dfrac{\\partial f}{\\partial y}$ é um operador invertível de $\\R^n$, aplica-se sua inversa à esquerda. A ordem importa: $\\dfrac{\\partial f}{\\partial x}$ vai de $\\R^m$ em $\\R^n$, e $\\xi'(x)$ também; a composta na outra ordem nem faz sentido quando $m\\neq n$. Não é preciso decorar a fórmula: basta derivar a identidade.",
+  "d": 2,
+  "id": "cap5-be4841"
+ },
+ {
+  "t": 1,
+  "ref": "Seção 5.4 das notas",
+  "q": "Na demonstração do Teorema da Função Implícita, para $f\\colon W\\longrightarrow\\R^n$ com $W\\subset\\R^m\\times\\R^n$, o Teorema da Aplicação Inversa é aplicado a qual aplicação?",
+  "o": [
+   "$F(x,y)=\\bigl(x,f(x,y)\\bigr)$, de $W$ em $\\R^m\\times\\R^n$.",
+   "À própria $f$, de $W$ em $\\R^n$.",
+   "$G(x,y)=\\bigl(f(x,y),y\\bigr)$, de $W$ em $\\R^n\\times\\R^n$.",
+   "À aplicação parcial $y\\longmapsto f(a,y)$, com $x=a$ fixado."
+  ],
+  "e": "O Teorema da Aplicação Inversa exige o mesmo número de equações e de incógnitas; por isso completa-se o sistema com as $m$ equações triviais «$x=x$». A matriz de $F'(a,b)$ é triangular por blocos, com blocos diagonais $I$ e $\\frac{\\partial f}{\\partial y}(a,b)$, logo é invertível. Como $F$ não mexe na primeira coordenada, a inversa também não, e $F^{-1}(x,c)=(x,\\xi(x))$. Inverter só $y\\longmapsto f(a,y)$ resolveria a equação para $x=a$, sem dizer como a solução depende de $x$.",
+  "d": 3,
+  "id": "cap5-2534dd"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 5.5 das notas",
+  "q": "Seja $\\gamma\\colon\\R\\longrightarrow\\R^2$, $\\gamma(t)=(t^3-t,\\,t^2)$. Então $\\gamma$:",
+  "o": [
+   "é uma imersão em todos os pontos, mas não é injetiva.",
+   "não é imersão em $t=0$, pois $\\gamma'(0)$ tem uma coordenada nula.",
+   "não é imersão nos pontos $t=\\pm1/\\sqrt3$, onde $3t^2-1=0$.",
+   "é uma imersão injetiva."
+  ],
+  "e": "$\\gamma'(t)=(3t^2-1,\\,2t)$. A segunda coordenada só se anula em $t=0$, e aí a primeira vale $-1$; logo $\\gamma'(t)\\neq\\zero$ para todo $t$: basta uma coordenada não nula. Mas $\\gamma(1)=\\gamma(-1)=(0,1)$: uma imersão só é injetiva localmente.",
+  "d": 2,
+  "id": "cap5-910377"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 5.5 das notas",
+  "q": "Em quais pontos $g\\colon\\R^3\\longrightarrow\\R$, $g(x,y,z)=xyz$, é uma submersão?",
+  "o": [
+   "Nos pontos em que no máximo uma das coordenadas é nula.",
+   "Nos pontos em que $xyz\\neq0$.",
+   "Em todos os pontos, exceto a origem.",
+   "Em nenhum ponto, pois o domínio tem dimensão maior que o contradomínio."
+  ],
+  "e": "Uma função real é submersão em $a$ quando $\\nabla g(a)\\neq\\zero$. Aqui $\\nabla g=(yz,\\,xz,\\,xy)$, que se anula exatamente quando pelo menos duas coordenadas são nulas, isto é, nos três eixos. No ponto $(0,1,1)$, por exemplo, $g=0$, mas $\\nabla g=(1,0,0)\\neq\\zero$; já em $(0,0,1)$, que não é a origem, $\\nabla g=\\zero$. E é para submersões que a dimensão do domínio deve ser maior ou igual à do contradomínio.",
+  "d": 3,
+  "id": "cap5-8caad7"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 5.5 das notas",
+  "q": "Sejam $U\\subset\\R^m$ aberto e $g\\colon U\\longrightarrow\\R^p$ de classe $C^k$, com $p\\ge1$. A aplicação $f\\colon U\\longrightarrow\\R^{m+p}$, $f(x)=(x,g(x))$, é:",
+  "o": [
+   "uma imersão, qualquer que seja $g$.",
+   "uma imersão apenas nos pontos em que $g'(x)$ é injetiva.",
+   "uma submersão, qualquer que seja $g$.",
+   "uma imersão apenas se $g$ for injetiva."
+  ],
+  "e": "$f'(x)\\cdot v=(v,\\,g'(x)\\cdot v)$, e a primeira componente já mostra que $f'(x)\\cdot v=\\zero$ só para $v=\\zero$: a derivada é injetiva, mesmo que $g'(x)=0$. Todo gráfico é a imagem de uma imersão (que, aliás, é injetiva). Não pode ser submersão, pois $m\\lt m+p$.",
+  "d": 2,
+  "id": "cap5-2ed00f"
+ },
+ {
+  "t": 2,
+  "ref": "Seção 5.5 das notas",
+  "q": "Seja $\\gamma\\colon(0,2\\pi)\\longrightarrow\\R^2$, $\\gamma(t)=(\\sen2t,\\,\\sen t)$, cuja imagem é uma curva em forma de oito. Então $\\gamma$:",
+  "o": [
+   "é uma imersão injetiva, mas não é um homeomorfismo sobre a imagem.",
+   "é um homeomorfismo sobre a imagem, como toda imersão injetiva de classe $C^\\infty$.",
+   "não é injetiva, pois a curva passa duas vezes pela origem.",
+   "não é uma imersão em $t=\\pi$, onde a curva passa pela origem."
+  ],
+  "e": "$\\gamma'(t)=(2\\cos2t,\\,\\cos t)$: onde $\\cos t=0$ temos $\\cos2t=-1$, logo $\\gamma'(t)\\neq\\zero$ sempre. No intervalo aberto $(0,2\\pi)$ a origem só é atingida em $t=\\pi$, e $\\gamma$ é injetiva. Mas $\\gamma(t)\\to(0,0)=\\gamma(\\pi)$ quando $t\\to0$: há pontos da imagem arbitrariamente próximos de $\\gamma(\\pi)$ que vêm de parâmetros próximos de $0$, e a inversa é descontínua na origem. A forma local das imersões só garante um homeomorfismo sobre a imagem numa vizinhança de cada ponto do domínio.",
+  "d": 3,
+  "id": "cap5-b957bf"
  }
 ];
 var POR_TEMA = 4;
