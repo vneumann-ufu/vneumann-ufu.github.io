@@ -174,7 +174,7 @@ var BANK = [
   "ref": "Seção 4.1 das notas",
   "q": "Seja $f(x,y)=\\dfrac{x^2y}{x^4+y^2}$ para $(x,y)\\neq\\zero$ e $f(\\zero)=0$. Na origem:",
   "o": [
-   "todas as derivadas direcionais existem, mas $f$ não é diferenciável (nem contínua).",
+   "todas as derivadas direcionais existem, mas $f$ não é contínua.",
    "$f$ é diferenciável, pois todas as derivadas direcionais existem.",
    "nenhuma derivada direcional existe.",
    "$f$ é contínua, mas não diferenciável."
@@ -244,10 +244,10 @@ var BANK = [
   "ref": "Seção 4.2 das notas",
   "q": "Se $f\\colon U\\longrightarrow\\R^n$ é diferenciável no ponto $a$, então, necessariamente:",
   "o": [
-   "$f$ é contínua em $a$ e todas as derivadas direcionais de $f$ existem em $a$.",
+   "todas as derivadas direcionais de $f$ existem em $a$.",
    "as derivadas parciais de $f$ são contínuas em $a$.",
    "$f$ é de classe $C^1$ numa vizinhança de $a$.",
-   "$f'(a)$ é invertível."
+   "a transformação linear $f'(a)$ é invertível."
   ],
   "e": "Da definição, $|f(a+v)-f(a)|\\le|f'(a)||v|+|r(v)|\\to0$, e $\\frac{\\partial f}{\\partial v}(a)=f'(a)\\cdot v$. A função $t^2\\sen(1/t)$ é diferenciável em $0$ sem ser $C^1$ perto de $0$, e uma constante tem derivada nula.",
   "d": 1,
@@ -291,7 +291,7 @@ var BANK = [
    "$r(v)=(2a_2v_2,\\,a_2v_1+a_1v_2)$.",
    "$r(v)=(0,0)$."
   ],
-  "e": "$f(a+v)-f(a)=(v_1+2a_2v_2+v_2^2,\\ a_2v_1+a_1v_2+v_1v_2)$. A parte linear em $v$ é $f'(a)\\cdot v=(v_1+2a_2v_2,\\ a_2v_1+a_1v_2)$; sobra $r(v)=(v_2^2,v_1v_2)$, com $|r(v)|\\le2|v|^2$.",
+  "e": "A primeira coordenada de $f(a+v)-f(a)$ é $v_1+2a_2v_2+v_2^2$, e a segunda é $a_2v_1+a_1v_2+v_1v_2$. A parte linear em $v$ é $f'(a)\\cdot v$, de coordenadas $v_1+2a_2v_2$ e $a_2v_1+a_1v_2$; sobra $r(v)=(v_2^2,v_1v_2)$, com $|r(v)|\\le2|v|^2$.",
   "d": 2,
   "id": "cap4-f1c62a"
  },
@@ -300,9 +300,9 @@ var BANK = [
   "ref": "Seção 4.2 das notas",
   "q": "Sobre $f(x,y)=\\sqrt{|xy|}$ na origem:",
   "o": [
-   "As duas derivadas parciais existem e valem $0$, mas $f$ não é diferenciável.",
-   "$f$ é diferenciável, com $f'(\\zero)=0$.",
-   "As derivadas parciais não existem.",
+   "As derivadas parciais existem, mas $f$ não é diferenciável.",
+   "$f$ é diferenciável, com $f'(\\zero)=0$, pois as parciais são nulas.",
+   "As derivadas parciais não existem, pois $\\sqrt{|t|}$ não é derivável em $0$.",
    "Todas as derivadas direcionais existem e valem $0$."
   ],
   "e": "$f$ se anula nos eixos, logo as derivadas parciais são $0$. Se $f$ fosse diferenciável, a derivada direcional na direção $v=(1,1)$ seria $0$; mas $f(t,t)/t=|t|/t$ não tem limite quando $t\\to0$.",
@@ -328,8 +328,8 @@ var BANK = [
   "ref": "Seção 4.4 das notas",
   "q": "Sejam $U=\\R^2\\setminus\\{(x,0)\\colon x\\in\\R\\}$ e $f\\colon U\\longrightarrow\\R$ diferenciável com $f'(x)=0$ para todo $x\\in U$. Então:",
   "o": [
-   "$f$ é constante em cada um dos dois semiplanos, possivelmente com valores diferentes.",
-   "$f$ é constante em $U$.",
+   "$f$ é constante em cada um dos dois semiplanos.",
+   "$f$ é constante em $U$, pois sua derivada é nula em todo ponto.",
    "$f$ é linear, mas não necessariamente constante.",
    "nada se pode afirmar, pois $U$ não é convexo."
   ],
@@ -343,9 +343,9 @@ var BANK = [
   "q": "Seja $f\\colon\\R\\longrightarrow\\R$, $f(t)=t^2\\sen(1/t)$ para $t\\neq0$ e $f(0)=0$.",
   "o": [
    "$f$ é diferenciável em $\\R$, mas $f'$ não é contínua em $0$.",
-   "$f$ não é diferenciável em $0$.",
-   "$f$ é de classe $C^1$.",
-   "$f'(0)$ não existe, pois $\\sen(1/t)$ oscila."
+   "$f$ é contínua em $0$, mas não é diferenciável em $0$.",
+   "$f$ é de classe $C^1$, pois é diferenciável em $\\R$.",
+   "$f'(0)$ não existe, pois $\\sen(1/t)$ oscila perto de $0$."
   ],
   "e": "$f'(0)=\\lim_{t\\to0}t\\sen(1/t)=0$. Para $t\\neq0$, $f'(t)=2t\\sen(1/t)-\\cos(1/t)$, que não tem limite em $0$. Diferenciável não implica de classe $C^1$.",
   "d": 2,
@@ -398,12 +398,12 @@ var BANK = [
   "ref": "Seção 4.4 das notas",
   "q": "Seja $f$ de classe $C^1$ no aberto $U$, $[a,a+v]\\subset U$ e $r(v)=f(a+v)-f(a)-f'(a)\\cdot v$. Qual estimativa vale?",
   "o": [
-   "$|r(v)|\\le\\sup_{x\\in[a,a+v]}|f'(x)-f'(a)|\\cdot|v|$.",
+   "$|r(v)|\\le M|v|$, com $M=\\sup_{x\\in[a,a+v]}|f'(x)-f'(a)|$.",
    "$|r(v)|\\le|f'(a)|\\,|v|^2$.",
-   "$r(v)=\\zero$.",
-   "$|r(v)|\\le|v|^2$."
+   "$|r(v)|\\le M|v|^2$, com $M=\\sup_{x\\in[a,a+v]}|f'(x)|$.",
+   "$|r(v)|\\le|f'(a+v)-f'(a)|\\cdot|v|$."
   ],
-  "e": "Aplique a Desigualdade do Valor Médio a $g(x)=f(x)-f'(a)\\cdot x$, cuja derivada é $f'(x)-f'(a)$. Pela continuidade de $f'$, o supremo tende a $0$ com $v$; essa estimativa do resto é usada na demonstração do Teorema da Aplicação Inversa.",
+  "e": "Aplique a Desigualdade do Valor Médio a $g(x)=f(x)-f'(a)\\cdot x$, cuja derivada é $f'(x)-f'(a)$. Pela continuidade de $f'$, o supremo tende a $0$ com $v$; essa estimativa do resto é usada na demonstração do Teorema da Aplicação Inversa. Não basta comparar $f'$ nos extremos do segmento: para $f(x)=x^3/3-x^2/2$, $a=0$ e $v=1$, temos $f'(1)=f'(0)$ e $r(1)=-1/6$.",
   "d": 3,
   "id": "cap4-5e4787"
  },
@@ -412,10 +412,10 @@ var BANK = [
   "ref": "Seção 4.5 das notas",
   "q": "A função $f(x,y)=\\dfrac{xy}{x^2+y^2}$, $f(\\zero)=0$, tem derivadas parciais em todos os pontos de $\\R^2$, mas não é contínua na origem. Isso mostra que:",
   "o": [
-   "a existência das derivadas parciais não garante a diferenciabilidade; é preciso, por exemplo, que elas sejam contínuas.",
-   "$f$ é de classe $C^1$ em $\\R^2$.",
+   "a existência das derivadas parciais não garante a diferenciabilidade.",
+   "$f$ é de classe $C^1$ em $\\R^2$, pois as parciais existem em todo ponto.",
    "as derivadas parciais de $f$ não existem na origem.",
-   "$f$ é diferenciável na origem."
+   "$f$ é diferenciável na origem, embora não seja contínua."
   ],
   "e": "Diferenciável implica contínua, logo $f$ não é diferenciável em $\\zero$. As derivadas parciais existem, mas não são contínuas na origem, e o critério de classe $C^1$ não se aplica.",
   "d": 2,
@@ -426,9 +426,9 @@ var BANK = [
   "ref": "Seção 4.4 das notas",
   "q": "Na demonstração de que «$f'(x)=0$ para todo $x$ num aberto conexo $U$ implica $f$ constante», onde se usa a conexidade?",
   "o": [
-   "Para passar de «$f$ é constante em cada bola contida em $U$» a «$f$ é constante em $U$».",
+   "Para passar da constância em cada bola à constância em $U$.",
    "Para aplicar a Desigualdade do Valor Médio dentro de uma bola.",
-   "Para garantir que $f$ é contínua.",
+   "Para garantir que $f$ é contínua em todo ponto de $U$.",
    "Para garantir que as bolas são convexas."
   ],
   "e": "A Desigualdade do Valor Médio numa bola (que é convexa) mostra que o conjunto $\\{x\\colon f(x)=f(a)\\}$ é aberto; a continuidade mostra que ele é fechado em $U$. A conexidade entra no fim: um subconjunto não vazio, aberto e fechado em $U$ é o próprio $U$.",
@@ -440,10 +440,10 @@ var BANK = [
   "ref": "Seção 4.4 das notas",
   "q": "Sejam $f$ de classe $C^1$ no aberto $U$ e $K\\subset U$ compacto e convexo. Na prova de que $f|_K$ é lipschitziana, para que serve a convexidade de $K$?",
   "o": [
-   "Para garantir que o segmento entre dois pontos de $K$ está em $K$, onde $|f'|$ é limitada.",
+   "Para que o segmento entre dois pontos de $K$ esteja em $K$.",
    "Para garantir que $|f'|$ é limitada em $K$.",
-   "Para garantir que $f'$ é contínua.",
-   "Para nada: a hipótese é supérflua."
+   "Para garantir que $f'$ é contínua em $K$.",
+   "Para que $K$ esteja contido numa bola contida em $U$."
   ],
   "e": "A cota $M=\\max_K|f'|$ vem da compacidade de $K$ e da continuidade de $f'$. A convexidade permite aplicar a Desigualdade do Valor Médio ao segmento $[x,y]\\subset K$.",
   "d": 3,
@@ -454,8 +454,8 @@ var BANK = [
   "ref": "Seção 4.7 das notas",
   "q": "Para $f(x,y)=\\dfrac{xy(x^2-y^2)}{x^2+y^2}$, $f(\\zero)=0$, vale $\\dfrac{\\partial^2f}{\\partial x\\partial y}(\\zero)\\neq\\dfrac{\\partial^2f}{\\partial y\\partial x}(\\zero)$. Isso:",
   "o": [
-   "não contradiz o Teorema de Schwarz, pois $f$ não é de classe $C^2$ numa vizinhança de $\\zero$.",
-   "contradiz o Teorema de Schwarz.",
+   "não contradiz o Teorema de Schwarz, pois $f$ não é de classe $C^2$.",
+   "mostra que o Teorema de Schwarz falha em dimensão $2$.",
    "ocorre porque $f$ não é de classe $C^1$.",
    "é impossível, pois as derivadas mistas nem existem em $\\zero$."
   ],
@@ -496,7 +496,7 @@ var BANK = [
   "ref": "Seção 4.9 das notas",
   "q": "Seja $g(t)=e^{-1/t^2}$ para $t\\neq0$ e $g(0)=0$.",
   "o": [
-   "$g$ é de classe $C^\\infty$, todas as suas derivadas em $0$ são nulas e $g$ não é analítica.",
+   "$g$ é de classe $C^\\infty$, mas não é analítica.",
    "$g$ é analítica, por ser composta de funções analíticas.",
    "$g$ não é de classe $C^\\infty$ em $0$.",
    "$g$ coincide com sua série de Taylor numa vizinhança de $0$."
@@ -580,7 +580,7 @@ var BANK = [
   "ref": "Seção 4.6 das notas",
   "q": "Seja $\\varphi\\colon\\R^3\\times\\R^3\\times\\R^3\\longrightarrow\\R$, $\\varphi(u,v,w)=\\det[u\\ v\\ w]$ (determinante da matriz de colunas $u,v,w$). Qual afirmação é verdadeira?",
   "o": [
-   "$\\varphi$ é $3$-linear e $\\varphi(v,v,v)=0$ para todo $v$.",
+   "$\\varphi(v,v,v)=0$ para todo $v$.",
    "$\\varphi$ é linear em $\\R^9$.",
    "$\\varphi(2u,2v,2w)=2\\,\\varphi(u,v,w)$.",
    "$\\varphi(e_2,e_1,e_3)=1$."

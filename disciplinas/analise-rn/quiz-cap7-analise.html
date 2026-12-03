@@ -174,9 +174,9 @@ var BANK = [
   "ref": "Seção 7.1 das notas",
   "q": "Seja $h(t)=t^2$ em $X=[-1,1]$ e $f\\equiv1$. Comparando $\\int_{h(X)}f$ com $\\int_X(f\\circ h)|h'|$:",
   "o": [
-   "os valores são $1$ e $2$; a fórmula falha porque $h$ não é injetiva no interior de $X$.",
-   "os dois lados valem $1$.",
-   "os dois lados valem $2$.",
+   "os valores são $1$ e $2$, porque $h$ não é injetiva no interior de $X$.",
+   "os dois lados valem $1$, pois $h(X)=[0,1]$ é um intervalo de comprimento $1$.",
+   "os dois lados valem $2$, pois $X=[-1,1]$ tem comprimento $2$.",
    "os valores são $1$ e $2$; a fórmula falha apenas porque $h'(0)=0$."
   ],
   "e": "$h(X)=[0,1]$, logo o lado esquerdo vale $1$, e $\\int_{-1}^1|2t|\\,dt=2$. A falha vem de $h$ cobrir $[0,1]$ duas vezes. Compare com $h(t)=t^3$, que também tem $h'(0)=0$, mas é injetiva: aí os dois lados valem $2$.",
@@ -188,8 +188,8 @@ var BANK = [
   "ref": "Seção 7.1 das notas",
   "q": "Ao usar coordenadas polares em $X=[0,r]\\times[0,2\\pi]$, a aplicação não é injetiva em $\\rho=0$ nem em $\\theta\\in\\{0,2\\pi\\}$, e o jacobiano se anula em $\\rho=0$. Por que isso não atrapalha?",
   "o": [
-   "Porque esses problemas ocorrem só na fronteira de $X$, e o corolário do Teorema de Mudança de Variáveis exige injetividade e jacobiano não nulo apenas no interior.",
-   "Porque o jacobiano é positivo em todo $X$.",
+   "Porque eles ocorrem só na fronteira de $X$, que tem medida nula.",
+   "Porque o jacobiano $\\rho$ é positivo em todo o conjunto $X$.",
    "Porque a aplicação é um difeomorfismo de $\\R^2$ em $\\R^2$.",
    "Atrapalha: a fórmula só vale para o disco sem a origem."
   ],
@@ -230,10 +230,10 @@ var BANK = [
   "ref": "Seção 7.1 das notas",
   "q": "Quais são as hipóteses do Teorema de Mudança de Variáveis sobre $h$ e $X$?",
   "o": [
-   "$h$ é um difeomorfismo de classe $C^1$ entre abertos, e $X$ é compacto e J-mensurável, contido no domínio de $h$.",
-   "$h$ é contínua e bijetiva, e $X$ é limitado.",
+   "$h$ é um difeomorfismo de classe $C^1$, e $X$ é compacto e J-mensurável.",
+   "$h$ é contínua e bijetiva, e $X$ é limitado e J-mensurável.",
    "$h$ é de classe $C^1$ com $\\det h'\\neq0$ em todos os pontos, e $X$ é compacto.",
-   "$h$ é um difeomorfismo de classe $C^1$, e $X$ é aberto."
+   "$h$ é um difeomorfismo de classe $C^1$, e $X$ é aberto e limitado."
   ],
   "e": "Ter $h$ de classe $C^1$ com $\\det h'\\neq0$ em todos os pontos não garante a injetividade: derivada invertível em todos os pontos dá apenas um difeomorfismo local. E $X$ precisa ser J-mensurável para que as integrais façam sentido.",
   "d": 2,
@@ -258,9 +258,9 @@ var BANK = [
   "ref": "Seção 7.1 das notas",
   "q": "Em dimensão $1$, a fórmula é $\\int_{h(I)}f=\\int_If(h(t))\\,|h'(t)|\\,dt$. Por que aparece $|h'|$, e não $h'$ como no Cálculo?",
   "o": [
-   "Porque a integral sobre o conjunto $h(I)$ não tem orientação; se $h$ é decrescente, os extremos trocam de ordem.",
-   "Porque $h'$ pode se anular.",
-   "Porque $f$ pode ser negativa.",
+   "Porque a integral sobre o conjunto $h(I)$ não tem orientação.",
+   "Porque $h'$ pode se anular em pontos de $I$.",
+   "Porque $f$ pode ser negativa, e a integral deve ser positiva.",
    "Não há diferença: as duas fórmulas coincidem sempre."
   ],
   "e": "No Cálculo, $\\int_{h(a)}^{h(b)}$ é uma integral orientada, e para $h$ decrescente $h(a)\\gt h(b)$. Aqui integra-se sobre o intervalo $h(I)$, e o sinal é absorvido pelo módulo.",
@@ -356,8 +356,8 @@ var BANK = [
   "ref": "Seção 7.2 das notas",
   "q": "«Com $P(\\rho,\\theta)=(\\rho\\cos\\theta,\\rho\\sen\\theta)$ e $X=[0,r]\\times[0,4\\pi]$, a área do disco de raio $r$ é $\\int_X\\rho\\,d\\rho\\,d\\theta=2\\pi r^2$.» Qual hipótese não foi verificada?",
   "o": [
-   "A injetividade de $P$ no interior de $X$: cada ponto do disco é coberto duas vezes.",
-   "$P$ ser de classe $C^1$.",
+   "A injetividade de $P$ no interior de $X$.",
+   "$P$ ser de classe $C^1$ em todo o plano $\\R^2$.",
    "$X$ ser compacto e J-mensurável.",
    "O fator $|\\det P'|=\\rho$ ser contínuo."
   ],
@@ -440,8 +440,8 @@ var BANK = [
   "ref": "Seção 7.6 das notas",
   "q": "Na demonstração do Teorema de Mudança de Variáveis, a fórmula é provada primeiro perto de cada ponto. Como se passa ao compacto $X$ inteiro?",
   "o": [
-   "Divide-se $X$ em pedaços pequenos, usando o número de Lebesgue de uma cobertura, e somam-se as integrais.",
-   "Usa-se que $X$ é conexo.",
+   "Divide-se $X$ em pedaços pequenos e somam-se as integrais.",
+   "Usa-se que $X$ é conexo, ligando os pontos por caminhos.",
    "Aplica-se o Teorema de Bolzano–Weierstrass a uma sequência de blocos.",
    "Não é preciso: a fórmula local já é a fórmula global."
   ],
@@ -454,10 +454,10 @@ var BANK = [
   "ref": "Seção 7.3 das notas",
   "q": "Na demonstração do caso $n=1$, onde se usa que $h$ é de classe $C^1$, e não apenas derivável?",
   "o": [
-   "Na continuidade uniforme de $h'$ no intervalo compacto, que torna pequena a oscilação de $h'$ em intervalos pequenos.",
-   "Para garantir que $h$ é contínua.",
-   "Para aplicar o Teorema do Valor Médio.",
-   "Em nenhum lugar."
+   "Na continuidade uniforme de $h'$ no intervalo compacto.",
+   "Na continuidade de $h$, que não vale para funções apenas deriváveis.",
+   "Na aplicação do Teorema do Valor Médio a $h$.",
+   "Em nenhum lugar: basta que $h$ seja derivável."
   ],
   "e": "Compara-se $h'(t)$ com $h'(\\eta_i)$ dentro de cada intervalo da partição; o erro é controlado pela oscilação de $h'$, que tende a zero porque $h'$ é uniformemente contínua.",
   "d": 3,

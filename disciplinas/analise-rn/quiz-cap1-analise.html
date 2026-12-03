@@ -203,11 +203,11 @@ var BANK = [
   "q": "Para $x,y\\in\\R^n$, vale $|\\langle x,y\\rangle|=|x|\\,|y|$ se, e somente se:",
   "o": [
    "$x$ e $y$ são linearmente dependentes.",
-   "$x\\perp y$.",
-   "$x=y$.",
-   "$|x|=|y|$."
+   "$x$ e $y$ são ortogonais.",
+   "$y=\\alpha x$ para algum $\\alpha\\gt 0$.",
+   "$x$ e $y$ têm a mesma norma euclidiana."
   ],
-  "e": "É o caso de igualdade na desigualdade de Cauchy–Schwarz: na demonstração, a igualdade ocorre exatamente quando a componente de $x$ ortogonal a $y$ é nula. Se $x\\perp y$ e ambos são não nulos, o lado esquerdo é $0$.",
+  "e": "É o caso de igualdade na desigualdade de Cauchy–Schwarz: na demonstração, a igualdade ocorre exatamente quando a componente de $x$ ortogonal a $y$ é nula. Se $x\\perp y$ e ambos são não nulos, o lado esquerdo é $0$. Com $y=-x\\neq\\zero$ vale a igualdade, e $y$ não é múltiplo positivo de $x$.",
   "d": 2,
   "id": "cap1-94ae10"
  },
@@ -286,10 +286,10 @@ var BANK = [
   "ref": "Seção 1.4 das notas",
   "q": "Seja $x_k=\\bigl(1/k,(-1)^k\\bigr)\\in\\R^2$. Então:",
   "o": [
-   "$(x_k)$ tem exatamente dois valores de aderência, $(0,1)$ e $(0,-1)$, e não converge.",
-   "$(x_k)$ converge para $(0,0)$.",
-   "$(x_k)$ converge para $(0,1)$.",
-   "$(x_k)$ não tem valor de aderência."
+   "$(x_k)$ não converge e tem dois valores de aderência.",
+   "$(x_k)$ converge para $(0,0)$, pois $1/k\\to0$.",
+   "$(x_k)$ não converge, mas $(0,0)$ é valor de aderência.",
+   "$(x_k)$ não converge e não tem valor de aderência."
   ],
   "e": "Uma sequência em $\\R^n$ converge se, e somente se, cada coordenada converge; a segunda coordenada oscila. As subsequências de índices pares e ímpares convergem para $(0,1)$ e $(0,-1)$.",
   "d": 2,
@@ -370,9 +370,9 @@ var BANK = [
   "ref": "Seção 1.4 das notas",
   "q": "Na demonstração do Teorema de Bolzano–Weierstrass em $\\R^n$, por que as subsequências são escolhidas «uma dentro da outra»?",
   "o": [
-   "Porque a subsequência que faz convergir a primeira coordenada pode não fazer convergir a segunda.",
-   "Porque a sequência original pode não ser limitada.",
-   "Para que o limite não dependa da norma.",
+   "Porque os índices que fazem convergir uma coordenada podem não servir para a seguinte.",
+   "Porque a sequência original pode não ser limitada, e as subsequências corrigem isso.",
+   "Para que o limite obtido no final não dependa da norma escolhida em $\\R^n$.",
    "Porque em $\\R^n$ toda sequência limitada é monótona em alguma coordenada."
   ],
   "e": "Aplica-se o teorema da reta à primeira coordenada; depois, dentro dos índices obtidos, à segunda; e assim por diante. Uma subsequência de uma sequência convergente continua convergindo, e no fim todas as coordenadas convergem.",
@@ -384,12 +384,12 @@ var BANK = [
   "ref": "Seção 1.4 das notas",
   "q": "Qual condição é equivalente a «$(x_k)$ converge em $\\R^n$»?",
   "o": [
-   "Para todo $\\varepsilon\\gt 0$ existe $k_0$ tal que $k,l\\gt k_0$ implica $\\|x_k-x_l\\|\\lt\\varepsilon$.",
-   "$\\|x_{k+1}-x_k\\|\\to0$.",
-   "$(x_k)$ é limitada.",
+   "$(x_k)$ é uma sequência de Cauchy.",
+   "Para todo $\\varepsilon\\gt 0$ existe $k_0$ tal que $k\\gt k_0$ implica $\\|x_{k+1}-x_k\\|\\lt\\varepsilon$.",
+   "$(x_k)$ é limitada e possui um valor de aderência.",
    "$(x_k)$ possui uma subsequência convergente."
   ],
-  "e": "É a completude de $\\R^n$: convergir equivale a ser de Cauchy. A condição $\\|x_{k+1}-x_k\\|\\to0$ é mais fraca: em $\\R$, $x_k=\\sqrt k$ a satisfaz e não converge.",
+  "e": "É a completude de $\\R^n$: convergir equivale a ser de Cauchy. Comparar só termos consecutivos, isto é, pedir $\\|x_{k+1}-x_k\\|\\to0$, é mais fraco: em $\\R$, $x_k=\\sqrt k$ a satisfaz e não converge.",
   "d": 2,
   "id": "cap1-2f3880"
  },
@@ -413,7 +413,7 @@ var BANK = [
   "q": "Seja $\\|\\cdot\\|$ uma norma qualquer em $\\R^n$. Qual afirmação é sempre verdadeira?",
   "o": [
    "Uma sequência converge na norma $\\|\\cdot\\|$ se, e somente se, converge na norma euclidiana.",
-   "$\\|x\\|\\le|x|$ para todo $x$.",
+   "$\\|x\\|\\le|x|$ para todo $x$, pois a norma euclidiana é a maior de todas.",
    "A bola unitária de $\\|\\cdot\\|$ coincide com a da norma euclidiana.",
    "Existem conjuntos limitados para $\\|\\cdot\\|$ que não são limitados na norma euclidiana."
   ],
@@ -468,9 +468,9 @@ var BANK = [
   "ref": "Seção 1.5 das notas",
   "q": "Na demonstração de que quaisquer duas normas de $\\R^n$ são equivalentes, onde a dimensão finita é decisiva?",
   "o": [
-   "No uso do Teorema de Bolzano–Weierstrass para a sequência normalizada $(u_k)$.",
-   "Na desigualdade triangular.",
-   "Na propriedade $\\|\\alpha x\\|=|\\alpha|\\,\\|x\\|$.",
+   "No uso do Teorema de Bolzano–Weierstrass.",
+   "Na desigualdade triangular, que só vale em dimensão finita.",
+   "Na propriedade $\\|\\alpha x\\|=|\\alpha|\\,\\|x\\|$, usada para normalizar.",
    "Em nenhum lugar: o resultado vale em qualquer espaço vetorial."
   ],
   "e": "Supõe-se que a constante não existe, constrói-se $u_k$ com $|u_k|_S=1$ e $\\|u_k\\|\\to0$, e passa-se a uma subsequência convergente. Em dimensão infinita o resultado é falso.",
@@ -510,7 +510,7 @@ var BANK = [
   "ref": "Seção 1.6 das notas",
   "q": "Para $A,B\\in\\Lin(\\R^2)$, qual afirmação é sempre verdadeira?",
   "o": [
-   "$|BA|\\le|B|\\,|A|$, e a desigualdade pode ser estrita.",
+   "$|BA|\\le|B|\\,|A|$.",
    "$|BA|=|B|\\,|A|$.",
    "$|BA|\\ge|B|\\,|A|$.",
    "$|A+B|=|A|+|B|$."

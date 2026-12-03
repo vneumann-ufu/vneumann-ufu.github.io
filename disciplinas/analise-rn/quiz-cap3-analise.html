@@ -174,7 +174,7 @@ var BANK = [
   "ref": "Seção 3.2 das notas",
   "q": "Seja $f(x,y)=\\dfrac{xy}{x^2+y^2}$ para $(x,y)\\neq\\zero$ e $f(\\zero)=0$.",
   "o": [
-   "$f$ é contínua em $\\R^2\\setminus\\{\\zero\\}$, mas não em $\\zero$: ao longo da reta $y=x$, $f$ vale $1/2$.",
+   "$f$ é contínua em $\\R^2\\setminus\\{\\zero\\}$, mas não em $\\zero$.",
    "$f$ é contínua em $\\R^2$, pois $f(x,0)=f(0,y)=0$.",
    "$f$ é contínua em $\\zero$, pois $|f|\\le1/2$.",
    "$f$ é descontínua em todos os pontos dos eixos."
@@ -244,10 +244,10 @@ var BANK = [
   "ref": "Seção 3.3 das notas",
   "q": "Seja $f\\colon(0,1)\\longrightarrow\\R$ uniformemente contínua. Então:",
   "o": [
-   "$f$ é limitada e se estende continuamente a $[0,1]$.",
+   "$f$ é limitada.",
    "$f$ é constante.",
    "$f$ é lipschitziana.",
-   "$f$ pode não ser limitada."
+   "$f$ pode não ser limitada, como $1/x$."
   ],
   "e": "Uma aplicação uniformemente contínua leva sequências de Cauchy em sequências de Cauchy, e isso permite estendê-la ao fecho; a extensão é contínua no compacto $[0,1]$, logo limitada. A função $\\sqrt x$ é uniformemente contínua e não é lipschitziana.",
   "d": 3,
@@ -258,7 +258,7 @@ var BANK = [
   "ref": "Seção 3.3 das notas",
   "q": "Qual é a diferença entre «$f$ é contínua em $X$» e «$f$ é uniformemente contínua em $X$»?",
   "o": [
-   "Na continuidade uniforme, o mesmo $\\delta$ serve para todos os pontos: $\\delta$ depende só de $\\varepsilon$.",
+   "Na continuidade uniforme, $\\delta$ depende só de $\\varepsilon$, não do ponto.",
    "Na continuidade uniforme, o mesmo $\\varepsilon$ serve para todo $\\delta$.",
    "Na continuidade uniforme, $\\delta$ não depende de $\\varepsilon$.",
    "Não há diferença quando $X$ é limitado."
@@ -384,7 +384,7 @@ var BANK = [
   "ref": "Seção 3.5 das notas",
   "q": "Sobre conexidade e conexidade por caminhos em $\\R^n$:",
   "o": [
-   "para abertos as duas noções coincidem; em geral, conexo não implica conexo por caminhos.",
+   "as duas noções coincidem para abertos, mas não em geral.",
    "as duas noções coincidem para todo subconjunto de $\\R^n$.",
    "conexo por caminhos não implica conexo.",
    "as duas noções coincidem apenas para compactos."
@@ -399,11 +399,11 @@ var BANK = [
   "q": "Sejam $X\\subset\\R^n$ e $C\\subset\\R^n$ conexo, contendo um ponto de $X$ e um ponto de $\\R^n\\setminus X$. Então:",
   "o": [
    "$C$ contém algum ponto de $\\fr X$.",
-   "$C\\subset X$.",
+   "$C$ contém algum ponto de $\\inte X$.",
    "$C\\cap\\fr X=\\emptyset$ quando $X$ é aberto.",
    "$C$ não é limitado."
   ],
-  "e": "É o Teorema da Alfândega: se $C$ não encontrasse $\\fr X$, os conjuntos $C\\cap\\inte X$ e $C\\cap\\inte(\\R^n\\setminus X)$ formariam uma cisão não trivial de $C$.",
+  "e": "É o Teorema da Alfândega: se $C$ não encontrasse $\\fr X$, os conjuntos $C\\cap\\inte X$ e $C\\cap\\inte(\\R^n\\setminus X)$ formariam uma cisão não trivial de $C$. Não é preciso que $C$ encontre $\\inte X$: se $X=\\{\\zero\\}$, o interior de $X$ é vazio.",
   "d": 3,
   "id": "cap3-1ece9c"
  },
@@ -468,10 +468,10 @@ var BANK = [
   "ref": "Seção 3.5 das notas",
   "q": "Sejam $X$ conexo e $f\\colon X\\longrightarrow\\R$ contínua com $f(x)\\in\\Z$ para todo $x\\in X$. Por que $f$ é constante?",
   "o": [
-   "$f(X)$ é um conexo de $\\R$, isto é, um intervalo, e um intervalo contido em $\\Z$ tem no máximo um ponto.",
+   "Porque $f(X)$ é um intervalo contido em $\\Z$.",
    "Porque toda função contínua com valores inteiros é uniformemente contínua.",
    "Porque $X$ é compacto e $f$ atinge máximo e mínimo.",
-   "Porque $\\Z$ é fechado em $\\R$."
+   "Porque $\\Z$ é fechado em $\\R$ e $f$ é contínua."
   ],
   "e": "A imagem de um conexo por uma aplicação contínua é conexa, e os conexos de $\\R$ são os intervalos. Entre dois números reais distintos há sempre um número não inteiro; logo $f(X)$ não pode ter dois pontos.",
   "d": 2,

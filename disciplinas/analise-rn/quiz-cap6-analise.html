@@ -316,7 +316,7 @@ var BANK = [
   "o": [
    "O gráfico de uma função contínua $f\\colon[0,1]\\longrightarrow\\R$.",
    "O quadrado aberto $(0,1)^2$.",
-   "$(\\R\\setminus\\Q)^2$.",
+   "O conjunto $(\\R\\setminus\\Q)^2$ dos pontos de coordenadas irracionais.",
    "Qualquer conjunto de interior vazio."
   ],
   "e": "Pela continuidade uniforme, o gráfico é coberto por retângulos de altura $\\varepsilon$ cuja soma das áreas é $\\varepsilon$. Um conjunto de medida nula tem interior vazio, mas a recíproca é falsa: $(\\R\\setminus\\Q)^2$ tem interior vazio e não tem medida nula (senão $\\R^2$ seria reunião de dois conjuntos de medida nula).",
@@ -426,8 +426,8 @@ var BANK = [
   "ref": "Seção 6.5 das notas",
   "q": "«A função de Dirichlet em $[0,1]$ se anula fora de $\\Q\\cap[0,1]$, que tem medida nula; logo é integrável e tem integral $0$.» O que falha?",
   "o": [
-   "O resultado usado exige que o conjunto de medida nula seja compacto, e $\\Q\\cap[0,1]$ não é fechado.",
-   "$\\Q\\cap[0,1]$ não tem medida nula.",
+   "O conjunto de medida nula deveria ser compacto, e este não é.",
+   "$\\Q\\cap[0,1]$ não tem medida nula, pois é denso em $[0,1]$.",
    "A função de Dirichlet não é limitada.",
    "Nada falha: a função de Dirichlet é integrável."
   ],
@@ -440,12 +440,12 @@ var BANK = [
   "ref": "Seção 6.4 das notas",
   "q": "Sejam $f\\colon A\\longrightarrow\\R$ integrável e $g\\colon\\R\\longrightarrow\\R$ contínua. Na prova, pelo Teorema de Lebesgue, de que $g\\circ f$ é integrável, o passo central é:",
   "o": [
-   "$D_{g\\circ f}\\subset D_f$: onde $f$ é contínua, $g\\circ f$ também é.",
+   "$D_{g\\circ f}\\subset D_f$.",
    "$D_{g\\circ f}=D_g$.",
    "$g\\circ f$ é contínua em todos os pontos de $A$.",
    "$D_f\\subset D_{g\\circ f}$."
   ],
-  "e": "Como $f$ é integrável, $D_f$ tem medida nula; todo subconjunto de um conjunto de medida nula tem medida nula. É preciso verificar também que $g\\circ f$ é limitada: $g$ é limitada no compacto $[-M,M]\\supset f(A)$.",
+  "e": "Onde $f$ é contínua, $g\\circ f$ também é, o que dá $D_{g\\circ f}\\subset D_f$. Como $f$ é integrável, $D_f$ tem medida nula; todo subconjunto de um conjunto de medida nula tem medida nula. É preciso verificar também que $g\\circ f$ é limitada: $g$ é limitada no compacto $[-M,M]\\supset f(A)$.",
   "d": 3,
   "id": "cap6-2241a5"
  },
@@ -468,12 +468,12 @@ var BANK = [
   "ref": "Seção 6.6 das notas",
   "q": "Em $[0,1]^2$, seja $f(x,y)=1$ se $x=1/2$ e $y\\in\\Q$, e $f(x,y)=0$ nos demais pontos.",
   "o": [
-   "$f$ é integrável, mas $y\\longmapsto f(1/2,y)$ não é; por isso o Teorema de Fubini usa integrais inferior e superior na integração interna.",
-   "$f$ não é integrável.",
+   "$f$ é integrável, mas $y\\longmapsto f(1/2,y)$ não é.",
+   "$f$ não é integrável, pois $y\\longmapsto f(1/2,y)$ não é.",
    "O Teorema de Fubini não se aplica a $f$.",
    "$y\\longmapsto f(x,y)$ é integrável para todo $x$."
   ],
-  "e": "$D_f=\\{1/2\\}\\times[0,1]$ tem medida nula, logo $f$ é integrável (com integral $0$). Mas $f_{1/2}$ é a função de Dirichlet. As funções $\\varphi$ e $\\psi$ do teorema diferem apenas em $x=1/2$.",
+  "e": "$D_f=\\{1/2\\}\\times[0,1]$ tem medida nula, logo $f$ é integrável (com integral $0$). Mas $f_{1/2}$ é a função de Dirichlet. As funções $\\varphi$ e $\\psi$ do teorema diferem apenas em $x=1/2$. É por isso que o Teorema de Fubini usa integrais inferior e superior na integração interna.",
   "d": 3,
   "id": "cap6-7da269"
  },
@@ -552,12 +552,12 @@ var BANK = [
   "ref": "Seção 6.7 das notas",
   "q": "Sobre $X=\\Q\\cap[0,1]$:",
   "o": [
-   "$X$ tem medida nula, mas não é J-mensurável, pois $\\fr X=[0,1]$.",
+   "$X$ tem medida nula, mas não é J-mensurável.",
    "$X$ é J-mensurável, com volume $0$.",
-   "$X$ não tem medida nula.",
+   "$X$ não tem medida nula, pois é denso em $[0,1]$.",
    "$X$ é J-mensurável, com volume $1$."
   ],
-  "e": "Ser J-mensurável significa ter fronteira de medida nula. O volume interno de $X$ é $0$ e o externo é $1$. Para compactos, medida nula equivale a volume nulo, mas $X$ não é compacto.",
+  "e": "Ser J-mensurável significa ter fronteira de medida nula, e aqui $\\fr X=[0,1]$. O volume interno de $X$ é $0$ e o externo é $1$. Para compactos, medida nula equivale a volume nulo, mas $X$ não é compacto.",
   "d": 2,
   "id": "cap6-5b7831"
  },
@@ -620,7 +620,7 @@ var BANK = [
  {
   "t": 3,
   "ref": "Seção 6.8 das notas",
-  "q": "Qual é o volume do cone $\\{(x,y,t)\\colon0\\le t\\le h,\\ x^2+y^2\\le r^2(1-t/h)^2\\}$?",
+  "q": "Qual é o volume do cone formado pelos pontos $(x,y,t)$ com $0\\le t\\le h$ e $x^2+y^2\\le r^2(1-t/h)^2$?",
   "o": [
    "$\\pi r^2h/3$.",
    "$\\pi r^2h/2$.",
@@ -629,7 +629,7 @@ var BANK = [
   ],
   "e": "Integrando primeiro em $(x,y)$, a seção na altura $t$ é um disco de área $\\pi r^2(1-t/h)^2$, e $\\int_0^h\\pi r^2(1-t/h)^2dt=\\pi r^2h/3$.",
   "d": 3,
-  "id": "cap6-20fda7"
+  "id": "cap6-d8aab5"
  },
  {
   "t": 3,

@@ -174,9 +174,9 @@ var BANK = [
   "ref": "Seção 5.1 das notas",
   "q": "Seja $f\\colon\\R\\longrightarrow\\R$, $f(x)=x^3$.",
   "o": [
-   "$f$ é um homeomorfismo de classe $C^\\infty$, mas não é difeomorfismo, pois $f'(0)=0$.",
+   "$f$ é um homeomorfismo, mas não é um difeomorfismo.",
    "$f$ é um difeomorfismo, por ser bijetiva e de classe $C^\\infty$.",
-   "$f$ não é um homeomorfismo.",
+   "$f$ não é um homeomorfismo, pois $f'(0)=0$.",
    "$f^{-1}$ é diferenciável em $0$, com derivada $0$."
   ],
   "e": "Se $f^{-1}$ fosse diferenciável em $0$, a Regra da Cadeia daria $(f^{-1})'(0)\\cdot f'(0)=1$, impossível. De fato, $f^{-1}(y)=y^{1/3}$ não é diferenciável em $0$.",
@@ -188,7 +188,7 @@ var BANK = [
   "ref": "Seção 5.2 das notas",
   "q": "Seja $F\\subset\\R^n$ fechado e não vazio e $\\varphi\\colon F\\longrightarrow F$ uma contração. Então:",
   "o": [
-   "$\\varphi$ tem um único ponto fixo, que é o limite das iteradas $\\varphi^k(x_0)$ para qualquer $x_0\\in F$.",
+   "$\\varphi$ tem um único ponto fixo em $F$.",
    "$\\varphi$ tem ponto fixo apenas se $F$ for compacto.",
    "$\\varphi$ pode ter vários pontos fixos.",
    "as iteradas convergem, mas o limite pode não estar em $F$."
@@ -232,8 +232,8 @@ var BANK = [
   "o": [
    "$f$ é um difeomorfismo local em todo ponto, mas não é injetiva.",
    "$f$ é um difeomorfismo de $\\R^2$ sobre $\\R^2\\setminus\\{\\zero\\}$.",
-   "$f$ não é difeomorfismo local em $(0,0)$.",
-   "$f$ não é uma aplicação aberta."
+   "$f$ não é difeomorfismo local em $(0,0)$, pois $\\sen0=0$.",
+   "$f$ não é uma aplicação aberta, pois não é injetiva."
   ],
   "e": "$\\det Jf(x,y)=e^{2x}\\neq0$, logo $f$ é um difeomorfismo local em cada ponto e, por isso, aberta. Mas $f(x,y+2\\pi)=f(x,y)$: o Teorema da Aplicação Inversa é local.",
   "d": 2,
@@ -244,7 +244,7 @@ var BANK = [
   "ref": "Seção 5.4 das notas",
   "q": "Considere a equação $x^2+y^2=1$ perto do ponto $(1,0)$.",
   "o": [
-   "Não se pode escrever $y$ como função de $x$, mas pode-se escrever $x$ como função de classe $C^\\infty$ de $y$.",
+   "Pode-se escrever $x$ como função de $y$, mas não $y$ como função de $x$.",
    "Pode-se escrever $y$ como função de $x$, mas não $x$ como função de $y$.",
    "Pode-se escrever tanto $y$ como função de $x$ quanto $x$ como função de $y$.",
    "Não se pode escrever nenhuma das variáveis como função da outra."
@@ -286,9 +286,9 @@ var BANK = [
   "ref": "Seção 5.4 das notas",
   "q": "O sistema $x^2+y^2+z^2=3$, $x+y+z=3$ define $(y,z)$ como função de $x$ perto de $(1,1,1)$?",
   "o": [
-   "Não: a matriz das derivadas em relação a $(y,z)$ é singular em $(1,1,1)$; de fato, o plano tangencia a esfera e o conjunto das soluções é só esse ponto.",
-   "Sim, pelo Teorema da Função Implícita.",
-   "Sim, mas apenas para $x\\gt 1$.",
+   "Não: o plano tangencia a esfera, e a única solução é $(1,1,1)$.",
+   "Sim, pelo Teorema da Função Implícita aplicado em $(1,1,1)$.",
+   "Sim, mas apenas para $x\\ge1$ próximo de $1$.",
    "Não, porque há mais incógnitas que equações."
   ],
   "e": "A matriz é $\\begin{bmatrix}2y&2z\\\\1&1\\end{bmatrix}=\\begin{bmatrix}2&2\\\\1&1\\end{bmatrix}$, singular. A distância da origem ao plano é $3/\\sqrt3=\\sqrt3$, o raio da esfera: a interseção é um único ponto. Ter mais incógnitas que equações é justamente a situação do teorema.",
@@ -300,7 +300,7 @@ var BANK = [
   "ref": "Seção 5.3 das notas",
   "q": "«Se $f\\colon\\R^2\\longrightarrow\\R^2$ é de classe $C^1$ e $\\det f'(x)\\neq0$ para todo $x$, então $f$ é injetiva: dados $x\\neq y$, pelo Teorema da Aplicação Inversa existe um aberto $W\\ni x$ em que $f$ é injetiva; logo $f(x)\\neq f(y)$.» Onde está o erro?",
   "o": [
-   "O ponto $y$ pode não pertencer a $W$: o teorema só dá injetividade local.",
+   "O ponto $y$ pode não pertencer a $W$.",
    "O Teorema da Aplicação Inversa exige $f$ de classe $C^2$.",
    "O teorema não garante que $f|_W$ seja injetiva.",
    "Não há erro: a afirmação é verdadeira."
@@ -319,7 +319,7 @@ var BANK = [
    "Nos pontos dos eixos coordenados.",
    "Em nenhum ponto."
   ],
-  "e": "$\\det Jf(x,y)=\\det\\begin{bmatrix}1&2y\\\\2x&1\\end{bmatrix}=1-4xy$. Na origem o determinante é $1$, e $f$ é um difeomorfismo local ali.",
+  "e": "A matriz jacobiana é $Jf(x,y)=\\begin{bmatrix}1&2y\\\\2x&1\\end{bmatrix}$, de determinante $1-4xy$, que se anula exatamente quando $xy=\\tfrac14$. Na origem o determinante é $1$, e $f$ é um difeomorfismo local ali.",
   "d": 2,
   "id": "cap5-3eff98"
  },
@@ -356,8 +356,8 @@ var BANK = [
   "ref": "Seção 5.5 das notas",
   "q": "Seja $f\\colon\\R^3\\setminus\\{\\zero\\}\\longrightarrow\\R$, $f(x)=|x|^2$.",
   "o": [
-   "$f$ é submersão, e cada conjunto de nível $f^{-1}(c)$, $c\\gt 0$, é localmente levado por um difeomorfismo num pedaço de plano.",
-   "$f$ é imersão.",
+   "$f$ é submersão em todos os pontos do domínio.",
+   "$f$ é imersão em todos os pontos do domínio.",
    "$f$ não é submersão nos pontos com $x_3=0$.",
    "$f$ é submersão também na origem, se a incluirmos no domínio."
   ],
@@ -384,10 +384,10 @@ var BANK = [
   "ref": "Seção 5.5 das notas",
   "q": "Seja $f\\colon U\\longrightarrow\\R^n$ de classe $C^1$, $U\\subset\\R^m$ aberto, com $f'(a)$ injetiva. Então:",
   "o": [
-   "$f$ é injetiva numa vizinhança de $a$, mas pode não ser injetiva em $U$.",
-   "$f$ é injetiva em $U$.",
-   "$f(U)$ é aberto em $\\R^n$.",
-   "$m\\ge n$."
+   "$f$ é injetiva numa vizinhança de $a$.",
+   "$f$ é injetiva em todo o aberto $U$.",
+   "$f(U)$ é um subconjunto aberto de $\\R^n$.",
+   "$m\\ge n$, pois $f'(a)$ é injetiva."
   ],
   "e": "Pela forma local das imersões, $h(f(x))=(x,\\zero)$ perto de $a$, o que dá a injetividade local. Globalmente pode falhar: $t\\longmapsto(\\cos t,\\sen t)$ é imersão de $\\R$ em $\\R^2$. Imersões têm $m\\le n$, e para $m\\lt n$ a imagem nunca é aberta.",
   "d": 2,
@@ -426,10 +426,10 @@ var BANK = [
   "ref": "Seção 5.5 das notas",
   "q": "Seja $f\\colon\\R\\longrightarrow\\R$, $f(x)=x^2$.",
   "o": [
-   "O posto de $f'(x)$ é $1$ se $x\\neq0$ e $0$ se $x=0$; o Teorema do Posto não se aplica em vizinhanças de $0$.",
+   "O posto de $f'(x)$ é $1$ se $x\\neq0$ e $0$ se $x=0$.",
    "O posto de $f'(x)$ é constante igual a $1$.",
    "O posto de $f'(x)$ é constante igual a $0$.",
-   "O posto de $f'(x)$ é $2$."
+   "O posto de $f'(x)$ é $0$ se $x\\neq0$ e $1$ se $x=0$."
   ],
   "e": "O posto não é constante em nenhuma vizinhança de $0$. E não pode haver forma local $x\\longmapsto x$ ou $x\\longmapsto0$ perto de $0$: $f$ não é injetiva nem constante em vizinhança alguma de $0$.",
   "d": 1,
@@ -468,7 +468,7 @@ var BANK = [
   "ref": "Seção 5.5 das notas",
   "q": "Seja $F\\colon\\R^2\\longrightarrow\\R^3$, $F(x,y)=(x+y,\\,x-y,\\,xy)$. Então:",
   "o": [
-   "$F$ é uma imersão em todos os pontos e não é uma submersão em nenhum.",
+   "$F$ é uma imersão em todos os pontos.",
    "$F$ é uma submersão em todos os pontos.",
    "$F$ é uma imersão apenas fora da origem.",
    "$F$ não é uma imersão em nenhum ponto."

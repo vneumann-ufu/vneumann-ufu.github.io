@@ -230,12 +230,12 @@ var BANK = [
   "ref": "Seção 3 do resumo de pré-requisitos",
   "q": "Qual afirmação sobre sequências de números reais é verdadeira?",
   "o": [
-   "Toda sequência limitada possui uma subsequência convergente.",
+   "Toda sequência limitada tem subsequência convergente.",
    "Toda sequência limitada é convergente.",
-   "Toda sequência monótona é convergente.",
-   "Se $x_{k+1}-x_k\\to0$, então $(x_k)$ é de Cauchy."
+   "Toda sequência monótona tem subsequência convergente.",
+   "Se $x_{k+1}-x_k\\to0$, então $(x_k)$ é de Cauchy e converge."
   ],
-  "e": "É o Teorema de Bolzano–Weierstrass. A sequência $(-1)^k$ é limitada e não converge; $x_k=k$ é monótona e não converge; e $x_k=\\sqrt k$ satisfaz $x_{k+1}-x_k\\to0$ sem ser de Cauchy (nem limitada).",
+  "e": "É o Teorema de Bolzano–Weierstrass. A sequência $(-1)^k$ é limitada e não converge; $x_k=k$ é monótona e não tem subsequência convergente; e $x_k=\\sqrt k$ satisfaz $x_{k+1}-x_k\\to0$ sem ser de Cauchy (nem limitada).",
   "d": 2,
   "id": "pre-1aa2ef"
  },
@@ -272,9 +272,9 @@ var BANK = [
   "ref": "Seção 3 do resumo de pré-requisitos",
   "q": "A série $\\sum_{k\\ge1}(-1)^{k+1}/k$ converge. Sobre as séries obtidas reordenando seus termos:",
   "o": [
-   "Há reordenações com somas diferentes, porque a série não converge absolutamente.",
+   "Há reordenações que convergem para somas diferentes.",
    "Toda reordenação converge para a mesma soma, porque a série converge.",
-   "Nenhuma reordenação converge.",
+   "Nenhuma reordenação converge, exceto a própria série.",
    "Toda reordenação converge, mas possivelmente para outra soma."
   ],
   "e": "Só as séries absolutamente convergentes têm a soma independente da ordem. Como $\\sum1/k$ diverge, pelo Teorema de Riemann a série pode ser reordenada para convergir a qualquer valor ou para divergir. Nas notas, usamos a independência da ordem apenas para somas de termos não negativos.",
@@ -342,10 +342,10 @@ var BANK = [
   "ref": "Seção 6 do resumo de pré-requisitos",
   "q": "Seja $f\\colon[0,1]\\longrightarrow\\R$ com $f(x)=1$ se $x\\in\\Q$ e $f(x)=0$ caso contrário. Então:",
   "o": [
-   "a integral inferior é $0$, a superior é $1$, e $f$ não é integrável.",
+   "$f$ não é integrável: a integral inferior é $0$ e a superior é $1$.",
    "$f$ é integrável com integral $0$, pois $\\Q$ é enumerável.",
-   "$f$ é integrável com integral $1$.",
-   "as integrais inferior e superior valem $1/2$."
+   "$f$ é integrável com integral $1$, pois $\\Q$ é denso em $[0,1]$.",
+   "as integrais inferior e superior valem $1/2$, e $f$ é integrável."
   ],
   "e": "Todo intervalo de uma partição contém racionais e irracionais, logo $m_i=0$ e $M_i=1$: toda soma inferior vale $0$ e toda soma superior vale $1$. Na Análise no $\\R^n$ veremos que o problema é que $f$ é descontínua em todos os pontos.",
   "d": 1,
@@ -510,9 +510,9 @@ var BANK = [
   "ref": "Seção 3 do resumo de pré-requisitos",
   "q": "Seja $x_1=1$ e $x_{k+1}=\\sqrt{2+x_k}$. Então:",
   "o": [
-   "$(x_k)$ é crescente, limitada por $2$ e converge para $2$.",
+   "$(x_k)$ converge para $2$.",
    "$(x_k)$ converge para $\\sqrt2$.",
-   "$(x_k)$ diverge.",
+   "$(x_k)$ é crescente e diverge.",
    "$(x_k)$ converge para $1$."
   ],
   "e": "Por indução, $x_k\\lt 2$, e $x_{k+1}^2-x_k^2=2+x_k-x_k^2=(2-x_k)(1+x_k)\\gt 0$. Sendo monótona e limitada, converge para algum $L\\ge1$, que satisfaz $L=\\sqrt{2+L}$, isto é, $L=2$.",
@@ -524,7 +524,7 @@ var BANK = [
   "ref": "Seção 3 do resumo de pré-requisitos",
   "q": "Uma sequência $(x_k)$ satisfaz $|x_{k+1}-x_k|\\le2^{-k}$ para todo $k$. Então:",
   "o": [
-   "$(x_k)$ é de Cauchy e, portanto, converge.",
+   "$(x_k)$ converge.",
    "$(x_k)$ pode divergir.",
    "$(x_k)$ é monótona.",
    "$(x_k)$ converge para $0$."
@@ -594,9 +594,9 @@ var BANK = [
   "ref": "Seção 5 do resumo de pré-requisitos",
   "q": "Para $f(x)=x^3$, temos $f'(0)=0$. Então:",
   "o": [
-   "$0$ não é máximo nem mínimo local: $f'(c)=0$ é necessário, mas não suficiente, para um extremo local.",
-   "$0$ é um ponto de mínimo local.",
-   "$0$ é um ponto de máximo local.",
+   "$0$ não é ponto de máximo nem de mínimo local.",
+   "$0$ é um ponto de mínimo local, pois $f'(0)=0$.",
+   "$0$ é um ponto de máximo local, pois $f'(0)=0$.",
    "$f$ é constante numa vizinhança de $0$."
   ],
   "e": "$f$ assume valores negativos à esquerda de $0$ e positivos à direita. Num extremo local interior, a derivada se anula, mas a recíproca é falsa.",
@@ -608,12 +608,12 @@ var BANK = [
   "ref": "Seção 5 do resumo de pré-requisitos",
   "q": "Aproximando $e^x$ por $1+x+x^2/2$ no intervalo $[0,1/10]$, o resto de Lagrange garante que o erro é no máximo:",
   "o": [
-   "$e^{1/10}/6000$, que é menor que $0{,}0002$.",
-   "$1/1000$, mas não menos que isso.",
-   "$1/200$.",
-   "$e/6$."
+   "$e^{1/10}/6000$.",
+   "$1/6000$.",
+   "$e^{1/10}/24000$.",
+   "$e^{1/10}/60000$."
   ],
-  "e": "O resto é $\\dfrac{e^c}{3!}x^3$ com $0\\lt c\\lt x\\le1/10$, logo é no máximo $\\dfrac{e^{1/10}}{6}\\cdot\\dfrac1{1000}=\\dfrac{e^{1/10}}{6000}\\approx0{,}000184$.",
+  "e": "O resto é $\\dfrac{e^c}{3!}x^3$ com $0\\lt c\\lt x\\le1/10$, logo é no máximo $\\dfrac{e^{1/10}}{6}\\cdot\\dfrac1{1000}=\\dfrac{e^{1/10}}{6000}\\approx0{,}000184$. Um valor menor pode falhar: em $x=1/10$ o erro é cerca de $0{,}000171$, maior que $1/6000\\approx0{,}000167$.",
   "d": 3,
   "id": "pre-9be082"
  },

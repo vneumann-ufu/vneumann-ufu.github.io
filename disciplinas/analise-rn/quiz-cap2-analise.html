@@ -174,7 +174,7 @@ var BANK = [
   "ref": "Seção 2.1 das notas",
   "q": "Qual dos subconjuntos de $\\R^2$ é aberto?",
   "o": [
-   "$\\{(x,y)\\colon x^2+y^2\\lt 1\\}\\setminus\\{(x,0)\\colon x\\in\\R\\}$.",
+   "$\\{(x,y)\\colon x^2+y^2\\lt 1,\\ y\\neq0\\}$.",
    "$\\{(x,y)\\colon x\\gt 0,\\ y\\ge0\\}$.",
    "$\\{(x,y)\\colon x^2+y^2\\le1\\}$.",
    "$\\Q\\times\\R$."
@@ -258,9 +258,9 @@ var BANK = [
   "ref": "Seção 2.1 das notas",
   "q": "Sejam $A=[0,1]$ e $B=[1,2]$ em $\\R$. Então $\\inte(A\\cup B)$:",
   "o": [
-   "é $(0,2)$, estritamente maior que $\\inte A\\cup\\inte B$.",
-   "é $(0,1)\\cup(1,2)$.",
-   "é $[0,2]$.",
+   "é $(0,2)$, diferente de $\\inte A\\cup\\inte B$.",
+   "é $(0,1)\\cup(1,2)$, igual a $\\inte A\\cup\\inte B$.",
+   "é $[0,2]$, pois $A\\cup B$ é um intervalo.",
    "é $(0,2)$, igual a $\\inte A\\cup\\inte B$."
   ],
   "e": "$A\\cup B=[0,2]$, cujo interior é $(0,2)$. Já $\\inte A\\cup\\inte B=(0,1)\\cup(1,2)$ não contém $1$. Em geral, só vale $\\inte A\\cup\\inte B\\subset\\inte(A\\cup B)$.",
@@ -272,10 +272,10 @@ var BANK = [
   "ref": "Seção 2.3 das notas",
   "q": "Seja $X=(0,1]\\subset\\R$. O conjunto $F=(0,1/2]$ é:",
   "o": [
-   "fechado em $X$, embora não seja fechado em $\\R$.",
-   "aberto em $X$.",
+   "fechado em $X$, mas não em $\\R$.",
+   "aberto em $X$, mas não em $\\R$.",
    "nem aberto nem fechado em $X$.",
-   "fechado em $\\R$."
+   "fechado em $\\R$ e, por isso, fechado em $X$."
   ],
   "e": "$F=[0,1/2]\\cap X$, interseção de $X$ com um fechado de $\\R$. Não é aberto em $X$, pois toda bola de centro $1/2$ contém pontos de $X$ maiores que $1/2$; e não é fechado em $\\R$, pois $0\\in\\overline F\\setminus F$.",
   "d": 2,
@@ -286,7 +286,7 @@ var BANK = [
   "ref": "Seção 2.1 das notas",
   "q": "Para «provar» que a interseção de uma família qualquer de abertos $A_\\lambda$ é aberta, toma-se $x$ na interseção, raios $r_\\lambda\\gt 0$ com $B(x;r_\\lambda)\\subset A_\\lambda$ e $r$ igual ao «menor dos $r_\\lambda$». Onde está o erro?",
   "o": [
-   "Numa família infinita pode não existir um menor $r_\\lambda$, e o ínfimo dos raios pode ser $0$.",
+   "Numa família infinita, o ínfimo dos raios $r_\\lambda$ pode ser $0$.",
    "O raio $r_\\lambda$ deveria ser o mesmo para todos os $\\lambda$ desde o início.",
    "A bola $B(x;r)$ não está contida em $B(x;r_\\lambda)$, mesmo quando $r\\le r_\\lambda$.",
    "Não há erro: a interseção de qualquer família de abertos é aberta."
@@ -342,7 +342,7 @@ var BANK = [
   "ref": "Seção 2.4 das notas",
   "q": "Considere a cobertura do intervalo $(0,1)$ pelos abertos $A_k=(1/k,1)$, $k\\ge2$.",
   "o": [
-   "Ela não admite subcobertura finita, o que mostra que $(0,1)$ não é compacto.",
+   "Ela não admite subcobertura finita.",
    "Ela admite subcobertura finita, pois $(0,1)$ é limitado.",
    "Ela não é uma cobertura de $(0,1)$.",
    "Os abertos $A_2$ e $A_3$ já cobrem $(0,1)$."
@@ -356,8 +356,8 @@ var BANK = [
   "ref": "Seção 2.5 das notas",
   "q": "Sejam $X=\\{(x,0)\\colon x\\in\\R\\}$ e $Y=\\{(x,1/x)\\colon x\\gt 0\\}$, fechados e disjuntos. Então $d(X,Y)$:",
   "o": [
-   "vale $0$ e não é atingida, o que não contradiz as notas, pois nenhum dos conjuntos é compacto.",
-   "vale $1$.",
+   "vale $0$, mas não é atingida em nenhum par de pontos.",
+   "vale $1$, atingida nos pontos $(1,0)$ e $(1,1)$.",
    "é positiva, pois $X$ e $Y$ são fechados e disjuntos.",
    "vale $0$ e é atingida em algum par $(x,y)\\in X\\times Y$."
   ],
@@ -426,9 +426,9 @@ var BANK = [
   "ref": "Seção 2.4 das notas",
   "q": "Seja $x_k\\to a$ e $K=\\{a\\}\\cup\\{x_k\\colon k\\in\\N\\}$. Para provar, por coberturas, que $K$ é compacto, o argumento correto começa assim:",
   "o": [
-   "Seja $(A_\\lambda)$ uma cobertura aberta qualquer de $K$; um dos abertos contém $a$ e, com ele, todos os $x_k$ a partir de um certo índice.",
+   "Dada uma cobertura aberta qualquer de $K$, tome um aberto dela que contenha $a$.",
    "Escolha a cobertura formada pelas bolas $B(a;1)$ e $B(x_k;1)$; ela tem subcobertura finita.",
-   "Basta exibir uma cobertura finita de $K$ por abertos.",
+   "Basta exibir uma cobertura de $K$ por um número finito de conjuntos abertos.",
    "Como $K$ é enumerável, toda cobertura aberta de $K$ é enumerável, e por isso tem subcobertura finita."
   ],
   "e": "A cobertura é dada e arbitrária; não se pode escolhê-la. O aberto que contém o limite cobre todos os termos, exceto um número finito, e cada um destes está em algum aberto da cobertura.",
@@ -440,12 +440,12 @@ var BANK = [
   "ref": "Seção 2.4 das notas",
   "q": "Sejam $K$ compacto e $F$ fechado. Na prova de que $K\\cap F$ é compacto, toma-se uma sequência $(x_k)$ em $K\\cap F$ e uma subsequência $x_{k_j}\\to a\\in K$. Por que $a\\in F$?",
   "o": [
-   "Porque $F$ é fechado: o limite de uma sequência convergente de pontos de $F$ pertence a $F$.",
-   "Porque $K$ é limitado.",
+   "Porque $F$ é fechado e os pontos $x_{k_j}$ estão em $F$.",
+   "Porque $K$ é compacto e $a\\in K$.",
    "Porque toda subsequência de uma sequência em $F$ converge.",
    "Porque $K\\cap F$ é aberto em $K$."
   ],
-  "e": "A compacidade de $K$ fornece a subsequência convergente e garante $a\\in K$; a hipótese «$F$ fechado» é usada exatamente para concluir que $a\\in F$.",
+  "e": "A compacidade de $K$ fornece a subsequência convergente e garante $a\\in K$; a hipótese «$F$ fechado» é usada exatamente para concluir que $a\\in F$: o limite de uma sequência convergente de pontos de um fechado pertence a ele.",
   "d": 3,
   "id": "cap2-4c1c60"
  },
