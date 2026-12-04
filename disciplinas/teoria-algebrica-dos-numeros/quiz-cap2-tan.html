@@ -1988,7 +1988,7 @@ var JOGO_ID = "tan";
       '<h1 class="fantasia">' + LOCAL.titulo + '</h1><p class="sub">' + INFO.titulo + " · " + INFO.capitulo + "</p>" +
       "<p>Albeir tem 17 anos, sabe matemática e foi parar num mundo mágico. Aqui a magia nasce do conhecimento matemático: cada questão é um feitiço, e as quatro alternativas são formas de lançá-lo. <strong>Só a resposta correta faz a magia funcionar.</strong></p>" +
       '<ul class="temas">' + temas + "</ul>" +
-      '<label for="nome">Nome</label><input id="nome" type="text" autocomplete="name" placeholder="Digite seu nome completo" value="' + esc(E.nome) + '">' +
+      '<label for="nome">Nome</label><input id="nome" type="text" autocomplete="given-name" placeholder="Digite seu primeiro nome" value="' + esc(E.nome) + '">' +
       (REG_URL ? '<label for="matricula" class="rot2">Matrícula <span class="opc">(opcional)</span></label>' +
         '<input id="matricula" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Seu número de matrícula" value="' + esc(E.matricula) + '">' +
         '<p class="nota-reg">Se você informar a matrícula, o resultado das suas partidas será registrado para o professor acompanhar as dificuldades da turma.</p>' : "") +
@@ -2007,7 +2007,7 @@ var JOGO_ID = "tan";
       conferir(n, m).then(function (r) {
         conferindo = false; botao.disabled = false;
         if (r === "nao") {
-          aviso.className = "aviso"; aviso.textContent = "Nome e matrícula não conferem com a lista da turma. Confira os dois campos (o nome deve ser o completo) ou deixe a matrícula em branco para jogar sem registro.";
+          aviso.className = "aviso"; aviso.textContent = "Nome e matrícula não conferem com a lista da turma. Confira os dois campos (no nome, só o primeiro nome) ou deixe a matrícula em branco para jogar sem registro.";
           campoM.focus(); return;
         }
         aviso.textContent = "";
