@@ -405,27 +405,27 @@ var BANK = [
  {
   "t": 1,
   "ref": "Seção 10.4 das notas",
-  "q": "Um homomorfismo de anéis $\\psi \\colon A \\longrightarrow B$ é injetor se, e somente se:",
+  "q": "Um homomorfismo de anéis $\\varphi \\colon A \\longrightarrow B$ é injetor se, e somente se:",
   "o": [
-   "$\\ker \\psi = \\{0\\}$",
-   "$\\ker \\psi = A$",
-   "$\\psi (1) = 1$",
+   "$\\ker \\varphi = \\{0\\}$",
+   "$\\ker \\varphi = A$",
+   "$\\varphi (1) = 1$",
    "$B$ é um corpo"
   ],
-  "e": "$\\psi$ é, em particular, homomorfismo dos grupos aditivos, e para estes vale: injetor $\\iff$ núcleo trivial.",
+  "e": "$\\varphi$ é, em particular, homomorfismo dos grupos aditivos, e para estes vale: injetor $\\iff$ núcleo trivial.",
   "d": 1
  },
  {
   "t": 1,
   "ref": "Seção 10.3 das notas",
-  "q": "A conjugação $\\psi \\colon \\C \\longrightarrow \\C$, $\\psi (z) = \\overline{z}$, é:",
+  "q": "A conjugação $\\varphi \\colon \\C \\longrightarrow \\C$, $\\varphi (z) = \\overline{z}$, é:",
   "o": [
    "um isomorfismo de anéis",
    "um homomorfismo não injetor",
    "um homomorfismo não sobrejetor",
    "não é homomorfismo de anéis"
   ],
-  "e": "$\\operatorname{conj}(z + w) = \\overline{z} + \\overline{w}$ e $\\operatorname{conj}(zw) = \\overline{z} \\overline{w}$; além disso $\\psi \\circ \\psi = I$, então $\\psi$ é bijetora.",
+  "e": "$\\operatorname{conj}(z + w) = \\overline{z} + \\overline{w}$ e $\\operatorname{conj}(zw) = \\overline{z} \\overline{w}$; além disso $\\varphi \\circ \\varphi = I$, então $\\varphi$ é bijetora.",
   "d": 2
  },
  {
@@ -560,28 +560,28 @@ var BANK = [
  },
  {
   "t": 1,
-  "ref": "Seção 10.3 das notas",
-  "q": "A função $f\\colon \\C \\longrightarrow M_{2}(\\R)$, $f(a + bi) =$ matriz de linhas $(a, -b)$ e $(b, a)$, é:",
+  "ref": "Seção 10.4 das notas",
+  "q": "A função $f\\colon \\C \\longrightarrow M_{2}(\\R)$, $f(a + bi) =$ matriz de linhas $(a, b)$ e $(-b, a)$, é:",
   "o": [
    "um homomorfismo injetor de anéis.",
    "um isomorfismo de anéis.",
    "não é homomorfismo, pois $M_{2}(\\R)$ não é comutativo.",
    "um homomorfismo com núcleo $\\R$."
   ],
-  "e": "Soma e produto se correspondem (confira com $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$), e $f(z) = 0$ só para $z = 0$. Não é sobrejetor: a matriz de linhas $(1, 0)$ e $(0, 2)$ não está na imagem.",
+  "e": "Soma e produto se correspondem (confira com $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$), e $f(z) = 0$ só para $z = 0$, logo $\\ker f = \\{0\\}$ e $f$ é injetor. Não é sobrejetor: toda matriz $f(z)$ tem as duas entradas da diagonal iguais, e a matriz de linhas $(1, 1)$ e $(0, -1)$ não tem.",
   "d": 3
  },
  {
   "t": 1,
   "ref": "Seção 10.4 das notas",
-  "q": "Sejam $A$ um anel com unidade, $B$ um domínio de integridade e $\\psi \\colon A \\longrightarrow B$ um homomorfismo de anéis com $\\psi \\neq 0$. Quanto vale $\\psi (1_{A})$?",
+  "q": "Sejam $A$ um anel com unidade, $B$ um domínio de integridade e $\\varphi \\colon A \\longrightarrow B$ um homomorfismo de anéis com $\\varphi \\neq 0$. Quanto vale $\\varphi (1_{A})$?",
   "o": [
    "$1_{B}$",
    "$0_{B}$",
    "pode ser qualquer elemento de $B$",
    "$-1_{B}$"
   ],
-  "e": "$\\psi (1_{A})\\psi (1_{A}) = \\psi (1_{A}) = \\psi (1_{A})1_{B}$. Se $\\psi (1_{A}) = 0$, então $\\psi (a) = \\psi (a)\\psi (1_{A}) = 0$ para todo $a$. Logo $\\psi (1_{A}) \\neq 0$ e, cancelando no domínio $B$, $\\psi (1_{A}) = 1_{B}$.",
+  "e": "$\\varphi (1_{A})\\varphi (1_{A}) = \\varphi (1_{A}) = \\varphi (1_{A})1_{B}$. Se $\\varphi (1_{A}) = 0$, então $\\varphi (a) = \\varphi (a)\\varphi (1_{A}) = 0$ para todo $a$. Logo $\\varphi (1_{A}) \\neq 0$ e, cancelando no domínio $B$, $\\varphi (1_{A}) = 1_{B}$.",
   "d": 3
  },
  {
@@ -613,27 +613,27 @@ var BANK = [
  {
   "t": 2,
   "ref": "Seção 10.3 das notas",
-  "q": "<b>Ache o erro.</b> <i>Afirmação:</i> todo homomorfismo de anéis $\\psi \\colon A \\longrightarrow B$, entre anéis com unidade, satisfaz $\\psi (1) = 1$.<br><i>“Demonstração”:</i><br>(1) $\\psi (1) = \\psi (1 \\cdot 1) = \\psi (1)\\psi (1)$.<br>(2) Cancelando $\\psi (1)$, obtemos $1 = \\psi (1)$.<br>Onde está o erro?",
+  "q": "<b>Ache o erro.</b> <i>Afirmação:</i> todo homomorfismo de anéis $\\varphi \\colon A \\longrightarrow B$, entre anéis com unidade, satisfaz $\\varphi (1) = 1$.<br><i>“Demonstração”:</i><br>(1) $\\varphi (1) = \\varphi (1 \\cdot 1) = \\varphi (1)\\varphi (1)$.<br>(2) Cancelando $\\varphi (1)$, obtemos $1 = \\varphi (1)$.<br>Onde está o erro?",
   "o": [
-   "No passo (2): cancelar $\\psi (1)$ exige $\\psi (1) \\neq 0$ e $B$ sem divisores de zero.",
-   "No passo (1): $\\psi (1 \\cdot 1) \\neq \\psi (1)\\psi (1)$ em geral, pois $\\psi$ só preserva a soma.",
+   "No passo (2): cancelar $\\varphi (1)$ exige $\\varphi (1) \\neq 0$ e $B$ sem divisores de zero.",
+   "No passo (1): $\\varphi (1 \\cdot 1) \\neq \\varphi (1)\\varphi (1)$ em geral, pois $\\varphi$ só preserva a soma.",
    "A afirmação vale sempre, e a prova está certa.",
    "O erro é que $1 \\cdot 1 \\neq 1$ quando o anel não é comutativo."
   ],
-  "e": "$\\psi (1)\\psi (1) = \\psi (1) \\cdot 1$ dá $\\psi (1)(\\psi (1) - 1) = 0$; num domínio, com $\\psi (1) \\neq 0$, conclui-se $\\psi (1) = 1$. Sem essas hipóteses, falha: além do exemplo, o homomorfismo nulo tem $\\psi (1) = 0$.",
+  "e": "$\\varphi (1)\\varphi (1) = \\varphi (1) \\cdot 1$ dá $\\varphi (1)(\\varphi (1) - 1) = 0$; num domínio, com $\\varphi (1) \\neq 0$, conclui-se $\\varphi (1) = 1$. Sem essas hipóteses, falha: além do exemplo, o homomorfismo nulo tem $\\varphi (1) = 0$.",
   "d": 3
  },
  {
   "t": 2,
   "ref": "Seção 10.4 das notas",
-  "q": "<b>Hipótese e objetivo.</b> Seja $\\psi \\colon A \\longrightarrow B$ um homomorfismo de anéis e $C$ um subanel de $A$. Na prova de que $\\psi (C)$ é subanel de $B$, qual é o passo do produto?",
+  "q": "<b>Hipótese e objetivo.</b> Seja $\\varphi \\colon A \\longrightarrow B$ um homomorfismo de anéis e $C$ um subanel de $A$. Na prova de que $\\varphi (C)$ é subanel de $B$, qual é o passo do produto?",
   "o": [
-   "$\\psi (c_{1})\\psi (c_{2}) = \\psi (c_{1}c_{2})$, com $c_{1}c_{2} \\in C$.",
-   "$\\psi (c_{1})\\psi (c_{2}) = \\psi (c_{1}) + \\psi (c_{2})$, com $c_{1} + c_{2} \\in C$.",
-   "$\\psi (c_{1})\\psi (c_{2}) \\in B$, pois $B$ é anel.",
-   "$c_{1}c_{2} \\in A$, logo $\\psi (c_{1}c_{2}) \\in \\psi (C)$."
+   "$\\varphi (c_{1})\\varphi (c_{2}) = \\varphi (c_{1}c_{2})$, com $c_{1}c_{2} \\in C$.",
+   "$\\varphi (c_{1})\\varphi (c_{2}) = \\varphi (c_{1}) + \\varphi (c_{2})$, com $c_{1} + c_{2} \\in C$.",
+   "$\\varphi (c_{1})\\varphi (c_{2}) \\in B$, pois $B$ é anel.",
+   "$c_{1}c_{2} \\in A$, logo $\\varphi (c_{1}c_{2}) \\in \\varphi (C)$."
   ],
-  "e": "Para estar em $\\psi (C)$, o produto precisa ser a imagem de um elemento de $C$. Como $\\psi$ preserva o produto e $C$ é subanel, $c_{1}c_{2} \\in C$ serve. Estar em $B$ não basta, e $c_{1}c_{2} \\in A$ não garante imagem em $\\psi (C)$.",
+  "e": "Para estar em $\\varphi (C)$, o produto precisa ser a imagem de um elemento de $C$. Como $\\varphi$ preserva o produto e $C$ é subanel, $c_{1}c_{2} \\in C$ serve. Estar em $B$ não basta, e $c_{1}c_{2} \\in A$ não garante imagem em $\\varphi (C)$.",
   "d": 2
  },
  {
@@ -652,14 +652,14 @@ var BANK = [
  {
   "t": 2,
   "ref": "Seção 10.3 das notas",
-  "q": "<b>Lacunas.</b> Prove que a composta de homomorfismos de anéis $\\psi \\colon A \\longrightarrow B$ e $\\varphi \\colon B \\longrightarrow C$ é homomorfismo: $(\\varphi \\circ \\psi)(ab) = \\varphi (\\psi (ab)) = \\varphi$(______) $= \\varphi (\\psi (a))\\varphi (\\psi (b))$. O que preenche a lacuna?",
+  "q": "<b>Lacunas.</b> Prove que a composta de homomorfismos de anéis $\\varphi \\colon A \\longrightarrow B$ e $\\psi \\colon B \\longrightarrow C$ é homomorfismo: $(\\psi \\circ \\varphi)(ab) = \\psi (\\varphi (ab)) = \\psi$(______) $= \\psi (\\varphi (a))\\psi (\\varphi (b))$. O que preenche a lacuna?",
   "o": [
-   "$\\psi (a)\\psi (b)$",
-   "$\\psi (a) + \\psi (b)$",
+   "$\\varphi (a)\\varphi (b)$",
+   "$\\varphi (a) + \\varphi (b)$",
    "$ab$",
-   "$\\varphi (a)\\varphi (b)$"
+   "$\\psi (a)\\psi (b)$"
   ],
-  "e": "Primeiro $\\psi$ preserva o produto: $\\psi (ab) = \\psi (a)\\psi (b)$; depois $\\varphi$ preserva o produto de $\\psi (a)$ e $\\psi (b)$. A soma se faz do mesmo modo. “$\\varphi (a)$” nem faz sentido: $a$ está em $A$, e $\\varphi$ é definida em $B$.",
+  "e": "Primeiro $\\varphi$ preserva o produto: $\\varphi (ab) = \\varphi (a)\\varphi (b)$; depois $\\psi$ preserva o produto de $\\varphi (a)$ e $\\varphi (b)$. A soma se faz do mesmo modo. “$\\psi (a)$” nem faz sentido: $a$ está em $A$, e $\\psi$ é definida em $B$.",
   "d": 2
  },
  {
@@ -672,20 +672,20 @@ var BANK = [
    "A função $x \\longmapsto 2x$, de $\\Z$ em $2\\Z$, não é homomorfismo de anéis.",
    "$\\Z$ e $2\\Z$ têm quantidades diferentes de elementos, pois $2\\Z \\subseteq \\Z$."
   ],
-  "e": "Se $\\psi \\colon \\Z \\longrightarrow 2\\Z$ fosse isomorfismo, $\\psi (1)$ seria unidade de $2\\Z$: $\\psi (1)\\psi (b) = \\psi (1 \\cdot b) = \\psi (b)$, e todo elemento de $2\\Z$ é um $\\psi (b)$. Uma função que falha não prova que nenhuma serve; e $(\\Z, +)$ e $(2\\Z, +)$ são isomorfos como grupos. Há anéis isomorfos a subanéis próprios, como $\\Z[x]$ e $\\Z[x^{2}]$.",
+  "e": "Se $\\varphi \\colon \\Z \\longrightarrow 2\\Z$ fosse isomorfismo, $\\varphi (1)$ seria unidade de $2\\Z$: $\\varphi (1)\\varphi (b) = \\varphi (1 \\cdot b) = \\varphi (b)$, e todo elemento de $2\\Z$ é um $\\varphi (b)$. Uma função que falha não prova que nenhuma serve; e $(\\Z, +)$ e $(2\\Z, +)$ são isomorfos como grupos. Há anéis isomorfos a subanéis próprios, como $\\Z[x]$ e $\\Z[x^{2}]$.",
   "d": 2
  },
  {
   "t": 2,
   "ref": "Seção 10.4 das notas",
-  "q": "<b>Lacunas.</b> Seja $\\psi \\colon A \\longrightarrow B$ um homomorfismo de anéis. Para provar que $\\ker \\psi$ é fechado para o produto, sejam $a$, $b \\in \\ker \\psi$; então $\\psi (ab) =$ ______ $= 0$. O que preenche a lacuna?",
+  "q": "<b>Lacunas.</b> Seja $\\varphi \\colon A \\longrightarrow B$ um homomorfismo de anéis. Para provar que $\\ker \\varphi$ é fechado para o produto, sejam $a$, $b \\in \\ker \\varphi$; então $\\varphi (ab) =$ ______ $= 0$. O que preenche a lacuna?",
   "o": [
-   "$\\psi (a)\\psi (b) = 0 \\cdot 0$",
-   "$\\psi (a) + \\psi (b) = 0 + 0$",
+   "$\\varphi (a)\\varphi (b) = 0 \\cdot 0$",
+   "$\\varphi (a) + \\varphi (b) = 0 + 0$",
    "$ab \\cdot 0$",
-   "$\\psi (a)\\psi (b) = 1 \\cdot 1$"
+   "$\\varphi (a)\\varphi (b) = 1 \\cdot 1$"
   ],
-  "e": "$\\psi$ preserva o produto e $\\psi (a) = \\psi (b) = 0$. Vale até mais: $\\psi (xa) = \\psi (x) \\cdot 0 = 0$ para todo $x \\in A$, e $\\ker \\psi$ é um ideal (Capítulo $11$).",
+  "e": "$\\varphi$ preserva o produto e $\\varphi (a) = \\varphi (b) = 0$. Vale até mais: $\\varphi (xa) = \\varphi (x) \\cdot 0 = 0$ para todo $x \\in A$, e $\\ker \\varphi$ é um ideal (Capítulo $11$).",
   "d": 1
  },
  {
@@ -856,6 +856,84 @@ var BANK = [
   ],
   "e": "A condição é $\\overline{k}^{2} = \\overline{k}$, isto é, $20 \\mid k(k - 1)$: $k \\equiv 0$ ou $1 \\pmod{4}$ e $k \\equiv 0$ ou $1 \\pmod{5}$. Isso dá $0$, $1$, $5$ e $16$. Preservar a soma só garante homomorfismo de grupos; e $\\overline{3}^{2} = \\overline{9} \\neq \\overline{3}$ mostra que ser invertível não basta.",
   "d": 3
+ },
+ {
+  "t": 1,
+  "ref": "Seção 10.4 das notas",
+  "d": 1,
+  "q": "Seja $\\psi\\colon \\Z_{6} \\longrightarrow \\Z_{2} \\oplus \\Z_{3}$, $\\psi(\\overline{a}_{6}) = (\\overline{a}_{2}, \\overline{a}_{3})$. Quanto vale $\\psi(\\overline{5}_{6})$?",
+  "o": [
+   "$(\\overline{1}, \\overline{2})$",
+   "$(\\overline{1}, \\overline{1})$",
+   "$(\\overline{0}, \\overline{2})$",
+   "$(\\overline{5}, \\overline{5})$"
+  ],
+  "e": "O resto de $5$ na divisão por $2$ é $1$, e na divisão por $3$ é $2$. Escrever $(\\overline{5}, \\overline{5})$ esconde isso: em $\\Z_{2}$, $\\overline{5} = \\overline{1}$, e em $\\Z_{3}$, $\\overline{5} = \\overline{2}$."
+ },
+ {
+  "t": 1,
+  "ref": "Seção 10.4 das notas",
+  "d": 2,
+  "q": "Com $\\psi(\\overline{a}_{6}) = (\\overline{a}_{2}, \\overline{a}_{3})$, de $\\Z_{6}$ em $\\Z_{2} \\oplus \\Z_{3}$, qual elemento de $\\Z_{6}$ vai em $(\\overline{1}, \\overline{0})$?",
+  "o": [
+   "$\\overline{3}$",
+   "$\\overline{1}$",
+   "$\\overline{2}$",
+   "$\\overline{5}$"
+  ],
+  "e": "Procuramos $a$ ímpar e múltiplo de $3$: $a = 3$. Confira os outros: $\\psi(\\overline{1}_{6}) = (\\overline{1}, \\overline{1})$, $\\psi(\\overline{2}_{6}) = (\\overline{0}, \\overline{2})$ e $\\psi(\\overline{5}_{6}) = (\\overline{1}, \\overline{2})$. Como $\\psi$ é bijetora, esse elemento é único: é o Teorema Chinês dos Restos para os módulos $2$ e $3$."
+ },
+ {
+  "t": 1,
+  "ref": "Seção 10.4 das notas",
+  "d": 3,
+  "q": "A regra $\\overline{a}_{6} \\longmapsto \\overline{a}_{4}$, de $\\Z_{6}$ em $\\Z_{4}$:",
+  "o": [
+   "não define uma função: $\\overline{0}_{6} = \\overline{6}_{6}$, mas $\\overline{0}_{4} \\neq \\overline{6}_{4} = \\overline{2}_{4}$.",
+   "define um homomorfismo de anéis, pois preserva a soma e o produto dos representantes.",
+   "define uma função, pois $4 < 6$.",
+   "não define uma função, porque $\\Z_{4}$ não é corpo."
+  ],
+  "e": "A regra usa um representante $a$ da classe, e o resultado precisa ser o mesmo para todos os representantes. Para $\\overline{a}_{6} \\longmapsto \\overline{a}_{n}$ estar bem definida é preciso $n \\mid 6$, como em $\\Z_{6} \\cong \\Z_{2} \\oplus \\Z_{3}$. Como $4 \\nmid 6$, a regra já falha em $\\overline{0}_{6} = \\overline{6}_{6}$. Antes de conferir soma e produto, confira a boa definição."
+ },
+ {
+  "t": 1,
+  "ref": "Seção 10.4 das notas",
+  "d": 2,
+  "q": "$\\Z_{4}$ e $\\Z_{2} \\oplus \\Z_{2}$ são isomorfos como anéis?",
+  "o": [
+   "Não: em $\\Z_{2} \\oplus \\Z_{2}$, $x + x = 0$ para todo $x$, mas em $\\Z_{4}$, $\\overline{1} + \\overline{1} \\neq \\overline{0}$.",
+   "Sim: os dois têm $4$ elementos.",
+   "Sim: pela regra $\\overline{a}_{4} \\longmapsto (\\overline{a}_{2}, \\overline{a}_{2})$, como em $\\Z_{6} \\cong \\Z_{2} \\oplus \\Z_{3}$.",
+   "Não: $\\Z_{4}$ não tem unidade."
+  ],
+  "e": "Se $\\varphi$ fosse isomorfismo, $\\varphi(\\overline{2}) = \\varphi(\\overline{1}) + \\varphi(\\overline{1}) = (\\overline{0}, \\overline{0}) = \\varphi(\\overline{0})$, contra a injetividade. A regra de $\\Z_{6}$ funciona porque $\\operatorname{mdc}(2, 3) = 1$; aqui os módulos são $2$ e $2$. Ter o mesmo número de elementos não basta."
+ },
+ {
+  "t": 1,
+  "ref": "Seção 10.4 das notas",
+  "d": 3,
+  "q": "Por que $\\Z$ e $\\Q$ não são isomorfos como anéis?",
+  "o": [
+   "$\\Q$ é corpo e $\\Z$ não é; um isomorfismo de anéis preserva ser corpo.",
+   "$\\Z$ não tem unidade.",
+   "Não existe bijeção entre $\\Z$ e $\\Q$.",
+   "$\\Z$ não é anel de integridade."
+  ],
+  "e": "Se houvesse um isomorfismo, $\\Z$ seria corpo, como $\\Q$ (isomorfismos preservam ser corpo). Mas $2$ não é invertível em $\\Z$. As outras justificativas são falsas: $\\Z$ tem unidade $1$ e é anel de integridade, e existe bijeção entre $\\Z$ e $\\Q$; o que não existe é uma bijeção que preserve a soma e o produto."
+ },
+ {
+  "t": 2,
+  "ref": "Seção 10.4 das notas",
+  "d": 3,
+  "q": "<b>Justificativa.</b> Na prova de que, se $\\varphi\\colon A \\longrightarrow B$ é isomorfismo de anéis e $A$ é anel de integridade, então $B$ também é, onde se usa que $\\varphi$ é <b>injetor</b>?",
+  "o": [
+   "Para passar de $\\varphi(ab) = \\varphi(0)$ a $ab = 0$.",
+   "Para escrever $x = \\varphi(a)$ e $y = \\varphi(b)$.",
+   "Para provar que $B$ é comutativo.",
+   "Não se usa: basta $\\varphi$ ser homomorfismo sobrejetor."
+  ],
+  "e": "Sejam $x, y \\in B$ com $xy = 0$. A sobrejetividade dá $x = \\varphi(a)$ e $y = \\varphi(b)$; então $\\varphi(ab) = xy = 0 = \\varphi(0)$, e a injetividade dá $ab = 0$. Sem injetividade a conclusão falha: $\\pi\\colon \\Z \\longrightarrow \\Z_{6}$ é homomorfismo sobrejetor, $\\Z$ é anel de integridade e $\\Z_{6}$ não é."
  }
 ];
 var POR_TEMA = 4;

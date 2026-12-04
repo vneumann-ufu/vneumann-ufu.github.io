@@ -249,14 +249,14 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 11.2 das notas",
-  "q": "O núcleo de um homomorfismo de anéis $\\psi \\colon A \\longrightarrow B$ é:",
+  "q": "O núcleo de um homomorfismo de anéis $\\varphi \\colon A \\longrightarrow B$ é:",
   "o": [
    "um ideal de $A$",
    "um ideal de $B$",
    "um subcorpo de $A$",
    "sempre $\\{0\\}$"
   ],
-  "e": "$\\ker \\psi$ é subgrupo aditivo, e se $\\psi (x) = 0$ então $\\psi (ax) = \\psi (a)\\psi (x) = 0$ e $\\psi (xa) = 0$.",
+  "e": "$\\ker \\varphi$ é subgrupo aditivo, e se $\\varphi (x) = 0$ então $\\varphi (ax) = \\varphi (a)\\varphi (x) = 0$ e $\\varphi (xa) = 0$.",
   "d": 1
  },
  {
@@ -347,7 +347,7 @@ var BANK = [
    "$\\Z[i]$",
    "$\\Z_{4}$"
   ],
-  "e": "$\\psi (a + bi) = \\overline{a + b} \\in \\Z_{2}$ é um homomorfismo sobrejetor com núcleo $\\{a + bi \\colon 2 \\mid a + b\\} = \\langle 1 + i\\rangle$.",
+  "e": "$\\varphi (a + bi) = \\overline{a + b} \\in \\Z_{2}$ é um homomorfismo sobrejetor com núcleo $\\{a + bi \\colon 2 \\mid a + b\\} = \\langle 1 + i\\rangle$.",
   "d": 3
  },
  {
@@ -425,7 +425,7 @@ var BANK = [
    "$\\{0\\}$",
    "$\\Z$"
   ],
-  "e": "$\\psi (f) = f(a)$ é um homomorfismo de anéis sobrejetor (as funções constantes já dão todos os reais) com núcleo $I_{a}$. Pelo teorema fundamental, $\\mathcal{C}(\\R)/I_{a} \\cong \\R$.",
+  "e": "$\\varphi (f) = f(a)$ é um homomorfismo de anéis sobrejetor (as funções constantes já dão todos os reais) com núcleo $I_{a}$. Pelo teorema fundamental, $\\mathcal{C}(\\R)/I_{a} \\cong \\R$.",
   "d": 3
  },
  {
@@ -457,14 +457,14 @@ var BANK = [
  {
   "t": 1,
   "ref": "Seção 11.3 das notas",
-  "q": "Se $\\psi \\colon A \\longrightarrow B$ é um homomorfismo de anéis, o teorema fundamental dos homomorfismos de anéis afirma que:",
+  "q": "Se $\\varphi \\colon A \\longrightarrow B$ é um homomorfismo de anéis, o teorema fundamental dos homomorfismos de anéis afirma que:",
   "o": [
-   "$A/\\ker \\psi \\cong \\operatorname{im} \\psi$",
-   "$A/\\operatorname{im} \\psi \\cong \\ker \\psi$",
+   "$A/\\ker \\varphi \\cong \\operatorname{im} \\varphi$",
+   "$A/\\operatorname{im} \\varphi \\cong \\ker \\varphi$",
    "$A \\cong B$",
-   "$A/\\ker \\psi \\cong B$, sempre"
+   "$A/\\ker \\varphi \\cong B$, sempre"
   ],
-  "e": "O isomorfismo é $a + \\ker \\psi \\longmapsto \\psi (a)$. Ele chega em $B$ só quando $\\psi$ é sobrejetor.",
+  "e": "O isomorfismo é $a + \\ker \\varphi \\longmapsto \\varphi (a)$. Ele chega em $B$ só quando $\\varphi$ é sobrejetor.",
   "d": 1
  },
  {
@@ -581,7 +581,7 @@ var BANK = [
    "nem primo nem maximal.",
    "não é um ideal."
   ],
-  "e": "$\\psi (x, y) = y$ é um homomorfismo sobrejetor de $\\Z \\oplus \\Z$ em $\\Z$ com núcleo $\\Z \\oplus \\{0\\}$. Logo o quociente é $\\cong \\Z$, que é domínio de integridade mas não é corpo.",
+  "e": "$\\varphi (x, y) = y$ é um homomorfismo sobrejetor de $\\Z \\oplus \\Z$ em $\\Z$ com núcleo $\\Z \\oplus \\{0\\}$. Logo o quociente é $\\cong \\Z$, que é domínio de integridade mas não é corpo.",
   "d": 3
  },
  {
@@ -717,28 +717,80 @@ var BANK = [
  {
   "t": 3,
   "ref": "Seção 11.2 das notas",
-  "q": "<b>Lacunas.</b> Sejam $\\psi \\colon A \\longrightarrow B$ um homomorfismo de anéis e $J$ um ideal de $B$. Para $a \\in A$ e $x \\in \\psi^{-1}(J)$, temos $\\psi (ax) = \\psi (a)\\psi (x) \\in J$, porque ______; logo $ax \\in \\psi^{-1}(J)$. O que preenche a lacuna?",
+  "q": "<b>Lacunas.</b> Sejam $\\varphi \\colon A \\longrightarrow B$ um homomorfismo de anéis e $J$ um ideal de $B$. Para $a \\in A$ e $x \\in \\varphi^{-1}(J)$, temos $\\varphi (ax) = \\varphi (a)\\varphi (x) \\in J$, porque ______; logo $ax \\in \\varphi^{-1}(J)$. O que preenche a lacuna?",
   "o": [
-   "$\\psi (x) \\in J$ e $J$ tem a absorção",
-   "$\\psi (a) \\in J$ e $J$ tem a absorção",
-   "$\\psi$ é injetor e preserva o produto",
+   "$\\varphi (x) \\in J$ e $J$ tem a absorção",
+   "$\\varphi (a) \\in J$ e $J$ tem a absorção",
+   "$\\varphi$ é injetor e preserva o produto",
    "$J$ é subanel de $B$, fechado para o produto"
   ],
-  "e": "$\\psi (x) \\in J$ pela definição de imagem inversa, e $\\psi (a) \\in B$; a absorção de $J$ dá $\\psi (a)\\psi (x) \\in J$. Não é preciso $\\psi (a) \\in J$ nem $\\psi$ injetor. Com $J = \\{0\\}$, isso mostra que $\\ker \\psi = \\psi^{-1}(\\{0\\})$ é ideal.",
+  "e": "$\\varphi (x) \\in J$ pela definição de imagem inversa, e $\\varphi (a) \\in B$; a absorção de $J$ dá $\\varphi (a)\\varphi (x) \\in J$. Não é preciso $\\varphi (a) \\in J$ nem $\\varphi$ injetor. Com $J = \\{0\\}$, isso mostra que $\\ker \\varphi = \\varphi^{-1}(\\{0\\})$ é ideal.",
   "d": 2
  },
  {
   "t": 3,
   "ref": "Seção 11.3 das notas",
-  "q": "<b>Ache o erro.</b> <i>Afirmação:</i> $\\Z[x]/\\langle x\\rangle \\cong \\Z$.<br><i>“Demonstração”:</i><br>(1) A avaliação $\\psi (f) = f(0)$ é homomorfismo de anéis de $\\Z[x]$ em $\\Z$.<br>(2) $\\psi$ é sobrejetor, pois $\\psi (a) = a$ para cada constante $a$.<br>(3) $\\ker \\psi = \\{f \\colon f(0) = 0\\} = \\langle x\\rangle$, os polinômios sem termo constante.<br>(4) Pelo Teorema Fundamental, $\\Z[x]/\\langle x\\rangle \\cong \\Z$.<br>O que está errado?",
+  "q": "<b>Ache o erro.</b> <i>Afirmação:</i> $\\Z[x]/\\langle x\\rangle \\cong \\Z$.<br><i>“Demonstração”:</i><br>(1) A avaliação $\\varphi (f) = f(0)$ é homomorfismo de anéis de $\\Z[x]$ em $\\Z$.<br>(2) $\\varphi$ é sobrejetor, pois $\\varphi (a) = a$ para cada constante $a$.<br>(3) $\\ker \\varphi = \\{f \\colon f(0) = 0\\} = \\langle x\\rangle$, os polinômios sem termo constante.<br>(4) Pelo Teorema Fundamental, $\\Z[x]/\\langle x\\rangle \\cong \\Z$.<br>O que está errado?",
   "o": [
    "Nada: é uma aplicação correta do Teorema Fundamental.",
-   "No passo (2): $\\psi$ não é sobrejetor, pois só as constantes têm imagem em $\\Z$.",
-   "No passo (3): $\\ker \\psi = \\{0\\}$, pois $f(0) = 0$ só para $f = 0$.",
-   "O Teorema Fundamental exige $\\psi$ injetor."
+   "No passo (2): $\\varphi$ não é sobrejetor, pois só as constantes têm imagem em $\\Z$.",
+   "No passo (3): $\\ker \\varphi = \\{0\\}$, pois $f(0) = 0$ só para $f = 0$.",
+   "O Teorema Fundamental exige $\\varphi$ injetor."
   ],
-  "e": "$f(0)$ é o termo constante de $f$, e $f(0) = 0 \\iff f = xg$ com $g \\in \\Z[x]$. O Teorema Fundamental dá $A/\\ker \\psi \\cong \\operatorname{im} \\psi$ para qualquer homomorfismo de anéis; aqui $\\operatorname{im} \\psi = \\Z$. Se $\\psi$ fosse injetor, o quociente seria por $\\{0\\}$.",
+  "e": "$f(0)$ é o termo constante de $f$, e $f(0) = 0 \\iff f = xg$ com $g \\in \\Z[x]$. O Teorema Fundamental dá $A/\\ker \\varphi \\cong \\operatorname{im} \\varphi$ para qualquer homomorfismo de anéis; aqui $\\operatorname{im} \\varphi = \\Z$. Se $\\varphi$ fosse injetor, o quociente seria por $\\{0\\}$.",
   "d": 3
+ },
+ {
+  "t": 0,
+  "ref": "Seção 11.1 das notas",
+  "d": 1,
+  "q": "Um ideal $I$ de $\\Z_{12}$ contém $\\overline{5}$. Então:",
+  "o": [
+   "$I = \\Z_{12}$",
+   "$I = \\{\\overline{0}, \\overline{5}\\}$",
+   "$I = \\{\\overline{0}, \\overline{5}, \\overline{10}\\}$",
+   "isso é impossível: nenhum ideal de $\\Z_{12}$ contém $\\overline{5}$"
+  ],
+  "e": "$\\overline{5} \\cdot \\overline{5} = \\overline{25} = \\overline{1}$: $\\overline{5}$ é invertível, e um ideal que contém um invertível é o anel todo. Os conjuntos $\\{\\overline{0}, \\overline{5}\\}$ e $\\{\\overline{0}, \\overline{5}, \\overline{10}\\}$ nem são fechados para a soma."
+ },
+ {
+  "t": 0,
+  "ref": "Seção 11.1 das notas",
+  "d": 2,
+  "q": "Um ideal $I$ de $\\Z$ contém $4$ e $7$. Então:",
+  "o": [
+   "$I = \\Z$",
+   "$I = 28\\Z$",
+   "$I = 4\\Z \\cup 7\\Z$",
+   "$I = 11\\Z$"
+  ],
+  "e": "Pela absorção, $2 \\cdot 4 = 8 \\in I$; como $(I, +)$ é subgrupo, $8 - 7 = 1 \\in I$. Um ideal que contém $1$ é o anel todo: $I = \\Z$. Note que $28\\Z$ e $11\\Z$ não contêm $4$, e $4\\Z \\cup 7\\Z$ não contém $7 - 4 = 3$."
+ },
+ {
+  "t": 0,
+  "ref": "Seção 11.1 das notas",
+  "d": 2,
+  "q": "Quantos ideais tem o anel $\\Z_{20}$?",
+  "o": [
+   "$6$",
+   "$20$",
+   "$2$",
+   "$8$"
+  ],
+  "e": "Os ideais de $\\Z_{n}$ são os $d\\Z_{n}$, com $d$ divisor positivo de $n$, e $20$ tem seis divisores positivos: $1$, $2$, $4$, $5$, $10$ e $20$. Ter só os $2$ ideais triviais é coisa de corpo, e $\\Z_{20}$ não é corpo. $8$ é o número de invertíveis de $\\Z_{20}$, não de ideais."
+ },
+ {
+  "t": 0,
+  "ref": "Seção 11.1 das notas",
+  "d": 3,
+  "q": "$2\\Z$ é ideal próprio de $\\Z$ e contém $2 \\neq 0$. Isso contradiz o resultado “um ideal que contém um elemento invertível é o anel todo”?",
+  "o": [
+   "Não: $2$ não é invertível em $\\Z$.",
+   "Sim: o resultado só vale em corpos.",
+   "Não: $2\\Z$ não é ideal de $\\Z$.",
+   "Não: $\\Z$ não tem unidade."
+  ],
+  "e": "A hipótese é “invertível”, e não “não nulo”. Os invertíveis de $\\Z$ são só $1$ e $-1$, e nenhum ideal próprio de $\\Z$ contém um deles. Num corpo, todo elemento não nulo é invertível; por isso um corpo só tem os ideais triviais."
  }
 ];
 var POR_TEMA = 4;
