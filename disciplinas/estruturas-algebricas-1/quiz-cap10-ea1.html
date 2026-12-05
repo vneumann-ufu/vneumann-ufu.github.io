@@ -561,14 +561,14 @@ var BANK = [
  {
   "t": 1,
   "ref": "Seção 10.4 das notas",
-  "q": "A função $f\\colon \\C \\longrightarrow M_{2}(\\R)$, $f(a + bi) =$ matriz de linhas $(a, b)$ e $(-b, a)$, é:",
+  "q": "A função $f\\colon \\C \\longrightarrow M_{2}(\\R)$, $f(a + bi) =$ matriz de linhas $(a, -b)$ e $(b, a)$, é:",
   "o": [
    "um homomorfismo injetor de anéis.",
    "um isomorfismo de anéis.",
    "não é homomorfismo, pois $M_{2}(\\R)$ não é comutativo.",
    "um homomorfismo com núcleo $\\R$."
   ],
-  "e": "Soma e produto se correspondem (confira com $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$), e $f(z) = 0$ só para $z = 0$, logo $\\ker f = \\{0\\}$ e $f$ é injetor. Não é sobrejetor: toda matriz $f(z)$ tem as duas entradas da diagonal iguais, e a matriz de linhas $(1, 1)$ e $(0, -1)$ não tem.",
+  "e": "Soma e produto se correspondem (confira com $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$), e $f(z) = 0$ só para $z = 0$, logo $\\ker f = \\{0\\}$ e $f$ é injetor. $f(z)$ é a matriz da multiplicação por $z$; por exemplo, $f(i)$, de linhas $(0, -1)$ e $(1, 0)$, é a rotação de $90^{\\circ}$ no sentido anti-horário. Não é sobrejetor: toda matriz $f(z)$ tem as duas entradas da diagonal iguais, e a matriz de linhas $(1, 1)$ e $(0, -1)$ não tem.",
   "d": 3
  },
  {
@@ -782,14 +782,14 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 10.1 das notas",
-  "q": "O conjunto $B$ das matrizes de linhas $(a, b)$ e $(-b, a)$, com $a$, $b \\in \\R$, com a soma e o produto de $M_{2}(\\R)$, é:",
+  "q": "O conjunto $B$ das matrizes de linhas $(a, -b)$ e $(b, a)$, com $a$, $b \\in \\R$, com a soma e o produto de $M_{2}(\\R)$, é:",
   "o": [
    "um corpo.",
    "um subanel não comutativo, como $M_{2}(\\R)$.",
    "um subanel com divisores de zero, como $M_{2}(\\R)$.",
    "não é subanel: o produto de duas dessas matrizes sai de $B$."
   ],
-  "e": "O produto da matriz de linhas $(a, b)$, $(-b, a)$ pela de linhas $(c, d)$, $(-d, c)$ tem linhas $(ac - bd, ad + bc)$ e $(-(ad + bc), ac - bd)$: está em $B$ e não muda ao trocar $(a, b)$ com $(c, d)$, logo $B$ é comutativo. A unidade é $I_{2}$. Multiplicando pela matriz de linhas $(a, -b)$, $(b, a)$, obtém-se $(a^{2} + b^{2})I_{2}$, e $a^{2} + b^{2} \\neq 0$ se $(a, b) \\neq (0, 0)$: todo elemento não nulo de $B$ é invertível em $B$.",
+  "e": "O produto da matriz de linhas $(a, -b)$, $(b, a)$ pela de linhas $(c, -d)$, $(d, c)$ tem linhas $(ac - bd, -(ad + bc))$ e $(ad + bc, ac - bd)$: está em $B$ e não muda ao trocar $(a, b)$ com $(c, d)$, logo $B$ é comutativo. A unidade é $I_{2}$. Multiplicando pela matriz de linhas $(a, b)$, $(-b, a)$, obtém-se $(a^{2} + b^{2})I_{2}$, e $a^{2} + b^{2} \\neq 0$ se $(a, b) \\neq (0, 0)$: todo elemento não nulo de $B$ é invertível em $B$.",
   "d": 3
  },
  {
