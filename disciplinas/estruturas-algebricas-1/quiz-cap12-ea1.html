@@ -288,14 +288,14 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 12.1 das notas",
-  "q": "Na construção de $\\operatorname{Frac}(A)$, a relação $(a, b) \\sim (c, d) \\iff ad = bc$ é definida em qual conjunto?",
+  "q": "Na construção de $\\operatorname{Frac}(A)$, a classe do par $(a, b)$ é a fração $a/b$. A relação $(a, b) \\sim (c, d) \\iff ad = bc$ é definida em qual conjunto?",
   "o": [
    "$A \\times (A \\setminus \\{0\\})$",
    "$A \\times A$",
    "$(A \\setminus \\{0\\}) \\times A$",
    "$A$"
   ],
-  "e": "O segundo elemento do par faz o papel de denominador e não pode ser $0$. Se permitíssemos o par $(0, 0)$, teríamos $(a, b) \\sim (0, 0)$ para todo par; como $(1, 1) \\nsim (2, 1)$, a relação deixaria de ser transitiva.",
+  "e": "Como a classe de $(a, b)$ é $a/b$, o segundo elemento do par é o denominador e não pode ser $0$. Se permitíssemos o par $(0, 0)$, teríamos $(a, b) \\sim (0, 0)$ para todo par; como $(1, 1) \\nsim (2, 1)$, a relação deixaria de ser transitiva. (Em $(A \\setminus \\{0\\}) \\times A$ a relação também seria de equivalência, mas aí o denominador seria a primeira coordenada: é só uma questão de convenção.)",
   "d": 1
  },
  {
@@ -574,7 +574,7 @@ var BANK = [
  {
   "t": 2,
   "ref": "Seção 12.1 das notas",
-  "q": "<b>Ache o erro.</b> <i>Afirmação:</i> $(a, b) \\sim (c, d) \\iff ad = bc$ é transitiva em $A \\times (A \\setminus \\{0\\})$ para todo anel comutativo $A$.<br><i>“Demonstração”:</i><br>(1) Suponha $ad = bc$ e $cf =$ de.<br>(2) Multiplicando, $adf = bcf = bde$.<br>(3) Cancelando $d$, $af = be$, isto é, $(a, b) \\sim (e, f)$.<br>Onde está o erro?",
+  "q": "<b>Ache o erro.</b> <i>Afirmação:</i> $(a, b) \\sim (c, d) \\iff ad = bc$ é transitiva em $A \\times (A \\setminus \\{0\\})$ para todo anel comutativo $A$.<br><i>“Demonstração”:</i><br>(1) Suponha $ad = bc$ e $cf = de$.<br>(2) Multiplicando, $adf = bcf = bde$.<br>(3) Cancelando $d$, $af = be$, isto é, $(a, b) \\sim (e, f)$.<br>Onde está o erro?",
   "o": [
    "No passo (3): cancelar $d \\neq 0$ exige que $A$ não tenha divisores de zero.",
    "No passo (2): $adf = bcf$ não segue de $ad = bc$, pois $f$ pode ser divisor de zero.",
