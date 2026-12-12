@@ -791,6 +791,32 @@ var BANK = [
    "Não: $\\Z$ não tem unidade."
   ],
   "e": "A hipótese é “invertível”, e não “não nulo”. Os invertíveis de $\\Z$ são só $1$ e $-1$, e nenhum ideal próprio de $\\Z$ contém um deles. Num corpo, todo elemento não nulo é invertível; por isso um corpo só tem os ideais triviais."
+ },
+ {
+  "t": 3,
+  "d": 2,
+  "ref": "Seção 11.2 das notas",
+  "q": "<b>Lacunas.</b> Sejam $\\varphi \\colon A \\longrightarrow B$ um homomorfismo de anéis e $J$ um ideal de $B$. Para mostrar que $\\varphi^{-1}(J)$ é subgrupo de $(A,+)$, tomamos $x_1, x_2 \\in \\varphi^{-1}(J)$ e escrevemos $\\varphi(x_1 - x_2) = \\varphi(x_1) - \\varphi(x_2)$ ______ $J$. O que preenche a lacuna?",
+  "o": [
+   "$\\in$, pois $\\varphi(x_1), \\varphi(x_2) \\in J$ e $J$ é subgrupo de $(B,+)$",
+   "$\\subseteq$, pois $\\varphi(x_1)$ e $\\varphi(x_2)$ estão contidos em $J$",
+   "$\\subseteq$, pois $J$ é ideal de $B$ e tem a absorção",
+   "$\\in$, pois $J$ tem a absorção: $\\varphi(x_1)\\varphi(x_2) \\in J$"
+  ],
+  "e": "$\\varphi(x_1) - \\varphi(x_2)$ é um <i>elemento</i> de $B$, não um conjunto: ele <i>pertence</i> a $J$ ($\\in$); o símbolo $\\subseteq$ só compara conjuntos. E o motivo é $J$ ser subgrupo (fechado para a diferença), não a absorção. Daí $x_1 - x_2 \\in \\varphi^{-1}(J)$."
+ },
+ {
+  "t": 1,
+  "d": 2,
+  "ref": "Seção 11.3 das notas",
+  "q": "Seja $\\varphi \\colon \\Z \\longrightarrow \\Z_{12}$, $\\varphi(n) = \\overline{4n}$. Pelo teorema fundamental, $\\Z/3\\Z \\cong \\operatorname{im}\\varphi = \\{\\overline{0}, \\overline{4}, \\overline{8}\\}$. Qual é a unidade do anel $\\{\\overline{0}, \\overline{4}, \\overline{8}\\}$?",
+  "o": [
+   "$\\overline{4}$",
+   "$\\overline{1}$",
+   "$\\overline{0}$",
+   "Não tem unidade, pois $\\overline{1} \\notin \\{\\overline{0}, \\overline{4}, \\overline{8}\\}$."
+  ],
+  "e": "O isomorfismo $\\Z_3 \\longrightarrow \\{\\overline{0}, \\overline{4}, \\overline{8}\\}$ leva a unidade de $\\Z_3$ em $\\varphi(1) = \\overline{4}$. Conferindo: $\\overline{4}\\cdot\\overline{4} = \\overline{16} = \\overline{4}$ e $\\overline{4}\\cdot\\overline{8} = \\overline{32} = \\overline{8}$. A unidade de um subanel pode ser diferente da unidade do anel."
  }
 ];
 var POR_TEMA = 4;
