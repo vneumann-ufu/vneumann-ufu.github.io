@@ -218,7 +218,7 @@ var BANK = [
   "o": [
    "$|\\det h'(x)|$.",
    "$\\det h'(x)$.",
-   "$|h'(x)|$, a norma de operador.",
+   "$\\lVert h'(x)\\rVert$, a norma de operador.",
    "$1/|\\det h'(x)|$."
   ],
   "e": "É o <em>módulo</em> do determinante jacobiano: ele mede quanto $h$ multiplica os volumes perto de $x$. Sem o módulo, a fórmula daria volumes negativos quando $\\det h'\\lt 0$.",
@@ -246,7 +246,7 @@ var BANK = [
   "o": [
    "$\\vol h(B)\\approx|\\det h'(x)|\\vol B$.",
    "$\\vol h(B)\\approx\\vol B$.",
-   "$\\vol h(B)\\approx|h'(x)|\\vol B$.",
+   "$\\vol h(B)\\approx\\lVert h'(x)\\rVert\\vol B$.",
    "$\\vol h(B)\\approx\\det h'(x)+\\vol B$."
   ],
   "e": "Perto de $x$, $h$ é aproximada por uma constante mais a transformação linear $h'(x)$, e uma transformação linear $T$ multiplica volumes por $|\\det T|$.",
@@ -401,7 +401,7 @@ var BANK = [
    "$\\dfrac{\\partial\\psi}{\\partial x_j}(x)$.",
    "$1$.",
    "$\\displaystyle\\sum_{i}\\frac{\\partial\\psi}{\\partial x_i}(x)$.",
-   "$|\\nabla\\psi(x)|$."
+   "$\\lVert \\nabla\\psi(x)\\rVert_2$."
   ],
   "e": "A matriz jacobiana coincide com a identidade, exceto na linha $j$, que é o gradiente de $\\psi$. Desenvolvendo pelas outras linhas, sobra a entrada da posição $(j,j)$.",
   "d": 2,

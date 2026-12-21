@@ -888,12 +888,12 @@ var BANK = [
   "ref": "Seção 7 do resumo de pré-requisitos",
   "q": "Seja $A$ uma matriz simétrica $n\\times n$ com autovalores $0\\lt \\lambda_1\\le\\dots\\le\\lambda_n$. Qual desigualdade vale, necessariamente, para todo $x\\in\\R^n$?",
   "o": [
-   "$\\langle Ax,x\\rangle\\ge\\lambda_1|x|^2$.",
-   "$\\langle Ax,x\\rangle\\ge\\lambda_n|x|^2$.",
-   "$\\langle Ax,x\\rangle\\ge|x|^2$.",
-   "$\\langle Ax,x\\rangle\\le\\lambda_1|x|^2$."
+   "$\\langle Ax,x\\rangle\\ge\\lambda_1\\lVert x\\rVert_2^2$.",
+   "$\\langle Ax,x\\rangle\\ge\\lambda_n\\lVert x\\rVert_2^2$.",
+   "$\\langle Ax,x\\rangle\\ge\\lVert x\\rVert_2^2$.",
+   "$\\langle Ax,x\\rangle\\le\\lambda_1\\lVert x\\rVert_2^2$."
   ],
-  "e": "Pelo Teorema Espectral há uma base ortonormal $u_1,\\dots,u_n$ de autovetores. Escrevendo $x=\\sum c_iu_i$, temos $|x|^2=\\sum c_i^2$ e $\\langle Ax,x\\rangle=\\sum\\lambda_ic_i^2\\ge\\lambda_1\\sum c_i^2$. Com o maior autovalor a desigualdade é a contrária: $\\langle Ax,x\\rangle\\le\\lambda_n|x|^2$. Para a matriz diagonal de entradas $1/2$ e $2$: com $x=(1,0)$, $\\langle Ax,x\\rangle=1/2$ é menor que $\\lambda_n|x|^2=2$ e que $|x|^2=1$; com $x=(0,1)$, $\\langle Ax,x\\rangle=2$ é maior que $\\lambda_1|x|^2=1/2$.",
+  "e": "Pelo Teorema Espectral há uma base ortonormal $u_1,\\dots,u_n$ de autovetores. Escrevendo $x=\\sum c_iu_i$, temos $\\lVert x\\rVert_2^2=\\sum c_i^2$ e $\\langle Ax,x\\rangle=\\sum\\lambda_ic_i^2\\ge\\lambda_1\\sum c_i^2$. Com o maior autovalor a desigualdade é a contrária: $\\langle Ax,x\\rangle\\le\\lambda_n\\lVert x\\rVert_2^2$. Para a matriz diagonal de entradas $1/2$ e $2$: com $x=(1,0)$, $\\langle Ax,x\\rangle=1/2$ é menor que $\\lambda_n\\lVert x\\rVert_2^2=2$ e que $\\lVert x\\rVert_2^2=1$; com $x=(0,1)$, $\\langle Ax,x\\rangle=2$ é maior que $\\lambda_1\\lVert x\\rVert_2^2=1/2$.",
   "d": 3,
   "id": "pre-760c14"
  }

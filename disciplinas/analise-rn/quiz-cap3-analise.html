@@ -221,7 +221,7 @@ var BANK = [
    "$f(\\R^n)$.",
    "$f(B(\\zero;1))$."
   ],
-  "e": "É a imagem inversa do fechado $\\{0\\}$. Já $\\{x\\colon f(x)\\gt 0\\}$ é aberto (e pode não ser fechado). A imagem de um fechado pode não ser fechada: $\\arctan(\\R)=(-\\pi/2,\\pi/2)$, e $f(x)=|x|^2$ leva a bola aberta em $[0,1)$.",
+  "e": "É a imagem inversa do fechado $\\{0\\}$. Já $\\{x\\colon f(x)\\gt 0\\}$ é aberto (e pode não ser fechado). A imagem de um fechado pode não ser fechada: $\\arctan(\\R)=(-\\pi/2,\\pi/2)$, e $f(x)=\\lVert x\\rVert_2^2$ leva a bola aberta em $[0,1)$.",
   "d": 1,
   "id": "cap3-0f1e8b"
  },
@@ -230,12 +230,12 @@ var BANK = [
   "ref": "Seção 3.2 das notas",
   "q": "Toda aplicação linear $A\\in\\Lin(\\R^m;\\R^n)$ é:",
   "o": [
-   "lipschitziana, com constante $|A|$.",
+   "lipschitziana, com constante $\\lVert A\\rVert$.",
    "contínua, mas não necessariamente uniformemente contínua.",
    "limitada em $\\R^m$.",
    "uma aplicação aberta."
   ],
-  "e": "$|Ax-Ay|=|A(x-y)|\\le|A|\\,|x-y|$. A aplicação nula não é aberta, e uma aplicação linear não nula é ilimitada.",
+  "e": "$\\lVert Ax-Ay\\rVert_2=\\lVert A(x-y)\\rVert_2\\le\\lVert A\\rVert\\,\\lVert x-y\\rVert_2$. A aplicação nula não é aberta, e uma aplicação linear não nula é ilimitada.",
   "d": 1,
   "id": "cap3-6d71be"
  },
@@ -284,16 +284,16 @@ var BANK = [
  {
   "t": 1,
   "ref": "Seção 3.4 das notas",
-  "q": "Seja $f\\colon\\R^n\\longrightarrow\\R$ contínua tal que $f(x)\\to+\\infty$ quando $|x|\\to\\infty$. Então:",
+  "q": "Seja $f\\colon\\R^n\\longrightarrow\\R$ contínua tal que $f(x)\\to+\\infty$ quando $\\lVert x\\rVert_2\\to\\infty$. Então:",
   "o": [
    "$f$ atinge um valor mínimo em $\\R^n$.",
    "$f$ atinge um valor máximo em $\\R^n$.",
    "$f$ é uniformemente contínua.",
    "$f$ é limitada inferiormente, mas pode não atingir o ínfimo."
   ],
-  "e": "Existe $r$ com $f(x)\\gt f(\\zero)$ para $|x|\\gt r$. No compacto $B[\\zero;r]$, $f$ atinge um mínimo $f(x_0)\\le f(\\zero)$, que é menor que os valores fora da bola. Já $f(x)=|x|^2$ mostra que não há máximo nem continuidade uniforme.",
+  "e": "Existe $r$ com $f(x)\\gt f(\\zero)$ para $\\lVert x\\rVert_2\\gt r$. No compacto $B[\\zero;r]$, $f$ atinge um mínimo $f(x_0)\\le f(\\zero)$, que é menor que os valores fora da bola. Já $f(x)=\\lVert x\\rVert_2^2$ mostra que não há máximo nem continuidade uniforme.",
   "d": 3,
-  "id": "cap3-7340cc"
+  "id": "cap3-b3d5e7"
  },
  {
   "t": 1,
@@ -501,7 +501,7 @@ var BANK = [
    "Porque o limite, quando existe, tem de ser igual ao valor $f(a)$.",
    "Porque a definição só faz sentido quando o domínio $X$ é aberto."
   ],
-  "e": "Se $a\\notin X'$, existe $\\delta\\gt 0$ tal que nenhum $x\\in X$ satisfaz $0\\lt|x-a|\\lt\\delta$; a implicação da definição fica sem pontos a testar e vale para qualquer $b$: o limite não seria único. Já o ponto $a$ pode nem pertencer a $X$ e, se pertencer, o valor $f(a)$ não interfere: só entram os pontos $x\\neq a$.",
+  "e": "Se $a\\notin X'$, existe $\\delta\\gt 0$ tal que nenhum $x\\in X$ satisfaz $0\\lt\\lVert x-a\\rVert_2\\lt\\delta$; a implicação da definição fica sem pontos a testar e vale para qualquer $b$: o limite não seria único. Já o ponto $a$ pode nem pertencer a $X$ e, se pertencer, o valor $f(a)$ não interfere: só entram os pontos $x\\neq a$.",
   "d": 2,
   "id": "cap3-1fc337"
  },
@@ -536,16 +536,16 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 3.3 das notas",
-  "q": "A afirmação «toda função contínua $f\\colon X\\longrightarrow\\R$ é uniformemente contínua» é falsa. Em que frase a «demonstração» abaixo falha? (1) Seja $\\varepsilon\\gt 0$. (2) Para cada $a\\in X$ existe $\\delta_a\\gt 0$ tal que $|x-a|\\lt\\delta_a$ implica $|f(x)-f(a)|\\lt\\varepsilon$. (3) Seja $\\delta=\\min\\{\\delta_a\\colon a\\in X\\}$; então $\\delta\\gt 0$. (4) Se $|x-y|\\lt\\delta$, então $|x-y|\\lt\\delta_y$, logo $|f(x)-f(y)|\\lt\\varepsilon$.",
+  "q": "A afirmação «toda função contínua $f\\colon X\\longrightarrow\\R$ é uniformemente contínua» é falsa. Em que frase a «demonstração» abaixo falha? (1) Seja $\\varepsilon\\gt 0$. (2) Para cada $a\\in X$ existe $\\delta_a\\gt 0$ tal que $\\lVert x-a\\rVert_2\\lt\\delta_a$ implica $|f(x)-f(a)|\\lt\\varepsilon$. (3) Seja $\\delta=\\min\\{\\delta_a\\colon a\\in X\\}$; então $\\delta\\gt 0$. (4) Se $\\lVert x-y\\rVert_2\\lt\\delta$, então $\\lVert x-y\\rVert_2\\lt\\delta_y$, logo $|f(x)-f(y)|\\lt\\varepsilon$.",
   "o": [
    "Na frase (3): o mínimo pode não existir, e o ínfimo dos $\\delta_a$ pode ser $0$.",
    "Na frase (2): a continuidade em $a$ não garante a existência de $\\delta_a\\gt 0$.",
-   "Na frase (4): de $|x-y|\\lt\\delta_y$ não se conclui que $|f(x)-f(y)|\\lt\\varepsilon$.",
+   "Na frase (4): de $\\lVert x-y\\rVert_2\\lt\\delta_y$ não se conclui que $|f(x)-f(y)|\\lt\\varepsilon$.",
    "Na frase (1): o número $\\varepsilon$ deveria ser escolhido depois dos pontos $a\\in X$."
   ],
   "e": "A frase (2) é a definição de continuidade em cada ponto, e a frase (4) estaria correta se $\\delta$ fosse positivo e menor ou igual a todos os $\\delta_a$. O erro é a frase (3): para $f(t)=1/t$ em $(0,1)$, os $\\delta_a$ que servem tendem a $0$ quando $a\\to0$, e não há um $\\delta\\gt 0$ comum. Quando $X$ é compacto, um $\\delta$ comum existe, mas a demonstração é outra: passa-se a uma subsequência convergente.",
   "d": 3,
-  "id": "cap3-7a3c6d"
+  "id": "cap3-632f42"
  },
  {
   "t": 0,
@@ -606,16 +606,16 @@ var BANK = [
  {
   "t": 1,
   "ref": "Seção 3.4 das notas",
-  "q": "Sejam $K\\subset\\R^n$ compacto e não vazio e $f\\colon K\\longrightarrow K$ tal que $|f(x)-f(y)|\\lt|x-y|$ sempre que $x\\neq y$. Então:",
+  "q": "Sejam $K\\subset\\R^n$ compacto e não vazio e $f\\colon K\\longrightarrow K$ tal que $\\lVert f(x)-f(y)\\rVert_2\\lt\\lVert x-y\\rVert_2$ sempre que $x\\neq y$. Então:",
   "o": [
    "$f$ tem exatamente um ponto fixo.",
    "$f$ pode não ter ponto fixo.",
    "$f$ tem ponto fixo, mas pode ter mais de um.",
-   "existe $\\lambda\\lt 1$ com $|f(x)-f(y)|\\le\\lambda|x-y|$ para quaisquer $x,y\\in K$."
+   "existe $\\lambda\\lt 1$ com $\\lVert f(x)-f(y)\\rVert_2\\le\\lambda\\lVert x-y\\rVert_2$ para quaisquer $x,y\\in K$."
   ],
-  "e": "$f$ é lipschitziana, logo contínua, e $x\\longmapsto|f(x)-x|$ atinge o mínimo num ponto $x_0$ do compacto $K$. Se fosse $f(x_0)\\neq x_0$, teríamos $|f(f(x_0))-f(x_0)|\\lt|f(x_0)-x_0|$, contra a minimalidade; logo $f(x_0)=x_0$. Dois pontos fixos distintos dariam $|x-y|=|f(x)-f(y)|\\lt|x-y|$. Mas $f$ não precisa ser uma contração: em $K=[0,1]$, $f(x)=x-x^2/2$ satisfaz a hipótese, e o quociente $|f(x)-f(0)|/|x-0|=1-x/2$ fica arbitrariamente perto de $1$.",
+  "e": "$f$ é lipschitziana, logo contínua, e $x\\longmapsto\\lVert f(x)-x\\rVert_2$ atinge o mínimo num ponto $x_0$ do compacto $K$. Se fosse $f(x_0)\\neq x_0$, teríamos $\\lVert f(f(x_0))-f(x_0)\\rVert_2\\lt\\lVert f(x_0)-x_0\\rVert_2$, contra a minimalidade; logo $f(x_0)=x_0$. Dois pontos fixos distintos dariam $\\lVert x-y\\rVert_2=\\lVert f(x)-f(y)\\rVert_2\\lt\\lVert x-y\\rVert_2$. Mas $f$ não precisa ser uma contração: em $K=[0,1]$, $f(x)=x-x^2/2$ satisfaz a hipótese, e o quociente $|f(x)-f(0)|/|x-0|=1-x/2$ fica arbitrariamente perto de $1$.",
   "d": 3,
-  "id": "cap3-a0d28f"
+  "id": "cap3-abde6d"
  },
  {
   "t": 1,
@@ -634,16 +634,16 @@ var BANK = [
  {
   "t": 1,
   "ref": "Seção 3.4 das notas",
-  "q": "Para provar que toda $f\\colon K\\longrightarrow\\R^n$ contínua, com $K$ compacto, é uniformemente contínua, supõe-se o contrário e obtêm-se $\\varepsilon\\gt 0$ e pontos $x_k,y_k\\in K$ com $|x_k-y_k|\\lt1/k$ e $|f(x_k)-f(y_k)|\\ge\\varepsilon$. Como se chega à contradição?",
+  "q": "Para provar que toda $f\\colon K\\longrightarrow\\R^n$ contínua, com $K$ compacto, é uniformemente contínua, supõe-se o contrário e obtêm-se $\\varepsilon\\gt 0$ e pontos $x_k,y_k\\in K$ com $\\lVert x_k-y_k\\rVert_2\\lt1/k$ e $\\lVert f(x_k)-f(y_k)\\rVert_2\\ge\\varepsilon$. Como se chega à contradição?",
   "o": [
    "Passa-se a uma subsequência com $x_{k_j}\\to a\\in K$; então $y_{k_j}\\to a$, e as duas imagens tendem a $f(a)$.",
-   "Como $|x_k-y_k|\\to0$, as sequências $(x_k)$ e $(y_k)$ convergem para o mesmo ponto, e basta usar a continuidade nele.",
+   "Como $\\lVert x_k-y_k\\rVert_2\\to0$, as sequências $(x_k)$ e $(y_k)$ convergem para o mesmo ponto, e basta usar a continuidade nele.",
    "Como $f$ é limitada em $K$, a diferença $f(x_k)-f(y_k)$ tende a $\\zero$.",
    "Toma-se $\\delta$ igual ao menor dos $\\delta_a$, com $a\\in K$, dados pela continuidade em cada ponto."
   ],
-  "e": "As sequências não precisam convergir: só se aproximam uma da outra. É a compacidade que fornece uma subsequência convergente, com limite em $K$. Então $f(x_{k_j})\\to f(a)$ e $f(y_{k_j})\\to f(a)$, logo $f(x_{k_j})-f(y_{k_j})\\to\\zero$, o que contradiz $|f(x_k)-f(y_k)|\\ge\\varepsilon$. É a técnica da seção: passar a uma subsequência convergente dentro do compacto.",
+  "e": "As sequências não precisam convergir: só se aproximam uma da outra. É a compacidade que fornece uma subsequência convergente, com limite em $K$. Então $f(x_{k_j})\\to f(a)$ e $f(y_{k_j})\\to f(a)$, logo $f(x_{k_j})-f(y_{k_j})\\to\\zero$, o que contradiz $\\lVert f(x_k)-f(y_k)\\rVert_2\\ge\\varepsilon$. É a técnica da seção: passar a uma subsequência convergente dentro do compacto.",
   "d": 3,
-  "id": "cap3-fe3bf7"
+  "id": "cap3-49dd6b"
  },
  {
   "t": 2,

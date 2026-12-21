@@ -186,16 +186,16 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 4.2 das notas",
-  "q": "Para $f\\colon\\R^n\\longrightarrow\\R$, $f(x)=|x|^2$, qual é $f'(a)\\cdot h$?",
+  "q": "Para $f\\colon\\R^n\\longrightarrow\\R$, $f(x)=\\lVert x\\rVert_2^2$, qual é $f'(a)\\cdot h$?",
   "o": [
    "$2\\langle a,h\\rangle$.",
-   "$2|a|\\,|h|$.",
+   "$2\\lVert a\\rVert_2\\,\\lVert h\\rVert_2$.",
    "$\\langle a,h\\rangle$.",
-   "$2|h|^2$."
+   "$2\\lVert h\\rVert_2^2$."
   ],
-  "e": "$f(a+h)=|a|^2+2\\langle a,h\\rangle+|h|^2$, e o resto $|h|^2$ satisfaz $|h|^2/|h|\\to0$. Logo $f'(a)\\cdot h=2\\langle a,h\\rangle$; em particular $\\nabla f(a)=2a$.",
+  "e": "$f(a+h)=\\lVert a\\rVert_2^2+2\\langle a,h\\rangle+\\lVert h\\rVert_2^2$, e o resto $\\lVert h\\rVert_2^2$ satisfaz $\\lVert h\\rVert_2^2/\\lVert h\\rVert_2\\to0$. Logo $f'(a)\\cdot h=2\\langle a,h\\rangle$; em particular $\\nabla f(a)=2a$.",
   "d": 1,
-  "id": "cap4-36071a"
+  "id": "cap4-902e5c"
  },
  {
   "t": 0,
@@ -249,7 +249,7 @@ var BANK = [
    "$f$ é de classe $C^1$ numa vizinhança de $a$.",
    "a transformação linear $f'(a)$ é invertível."
   ],
-  "e": "Da definição, $|f(a+v)-f(a)|\\le|f'(a)||v|+|r(v)|\\to0$, e $\\frac{\\partial f}{\\partial v}(a)=f'(a)\\cdot v$. A função $t^2\\sen(1/t)$ é diferenciável em $0$ sem ser $C^1$ perto de $0$, e uma constante tem derivada nula.",
+  "e": "Da definição, $\\lVert f(a+v)-f(a)\\rVert_2\\le\\lVert f'(a)\\rVert\\lVert v\\rVert_2+\\lVert r(v)\\rVert_2\\to0$, e $\\frac{\\partial f}{\\partial v}(a)=f'(a)\\cdot v$. A função $t^2\\sen(1/t)$ é diferenciável em $0$ sem ser $C^1$ perto de $0$, e uma constante tem derivada nula.",
   "d": 1,
   "id": "cap4-0ba936"
  },
@@ -263,7 +263,7 @@ var BANK = [
    "$\\langle a,b\\rangle+\\langle h,k\\rangle$.",
    "$2\\langle a,h\\rangle$."
   ],
-  "e": "$\\varphi(a+h,b+k)=\\langle a,b\\rangle+\\langle h,b\\rangle+\\langle a,k\\rangle+\\langle h,k\\rangle$, e $|\\langle h,k\\rangle|\\le|(h,k)|^2$. É a fórmula geral $\\varphi'(a,b)\\cdot(h,k)=\\varphi(h,b)+\\varphi(a,k)$ das aplicações bilineares.",
+  "e": "$\\varphi(a+h,b+k)=\\langle a,b\\rangle+\\langle h,b\\rangle+\\langle a,k\\rangle+\\langle h,k\\rangle$, e $|\\langle h,k\\rangle|\\le\\lVert (h,k)\\rVert_2^2$. É a fórmula geral $\\varphi'(a,b)\\cdot(h,k)=\\varphi(h,b)+\\varphi(a,k)$ das aplicações bilineares.",
   "d": 2,
   "id": "cap4-f07c80"
  },
@@ -277,7 +277,7 @@ var BANK = [
    "$13$, na direção $(2,3)$.",
    "$\\sqrt{13}$, na direção $(3,2)/\\sqrt{13}$."
   ],
-  "e": "$\\frac{\\partial f}{\\partial u}(a)=\\langle\\nabla f(a),u\\rangle$ e $\\nabla f(1,1)=(2,3)$. Por Cauchy–Schwarz, o máximo é $|\\nabla f(1,1)|=\\sqrt{13}$, atingido para $u=\\nabla f/|\\nabla f|$.",
+  "e": "$\\frac{\\partial f}{\\partial u}(a)=\\langle\\nabla f(a),u\\rangle$ e $\\nabla f(1,1)=(2,3)$. Por Cauchy–Schwarz, o máximo é $\\lVert \\nabla f(1,1)\\rVert_2=\\sqrt{13}$, atingido para $u=\\nabla f/\\lVert \\nabla f\\rVert_2$.",
   "d": 2,
   "id": "cap4-818a63"
  },
@@ -291,7 +291,7 @@ var BANK = [
    "$r(v)=(2a_2v_2,\\,a_2v_1+a_1v_2)$.",
    "$r(v)=(0,0)$."
   ],
-  "e": "A primeira coordenada de $f(a+v)-f(a)$ é $v_1+2a_2v_2+v_2^2$, e a segunda é $a_2v_1+a_1v_2+v_1v_2$. A parte linear em $v$ é $f'(a)\\cdot v$, de coordenadas $v_1+2a_2v_2$ e $a_2v_1+a_1v_2$; sobra $r(v)=(v_2^2,v_1v_2)$, com $|r(v)|\\le2|v|^2$.",
+  "e": "A primeira coordenada de $f(a+v)-f(a)$ é $v_1+2a_2v_2+v_2^2$, e a segunda é $a_2v_1+a_1v_2+v_1v_2$. A parte linear em $v$ é $f'(a)\\cdot v$, de coordenadas $v_1+2a_2v_2$ e $a_2v_1+a_1v_2$; sobra $r(v)=(v_2^2,v_1v_2)$, com $\\lVert r(v)\\rVert_2\\le2\\lVert v\\rVert_2^2$.",
   "d": 2,
   "id": "cap4-f1c62a"
  },
@@ -314,12 +314,12 @@ var BANK = [
   "ref": "Seção 4.4 das notas",
   "q": "Seja $\\lambda\\colon[0,2\\pi]\\longrightarrow\\R^2$, $\\lambda(t)=(\\cos t,\\sen t)$.",
   "o": [
-   "Não existe $c$ com $\\lambda(2\\pi)-\\lambda(0)=2\\pi\\,\\lambda'(c)$, mas vale $|\\lambda(2\\pi)-\\lambda(0)|\\le2\\pi\\sup|\\lambda'|$.",
+   "Não existe $c$ com $\\lambda(2\\pi)-\\lambda(0)=2\\pi\\,\\lambda'(c)$, mas vale $\\lVert \\lambda(2\\pi)-\\lambda(0)\\rVert_2\\le2\\pi\\sup\\lVert \\lambda'\\rVert_2$.",
    "Existe $c$ com $\\lambda(2\\pi)-\\lambda(0)=2\\pi\\,\\lambda'(c)$, pelo Teorema do Valor Médio em cada coordenada.",
    "A Desigualdade do Valor Médio falha para $\\lambda$.",
    "$\\lambda'$ se anula em algum ponto de $(0,2\\pi)$."
   ],
-  "e": "$\\lambda(2\\pi)-\\lambda(0)=\\zero$, mas $|\\lambda'(t)|=1$ para todo $t$. O Teorema do Valor Médio em cada coordenada dá pontos $c$ diferentes para cada coordenada; para aplicações com valores em $\\R^n$ só vale a desigualdade.",
+  "e": "$\\lambda(2\\pi)-\\lambda(0)=\\zero$, mas $\\lVert \\lambda'(t)\\rVert_2=1$ para todo $t$. O Teorema do Valor Médio em cada coordenada dá pontos $c$ diferentes para cada coordenada; para aplicações com valores em $\\R^n$ só vale a desigualdade.",
   "d": 2,
   "id": "cap4-da2c17"
  },
@@ -354,16 +354,16 @@ var BANK = [
  {
   "t": 1,
   "ref": "Seção 4.4 das notas",
-  "q": "Seja $U\\subset\\R^m$ aberto e convexo e $f\\colon U\\longrightarrow\\R^n$ diferenciável com $|f'(x)|\\le3$ para todo $x\\in U$. Então:",
+  "q": "Seja $U\\subset\\R^m$ aberto e convexo e $f\\colon U\\longrightarrow\\R^n$ diferenciável com $\\lVert f'(x)\\rVert\\le3$ para todo $x\\in U$. Então:",
   "o": [
-   "$|f(x)-f(y)|\\le3|x-y|$ para quaisquer $x,y\\in U$.",
+   "$\\lVert f(x)-f(y)\\rVert_2\\le3\\lVert x-y\\rVert_2$ para quaisquer $x,y\\in U$.",
    "$f(x)-f(y)=f'(c)\\cdot(x-y)$ para algum $c\\in[x,y]$.",
-   "$|f(x)-f(y)|\\le3$ para quaisquer $x,y\\in U$.",
-   "$|f(x)-f(y)|\\le3|x-y|$, mas só quando $n=1$."
+   "$\\lVert f(x)-f(y)\\rVert_2\\le3$ para quaisquer $x,y\\in U$.",
+   "$\\lVert f(x)-f(y)\\rVert_2\\le3\\lVert x-y\\rVert_2$, mas só quando $n=1$."
   ],
   "e": "É a Desigualdade do Valor Médio aplicada ao segmento $[x,y]\\subset U$, válida para qualquer $n$. A igualdade com um único ponto $c$ pode falhar quando $n\\ge2$.",
   "d": 1,
-  "id": "cap4-bb75f0"
+  "id": "cap4-46ad7b"
  },
  {
   "t": 1,
@@ -389,7 +389,7 @@ var BANK = [
    "$2$.",
    "$1/2$."
   ],
-  "e": "$f'(x,y)$ tem matriz diagonal com entradas $\\cos x$ e $\\cos y$, cuja norma é $\\max\\{|\\cos x|,|\\cos y|\\}\\le1$. Como $\\R^2$ é convexo, $|f(p)-f(q)|\\le|p-q|$.",
+  "e": "$f'(x,y)$ tem matriz diagonal com entradas $\\cos x$ e $\\cos y$, cuja norma é $\\max\\{|\\cos x|,|\\cos y|\\}\\le1$. Como $\\R^2$ é convexo, $\\lVert f(p)-f(q)\\rVert_2\\le\\lVert p-q\\rVert_2$.",
   "d": 2,
   "id": "cap4-9e07cf"
  },
@@ -398,10 +398,10 @@ var BANK = [
   "ref": "Seção 4.4 das notas",
   "q": "Seja $f$ de classe $C^1$ no aberto $U$, $[a,a+v]\\subset U$ e $r(v)=f(a+v)-f(a)-f'(a)\\cdot v$. Qual estimativa vale?",
   "o": [
-   "$|r(v)|\\le M|v|$, com $M=\\sup_{x\\in[a,a+v]}|f'(x)-f'(a)|$.",
-   "$|r(v)|\\le|f'(a)|\\,|v|^2$.",
-   "$|r(v)|\\le M|v|^2$, com $M=\\sup_{x\\in[a,a+v]}|f'(x)|$.",
-   "$|r(v)|\\le|f'(a+v)-f'(a)|\\cdot|v|$."
+   "$\\lVert r(v)\\rVert_2\\le M\\lVert v\\rVert_2$, com $M=\\sup_{x\\in[a,a+v]}\\lVert f'(x)-f'(a)\\rVert$.",
+   "$\\lVert r(v)\\rVert_2\\le\\lVert f'(a)\\rVert\\,\\lVert v\\rVert_2^2$.",
+   "$\\lVert r(v)\\rVert_2\\le M\\lVert v\\rVert_2^2$, com $M=\\sup_{x\\in[a,a+v]}\\lVert f'(x)\\rVert$.",
+   "$\\lVert r(v)\\rVert_2\\le\\lVert f'(a+v)-f'(a)\\rVert\\cdot\\lVert v\\rVert_2$."
   ],
   "e": "Aplique a Desigualdade do Valor Médio a $g(x)=f(x)-f'(a)\\cdot x$, cuja derivada é $f'(x)-f'(a)$. Pela continuidade de $f'$, o supremo tende a $0$ com $v$; essa estimativa do resto é usada na demonstração do Teorema da Aplicação Inversa. Não basta comparar $f'$ nos extremos do segmento: para $f(x)=x^3/3-x^2/2$, $a=0$ e $v=1$, temos $f'(1)=f'(0)$ e $r(1)=-1/6$.",
   "d": 3,
@@ -441,11 +441,11 @@ var BANK = [
   "q": "Sejam $f$ de classe $C^1$ no aberto $U$ e $K\\subset U$ compacto e convexo. Na prova de que $f|_K$ é lipschitziana, para que serve a convexidade de $K$?",
   "o": [
    "Para que o segmento entre dois pontos de $K$ esteja em $K$.",
-   "Para garantir que $|f'|$ é limitada em $K$.",
+   "Para garantir que $\\lVert f'\\rVert$ é limitada em $K$.",
    "Para garantir que $f'$ é contínua em $K$.",
    "Para que $K$ esteja contido numa bola contida em $U$."
   ],
-  "e": "A cota $M=\\max_K|f'|$ vem da compacidade de $K$ e da continuidade de $f'$. A convexidade permite aplicar a Desigualdade do Valor Médio ao segmento $[x,y]\\subset K$.",
+  "e": "A cota $M=\\max_K\\lVert f'\\rVert$ vem da compacidade de $K$ e da continuidade de $f'$. A convexidade permite aplicar a Desigualdade do Valor Médio ao segmento $[x,y]\\subset K$.",
   "d": 3,
   "id": "cap4-4896b7"
  },
@@ -482,12 +482,12 @@ var BANK = [
   "ref": "Seção 4.8 das notas",
   "q": "Seja $f$ de classe $C^k$ num aberto que contém $a$. O resto $r(v)$ da fórmula de Taylor de ordem $k$ em $a$ satisfaz:",
   "o": [
-   "$r(v)/|v|^k\\to0$ quando $v\\to\\zero$.",
-   "$r(v)/|v|^{k+1}\\to0$ quando $v\\to\\zero$.",
-   "$|r(v)|\\le|v|^k$ para todo $v$.",
+   "$r(v)/\\lVert v\\rVert_2^k\\to0$ quando $v\\to\\zero$.",
+   "$r(v)/\\lVert v\\rVert_2^{k+1}\\to0$ quando $v\\to\\zero$.",
+   "$\\lVert r(v)\\rVert_2\\le\\lVert v\\rVert_2^k$ para todo $v$.",
    "$r(v)=0$ para $v$ suficientemente pequeno."
   ],
-  "e": "É a fórmula de Taylor infinitesimal. Uma estimativa da ordem de $|v|^{k+1}$ exigiria $f$ de classe $C^{k+1}$, e $r$ só se anula perto de $a$ em casos especiais (polinômios de grau $\\le k$).",
+  "e": "É a fórmula de Taylor infinitesimal. Uma estimativa da ordem de $\\lVert v\\rVert_2^{k+1}$ exigiria $f$ de classe $C^{k+1}$, e $r$ só se anula perto de $a$ em casos especiais (polinômios de grau $\\le k$).",
   "d": 1,
   "id": "cap4-979043"
  },
@@ -620,16 +620,16 @@ var BANK = [
  {
   "t": 1,
   "ref": "Seção 4.4 das notas",
-  "q": "Seja $\\lambda\\colon[\\alpha,\\beta]\\longrightarrow\\R^n$ um caminho diferenciável com $|\\lambda'(t)|\\le M$ para todo $t$. Para provar que $|\\lambda(\\beta)-\\lambda(\\alpha)|\\le M(\\beta-\\alpha)$, aplica-se o Teorema do Valor Médio da reta a qual função real?",
+  "q": "Seja $\\lambda\\colon[\\alpha,\\beta]\\longrightarrow\\R^n$ um caminho diferenciável com $\\lVert \\lambda'(t)\\rVert_2\\le M$ para todo $t$. Para provar que $\\lVert \\lambda(\\beta)-\\lambda(\\alpha)\\rVert_2\\le M(\\beta-\\alpha)$, aplica-se o Teorema do Valor Médio da reta a qual função real?",
   "o": [
    "$\\varphi(t)=\\langle z,\\lambda(t)\\rangle$, com $z=\\lambda(\\beta)-\\lambda(\\alpha)$.",
-   "$\\varphi(t)=|\\lambda(t)|$, a norma do ponto $\\lambda(t)$.",
+   "$\\varphi(t)=\\lVert \\lambda(t)\\rVert_2$, a norma do ponto $\\lambda(t)$.",
    "$\\varphi(t)=\\lambda_1(t)$, a primeira coordenada de $\\lambda(t)$.",
-   "$\\varphi(t)=|\\lambda'(t)|$, a norma do vetor velocidade."
+   "$\\varphi(t)=\\lVert \\lambda'(t)\\rVert_2$, a norma do vetor velocidade."
   ],
-  "e": "Com $z=\\lambda(\\beta)-\\lambda(\\alpha)$, temos $\\varphi(\\beta)-\\varphi(\\alpha)=|z|^2$ e $\\varphi'(t)=\\langle z,\\lambda'(t)\\rangle\\le|z|\\,M$, por Cauchy–Schwarz; o Teorema do Valor Médio dá $|z|^2\\le|z|\\,M(\\beta-\\alpha)$. Projetar numa direção fixa reduz o problema ao caso real, e a melhor direção é a do próprio vetor que se quer estimar. Uma coordenada só controlaria essa coordenada; e $|\\lambda(t)|$ pode não ser derivável onde $\\lambda(t)=\\zero$.",
+  "e": "Com $z=\\lambda(\\beta)-\\lambda(\\alpha)$, temos $\\varphi(\\beta)-\\varphi(\\alpha)=\\lVert z\\rVert_2^2$ e $\\varphi'(t)=\\langle z,\\lambda'(t)\\rangle\\le\\lVert z\\rVert_2\\,M$, por Cauchy–Schwarz; o Teorema do Valor Médio dá $\\lVert z\\rVert_2^2\\le\\lVert z\\rVert_2\\,M(\\beta-\\alpha)$. Projetar numa direção fixa reduz o problema ao caso real, e a melhor direção é a do próprio vetor que se quer estimar. Uma coordenada só controlaria essa coordenada; e $\\lVert \\lambda(t)\\rVert_2$ pode não ser derivável onde $\\lambda(t)=\\zero$.",
   "d": 2,
-  "id": "cap4-0a94f8"
+  "id": "cap4-2231e9"
  },
  {
   "t": 1,

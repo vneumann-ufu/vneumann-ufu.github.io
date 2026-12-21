@@ -207,7 +207,7 @@ var BANK = [
    "A bola fechada $B[\\zero;1]$, que é aberta por ser interseção de abertos.",
    "O conjunto vazio."
   ],
-  "e": "Se $|x|\\le1$, então $|x|\\lt 1+1/k$ para todo $k$; se $|x|\\gt 1$, então $|x|\\ge1+1/k$ para $k$ grande. A interseção de infinitos abertos não precisa ser aberta: aqui ela é $B[\\zero;1]$.",
+  "e": "Se $\\lVert x\\rVert_2\\le1$, então $\\lVert x\\rVert_2\\lt 1+1/k$ para todo $k$; se $\\lVert x\\rVert_2\\gt 1$, então $\\lVert x\\rVert_2\\ge1+1/k$ para $k$ grande. A interseção de infinitos abertos não precisa ser aberta: aqui ela é $B[\\zero;1]$.",
   "d": 2,
   "id": "cap2-2a17d4"
  },
@@ -319,7 +319,7 @@ var BANK = [
    "$\\{(x,y)\\colon x^2+y^2\\lt 1\\}$.",
    "$\\{(1/k,0)\\colon k\\in\\N\\}$."
   ],
-  "e": "É fechado (imagem inversa de $\\{1\\}$ por uma função contínua) e limitado ($|x|,|y|\\le1$). A hipérbole é fechada, mas ilimitada; o disco aberto não é fechado; e o conjunto dos pontos $(1/k,0)$ não contém seu ponto de acumulação $\\zero$.",
+  "e": "É fechado (imagem inversa de $\\{1\\}$ por uma função contínua) e limitado ($\\lVert x\\rVert_2,\\lVert y\\rVert_2\\le1$). A hipérbole é fechada, mas ilimitada; o disco aberto não é fechado; e o conjunto dos pontos $(1/k,0)$ não contém seu ponto de acumulação $\\zero$.",
   "d": 1,
   "id": "cap2-522717"
  },
@@ -333,7 +333,7 @@ var BANK = [
    "$X$ é fechado, mas pode não ser limitado.",
    "$X$ é finito."
   ],
-  "e": "Se $X$ fosse ilimitado, haveria $x_k\\in X$ com $|x_k|\\gt k$, sem subsequência convergente. Mas o limite não precisa estar em $X$: $X=(0,1)$ tem a propriedade e não é fechado. A compacidade exige que o limite pertença a $X$.",
+  "e": "Se $X$ fosse ilimitado, haveria $x_k\\in X$ com $\\lVert x_k\\rVert_2\\gt k$, sem subsequência convergente. Mas o limite não precisa estar em $X$: $X=(0,1)$ tem a propriedade e não é fechado. A compacidade exige que o limite pertença a $X$.",
   "d": 2,
   "id": "cap2-acaf03"
  },
@@ -361,7 +361,7 @@ var BANK = [
    "é positiva, pois $X$ e $Y$ são fechados e disjuntos.",
    "vale $0$ e é atingida em algum par $(x,y)\\in X\\times Y$."
   ],
-  "e": "$|(k,0)-(k,1/k)|=1/k\\to0$, e como $X\\cap Y=\\emptyset$ nenhum par realiza a distância $0$. A distância entre fechados disjuntos é positiva quando um deles é compacto.",
+  "e": "$\\lVert (k,0)-(k,1/k)\\rVert_2=1/k\\to0$, e como $X\\cap Y=\\emptyset$ nenhum par realiza a distância $0$. A distância entre fechados disjuntos é positiva quando um deles é compacto.",
   "d": 3,
   "id": "cap2-34f69b"
  },
@@ -494,16 +494,16 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 2.2 das notas",
-  "q": "Em $\\R^2$, seja $X=\\{x\\colon0\\lt|x|\\le1\\}\\cup\\{(2,0)\\}$. Qual é a fronteira de $X$?",
+  "q": "Em $\\R^2$, seja $X=\\{x\\colon0\\lt\\lVert x\\rVert_2\\le1\\}\\cup\\{(2,0)\\}$. Qual é a fronteira de $X$?",
   "o": [
    "A esfera $S[\\zero;1]$, a origem e o ponto $(2,0)$.",
    "A esfera $S[\\zero;1]$ e o ponto $(2,0)$, mas não a origem.",
    "A esfera $S[\\zero;1]$ e a origem, mas não o ponto $(2,0)$.",
    "Apenas a esfera $S[\\zero;1]$, sem a origem e sem o ponto $(2,0)$."
   ],
-  "e": "$\\inte X=\\{x\\colon0\\lt|x|\\lt1\\}$ e $\\overline X=B[\\zero;1]\\cup\\{(2,0)\\}$; logo $\\fr X=\\overline X\\setminus\\inte X$ é formada pela origem, pela esfera e pelo ponto $(2,0)$. A origem não está em $X$, mas toda bola centrada nela contém pontos de $X$; o ponto $(2,0)$ está em $X$, mas é isolado, e toda bola centrada nele contém pontos fora de $X$. São os dois pontos que costumam ser esquecidos.",
+  "e": "$\\inte X=\\{x\\colon0\\lt\\lVert x\\rVert_2\\lt1\\}$ e $\\overline X=B[\\zero;1]\\cup\\{(2,0)\\}$; logo $\\fr X=\\overline X\\setminus\\inte X$ é formada pela origem, pela esfera e pelo ponto $(2,0)$. A origem não está em $X$, mas toda bola centrada nela contém pontos de $X$; o ponto $(2,0)$ está em $X$, mas é isolado, e toda bola centrada nele contém pontos fora de $X$. São os dois pontos que costumam ser esquecidos.",
   "d": 3,
-  "id": "cap2-3e8e11"
+  "id": "cap2-9f0411"
  },
  {
   "t": 0,
@@ -594,12 +594,12 @@ var BANK = [
   "ref": "Seção 2.5 das notas",
   "q": "Sejam $a\\in\\R^n$ e $X\\subset\\R^n$ não vazio. Qual afirmação sobre a distância $d(a,X)$ é verdadeira?",
   "o": [
-   "Se $X$ é fechado, existe $x_0\\in X$ com $|x_0-a|=d(a,X)$.",
-   "Existe sempre $x_0\\in X$ com $|x_0-a|=d(a,X)$, pela definição de ínfimo.",
-   "Se $X$ é fechado, existe um único $x_0\\in X$ com $|x_0-a|=d(a,X)$.",
-   "Se $X$ é limitado, existe $x_0\\in X$ com $|x_0-a|=d(a,X)$."
+   "Se $X$ é fechado, existe $x_0\\in X$ com $\\lVert x_0-a\\rVert_2=d(a,X)$.",
+   "Existe sempre $x_0\\in X$ com $\\lVert x_0-a\\rVert_2=d(a,X)$, pela definição de ínfimo.",
+   "Se $X$ é fechado, existe um único $x_0\\in X$ com $\\lVert x_0-a\\rVert_2=d(a,X)$.",
+   "Se $X$ é limitado, existe $x_0\\in X$ com $\\lVert x_0-a\\rVert_2=d(a,X)$."
   ],
-  "e": "Uma sequência $x_k\\in X$ com $|x_k-a|\\to d(a,X)$ é limitada; uma subsequência converge, e o limite está em $X$ porque $X$ é fechado. Sem «fechado» o ínfimo pode não ser atingido: em $\\R$, $d\\bigl(0,(1,2)\\bigr)=1$, e nenhum ponto do conjunto limitado $(1,2)$ dista $1$ de $0$. A unicidade falha para $a=\\zero$ e $X=S[\\zero;1]$: todos os pontos da esfera realizam a distância.",
+  "e": "Uma sequência $x_k\\in X$ com $\\lVert x_k-a\\rVert_2\\to d(a,X)$ é limitada; uma subsequência converge, e o limite está em $X$ porque $X$ é fechado. Sem «fechado» o ínfimo pode não ser atingido: em $\\R$, $d\\bigl(0,(1,2)\\bigr)=1$, e nenhum ponto do conjunto limitado $(1,2)$ dista $1$ de $0$. A unicidade falha para $a=\\zero$ e $X=S[\\zero;1]$: todos os pontos da esfera realizam a distância.",
   "d": 3,
   "id": "cap2-76205d"
  },
@@ -613,7 +613,7 @@ var BANK = [
    "$3$.",
    "$4$."
   ],
-  "e": "Se $x\\in X$ e $y\\in Y$, então $|x-y|\\ge|(5,0)|-|x|-|y-(5,0)|\\ge5-1-2=2$, e os pontos $(1,0)\\in X$ e $(3,0)\\in Y$ estão à distância $2$. O valor $5$ é a distância entre os centros; é preciso descontar os dois raios.",
+  "e": "Se $x\\in X$ e $y\\in Y$, então $\\lVert x-y\\rVert_2\\ge\\lVert (5,0)\\rVert_2-\\lVert x\\rVert_2-\\lVert y-(5,0)\\rVert_2\\ge5-1-2=2$, e os pontos $(1,0)\\in X$ e $(3,0)\\in Y$ estão à distância $2$. O valor $5$ é a distância entre os centros; é preciso descontar os dois raios.",
   "d": 1,
   "id": "cap2-1bc11e"
  },
@@ -627,7 +627,7 @@ var BANK = [
    "$a\\in X'$.",
    "$a\\in\\fr X$."
   ],
-  "e": "$d(a,X)=0$ significa que, para todo $\\varepsilon\\gt 0$, existe $x\\in X$ com $|x-a|\\lt\\varepsilon$, isto é, que $a$ é aderente a $X$. Não é preciso que $a$ pertença a $X$: $d\\bigl(1,(0,1)\\bigr)=0$. E $a$ pode ser um ponto isolado de $X$, caso em que $a\\notin X'$, ou um ponto interior de $X$, caso em que $a\\notin\\fr X$.",
+  "e": "$d(a,X)=0$ significa que, para todo $\\varepsilon\\gt 0$, existe $x\\in X$ com $\\lVert x-a\\rVert_2\\lt\\varepsilon$, isto é, que $a$ é aderente a $X$. Não é preciso que $a$ pertença a $X$: $d\\bigl(1,(0,1)\\bigr)=0$. E $a$ pode ser um ponto isolado de $X$, caso em que $a\\notin X'$, ou um ponto interior de $X$, caso em que $a\\notin\\fr X$.",
   "d": 2,
   "id": "cap2-db2965"
  },

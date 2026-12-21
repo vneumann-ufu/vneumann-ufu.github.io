@@ -193,7 +193,7 @@ var BANK = [
    "$\\varphi$ pode ter vários pontos fixos.",
    "as iteradas convergem, mas o limite pode não estar em $F$."
   ],
-  "e": "As iteradas formam uma sequência de Cauchy ($|x_{k+1}-x_k|\\le\\lambda^k|x_1-x_0|$), o limite está em $F$ por ser fechado e é ponto fixo por continuidade. Dois pontos fixos $a,b$ dariam $|a-b|\\le\\lambda|a-b|$, logo $a=b$.",
+  "e": "As iteradas formam uma sequência de Cauchy ($\\lVert x_{k+1}-x_k\\rVert_2\\le\\lambda^k\\lVert x_1-x_0\\rVert_2$), o limite está em $F$ por ser fechado e é ponto fixo por continuidade. Dois pontos fixos $a,b$ dariam $\\lVert a-b\\rVert_2\\le\\lambda\\lVert a-b\\rVert_2$, logo $a=b$.",
   "d": 1,
   "id": "cap5-f14e1e"
  },
@@ -214,16 +214,16 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 5.2 das notas",
-  "q": "Seja $A\\in\\Lin(\\R^n)$ com $|A|\\lt 1$. Então:",
+  "q": "Seja $A\\in\\Lin(\\R^n)$ com $\\lVert A\\rVert\\lt 1$. Então:",
   "o": [
-   "$I+A$ é invertível e $|(I+A)^{-1}|\\le\\dfrac1{1-|A|}$.",
-   "$I+A$ é invertível e $|(I+A)^{-1}|\\le1-|A|$.",
+   "$I+A$ é invertível e $\\lVert (I+A)^{-1}\\rVert\\le\\dfrac1{1-\\lVert A\\rVert}$.",
+   "$I+A$ é invertível e $\\lVert (I+A)^{-1}\\rVert\\le1-\\lVert A\\rVert$.",
    "$A$ é invertível.",
    "$I+A$ pode não ser invertível."
   ],
-  "e": "Para todo $x$, $|(I+A)x|\\ge|x|-|Ax|\\ge(1-|A|)|x|$. Daí $I+A$ é injetivo, logo invertível, e $|(I+A)^{-1}y|\\le|y|/(1-|A|)$. Já $A=0$ satisfaz a hipótese e não é invertível.",
+  "e": "Para todo $x$, $\\lVert (I+A)x\\rVert_2\\ge\\lVert x\\rVert_2-\\lVert Ax\\rVert_2\\ge(1-\\lVert A\\rVert)\\lVert x\\rVert_2$. Daí $I+A$ é injetivo, logo invertível, e $\\lVert (I+A)^{-1}y\\rVert_2\\le\\lVert y\\rVert_2/(1-\\lVert A\\rVert)$. Já $A=0$ satisfaz a hipótese e não é invertível.",
   "d": 3,
-  "id": "cap5-5ff5b9"
+  "id": "cap5-c9e7c9"
  },
  {
   "t": 1,
@@ -354,7 +354,7 @@ var BANK = [
  {
   "t": 2,
   "ref": "Seção 5.5 das notas",
-  "q": "Seja $f\\colon\\R^3\\setminus\\{\\zero\\}\\longrightarrow\\R$, $f(x)=|x|^2$.",
+  "q": "Seja $f\\colon\\R^3\\setminus\\{\\zero\\}\\longrightarrow\\R$, $f(x)=\\lVert x\\rVert_2^2$.",
   "o": [
    "$f$ é submersão em todos os pontos do domínio.",
    "$f$ é imersão em todos os pontos do domínio.",
@@ -363,7 +363,7 @@ var BANK = [
   ],
   "e": "$f'(x)\\cdot h=2\\langle x,h\\rangle$ é sobrejetiva sobre $\\R$ sempre que $x\\neq\\zero$. Pela forma local das submersões, as esferas $f^{-1}(c)$ são localmente ``achatadas'' em pedaços de subespaços de dimensão $3-1=2$. Na origem, $f'=0$.",
   "d": 1,
-  "id": "cap5-21a088"
+  "id": "cap5-29efb5"
  },
  {
   "t": 2,
@@ -510,19 +510,19 @@ var BANK = [
   "ref": "Seção 5.2 das notas",
   "q": "Sejam $U\\subset\\R^n$ aberto, $\\varphi\\colon U\\longrightarrow\\R^n$ uma contração com constante $\\lambda$ e $f(x)=x+\\varphi(x)$. Qual desigualdade vale para quaisquer $x,y\\in U$?",
   "o": [
-   "$|f(x)-f(y)|\\ge(1-\\lambda)|x-y|$.",
-   "$|f(x)-f(y)|\\le\\lambda|x-y|$.",
-   "$|f(x)-f(y)|\\ge(1+\\lambda)|x-y|$.",
-   "$|f(x)-f(y)|\\le(1-\\lambda)|x-y|$."
+   "$\\lVert f(x)-f(y)\\rVert_2\\ge(1-\\lambda)\\lVert x-y\\rVert_2$.",
+   "$\\lVert f(x)-f(y)\\rVert_2\\le\\lambda\\lVert x-y\\rVert_2$.",
+   "$\\lVert f(x)-f(y)\\rVert_2\\ge(1+\\lambda)\\lVert x-y\\rVert_2$.",
+   "$\\lVert f(x)-f(y)\\rVert_2\\le(1-\\lambda)\\lVert x-y\\rVert_2$."
   ],
-  "e": "$|f(x)-f(y)|\\ge|x-y|-|\\varphi(x)-\\varphi(y)|\\ge|x-y|-\\lambda|x-y|$. Como $1-\\lambda\\gt 0$, daí segue que $f$ é injetiva e que sua inversa é lipschitziana. A desigualdade triangular no outro sentido dá apenas $|f(x)-f(y)|\\le(1+\\lambda)|x-y|$. Com $\\varphi=0$, que é contração com $\\lambda=\\tfrac12$, $f$ é a identidade, e as outras três alternativas falham.",
+  "e": "$\\lVert f(x)-f(y)\\rVert_2\\ge\\lVert x-y\\rVert_2-\\lVert \\varphi(x)-\\varphi(y)\\rVert_2\\ge\\lVert x-y\\rVert_2-\\lambda\\lVert x-y\\rVert_2$. Como $1-\\lambda\\gt 0$, daí segue que $f$ é injetiva e que sua inversa é lipschitziana. A desigualdade triangular no outro sentido dá apenas $\\lVert f(x)-f(y)\\rVert_2\\le(1+\\lambda)\\lVert x-y\\rVert_2$. Com $\\varphi=0$, que é contração com $\\lambda=\\tfrac12$, $f$ é a identidade, e as outras três alternativas falham.",
   "d": 2,
   "id": "cap5-ddf74d"
  },
  {
   "t": 0,
   "ref": "Seção 5.2 das notas",
-  "q": "Seja $\\varphi\\colon F\\longrightarrow F$ uma contração com constante $\\lambda=\\tfrac12$ e ponto fixo $x^*$, e seja $x_{k+1}=\\varphi(x_k)$, com $|x_1-x_0|=1$. A estimativa $|x_k-x^*|\\le\\dfrac{\\lambda^k}{1-\\lambda}|x_1-x_0|$ garante $|x_k-x^*|\\le10^{-3}$ a partir de qual $k$?",
+  "q": "Seja $\\varphi\\colon F\\longrightarrow F$ uma contração com constante $\\lambda=\\tfrac12$ e ponto fixo $x^*$, e seja $x_{k+1}=\\varphi(x_k)$, com $\\lVert x_1-x_0\\rVert_2=1$. A estimativa $\\lVert x_k-x^*\\rVert_2\\le\\dfrac{\\lambda^k}{1-\\lambda}\\lVert x_1-x_0\\rVert_2$ garante $\\lVert x_k-x^*\\rVert_2\\le10^{-3}$ a partir de qual $k$?",
   "o": [
    "$k=11$.",
    "$k=10$.",
@@ -531,7 +531,7 @@ var BANK = [
   ],
   "e": "Com $\\lambda=\\tfrac12$, a cota é $\\dfrac{2^{-k}}{1/2}=2^{1-k}$, e $2^{1-k}\\le10^{-3}$ equivale a $2^{k-1}\\ge1000$. Como $2^9=512$ e $2^{10}=1024$, o primeiro $k$ que serve é $11$. O erro cai como uma progressão geométrica: cada iteração divide a cota por $2$.",
   "d": 2,
-  "id": "cap5-b82a76"
+  "id": "cap5-71a9d0"
  },
  {
   "t": 0,
@@ -543,7 +543,7 @@ var BANK = [
    "$f$ é um difeomorfismo de $\\R^n$ sobre $\\R^n$.",
    "$f$ é uma contração."
   ],
-  "e": "Pela perturbação da identidade, $f$ é injetiva e sua inversa é lipschitziana. É sobrejetiva: se $B[x_0;r]\\subset\\R^n$, a imagem contém $B\\bigl(f(x_0);(1-\\lambda)r\\bigr)$, e aqui $r$ pode ser tão grande quanto se queira. Mas uma contração não precisa ser diferenciável: em $\\R$, $\\varphi(x)=|x|/2$ dá $f(x)=x+|x|/2$, que não é derivável em $0$. E $f$ não encolhe distâncias: $|f(x)-f(y)|\\ge(1-\\lambda)|x-y|$, e para $\\varphi=0$ ela é a identidade.",
+  "e": "Pela perturbação da identidade, $f$ é injetiva e sua inversa é lipschitziana. É sobrejetiva: se $B[x_0;r]\\subset\\R^n$, a imagem contém $B\\bigl(f(x_0);(1-\\lambda)r\\bigr)$, e aqui $r$ pode ser tão grande quanto se queira. Mas uma contração não precisa ser diferenciável: em $\\R$, $\\varphi(x)=|x|/2$ dá $f(x)=x+|x|/2$, que não é derivável em $0$. E $f$ não encolhe distâncias: $\\lVert f(x)-f(y)\\rVert_2\\ge(1-\\lambda)\\lVert x-y\\rVert_2$, e para $\\varphi=0$ ela é a identidade.",
   "d": 3,
   "id": "cap5-8db2b0"
  },

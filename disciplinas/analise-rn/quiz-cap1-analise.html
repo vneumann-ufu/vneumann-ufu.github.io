@@ -174,12 +174,12 @@ var BANK = [
   "ref": "Seção 1.3 das notas",
   "q": "Para todo $x\\in\\R^n$, qual cadeia de desigualdades é verdadeira?",
   "o": [
-   "$|x|_M\\le|x|\\le|x|_S\\le n|x|_M$.",
-   "$|x|_S\\le|x|\\le|x|_M\\le n|x|_S$.",
-   "$|x|\\le|x|_M\\le|x|_S\\le n|x|$.",
-   "$|x|_M\\le|x|_S\\le|x|\\le n|x|_M$."
+   "$\\lVert x\\rVert_m\\le\\lVert x\\rVert_2\\le\\lVert x\\rVert_s\\le n\\lVert x\\rVert_m$.",
+   "$\\lVert x\\rVert_s\\le\\lVert x\\rVert_2\\le\\lVert x\\rVert_m\\le n\\lVert x\\rVert_s$.",
+   "$\\lVert x\\rVert_2\\le\\lVert x\\rVert_m\\le\\lVert x\\rVert_s\\le n\\lVert x\\rVert_2$.",
+   "$\\lVert x\\rVert_m\\le\\lVert x\\rVert_s\\le\\lVert x\\rVert_2\\le n\\lVert x\\rVert_m$."
   ],
-  "e": "Se $|x|_M=|x_k|$, então $x_k^2\\le\\sum x_i^2$; depois $\\sum x_i^2\\le(\\sum|x_i|)^2$; e cada $|x_i|\\le|x|_M$. Para $x=(1,1)$, por exemplo, $|x|_M=1$, $|x|=\\sqrt2$ e $|x|_S=2$.",
+  "e": "Se $\\lVert x\\rVert_m=|x_k|$, então $x_k^2\\le\\sum x_i^2$; depois $\\sum x_i^2\\le(\\sum|x_i|)^2$; e cada $|x_i|\\le\\lVert x\\rVert_m$. Para $x=(1,1)$, por exemplo, $\\lVert x\\rVert_m=1$, $\\lVert x\\rVert_2=\\sqrt2$ e $\\lVert x\\rVert_s=2$.",
   "d": 1,
   "id": "cap1-afd3d3"
  },
@@ -189,9 +189,9 @@ var BANK = [
   "q": "Qual das normas em $\\R^2$ abaixo provém de um produto interno?",
   "o": [
    "$\\|(x,y)\\|=\\sqrt{x^2+4y^2}$.",
-   "$\\|(x,y)\\|=|x|+|y|$.",
-   "$\\|(x,y)\\|=\\max\\{|x|,|y|\\}$.",
-   "$\\|(x,y)\\|=|x|+2|y|$."
+   "$\\|(x,y)\\|=\\lVert x\\rVert_2+\\lVert y\\rVert_2$.",
+   "$\\|(x,y)\\|=\\max\\{\\lVert x\\rVert_2,\\lVert y\\rVert_2\\}$.",
+   "$\\|(x,y)\\|=\\lVert x\\rVert_2+2\\lVert y\\rVert_2$."
   ],
   "e": "$\\sqrt{x^2+4y^2}$ provém do produto interno $\\langle(x,y),(x',y')\\rangle=xx'+4yy'$. As outras violam a lei do paralelogramo: com $u=e_1$, $v=e_2$, a norma da soma dá $\\|u+v\\|^2+\\|u-v\\|^2=8\\neq4=2\\|u\\|^2+2\\|v\\|^2$, e a do máximo dá $2\\neq4$.",
   "d": 3,
@@ -200,7 +200,7 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 1.2 das notas",
-  "q": "Para $x,y\\in\\R^n$, vale $|\\langle x,y\\rangle|=|x|\\,|y|$ se, e somente se:",
+  "q": "Para $x,y\\in\\R^n$, vale $|\\langle x,y\\rangle|=\\lVert x\\rVert_2\\,\\lVert y\\rVert_2$ se, e somente se:",
   "o": [
    "$x$ e $y$ são linearmente dependentes.",
    "$x$ e $y$ são ortogonais.",
@@ -209,35 +209,35 @@ var BANK = [
   ],
   "e": "É o caso de igualdade na desigualdade de Cauchy–Schwarz: na demonstração, a igualdade ocorre exatamente quando a componente de $x$ ortogonal a $y$ é nula. Se $x\\perp y$ e ambos são não nulos, o lado esquerdo é $0$. Com $y=-x\\neq\\zero$ vale a igualdade, e $y$ não é múltiplo positivo de $x$.",
   "d": 2,
-  "id": "cap1-94ae10"
+  "id": "cap1-b9bb53"
  },
  {
   "t": 0,
   "ref": "Seção 1.3 das notas",
-  "q": "Qual é a menor constante $a$ tal que $|x|_S\\le a|x|$ para todo $x\\in\\R^n$?",
+  "q": "Qual é a menor constante $a$ tal que $\\lVert x\\rVert_s\\le a\\lVert x\\rVert_2$ para todo $x\\in\\R^n$?",
   "o": [
    "$\\sqrt n$.",
    "$n$.",
    "$1$.",
    "$n^2$."
   ],
-  "e": "$|x|_S=\\sum|x_i|=\\langle(\\pm1,\\dots,\\pm1),x\\rangle\\le\\sqrt n\\,|x|$ por Cauchy–Schwarz, com igualdade para $x=(1,\\dots,1)$.",
+  "e": "$\\lVert x\\rVert_s=\\sum|x_i|=\\langle(\\pm1,\\dots,\\pm1),x\\rangle\\le\\sqrt n\\,\\lVert x\\rVert_2$ por Cauchy–Schwarz, com igualdade para $x=(1,\\dots,1)$.",
   "d": 2,
-  "id": "cap1-2f5a4d"
+  "id": "cap1-f68151"
  },
  {
   "t": 0,
   "ref": "Seção 1.3 das notas",
-  "q": "Para $x=(3,-4)\\in\\R^2$, quanto valem $|x|$, $|x|_M$ e $|x|_S$, nesta ordem?",
+  "q": "Para $x=(3,-4)\\in\\R^2$, quanto valem $\\lVert x\\rVert_2$, $\\lVert x\\rVert_m$ e $\\lVert x\\rVert_s$, nesta ordem?",
   "o": [
    "$5$, $4$ e $7$.",
    "$5$, $3$ e $7$.",
    "$7$, $4$ e $5$.",
    "$5$, $4$ e $1$."
   ],
-  "e": "$|x|=\\sqrt{9+16}=5$, $|x|_M=\\max\\{3,4\\}=4$ e $|x|_S=3+4=7$. Confere com $|x|_M\\le|x|\\le|x|_S\\le2|x|_M$.",
+  "e": "$\\lVert x\\rVert_2=\\sqrt{9+16}=5$, $\\lVert x\\rVert_m=\\max\\{3,4\\}=4$ e $\\lVert x\\rVert_s=3+4=7$. Confere com $\\lVert x\\rVert_m\\le\\lVert x\\rVert_2\\le\\lVert x\\rVert_s\\le2\\lVert x\\rVert_m$.",
   "d": 1,
-  "id": "cap1-b700f4"
+  "id": "cap1-2aa096"
  },
  {
   "t": 0,
@@ -263,7 +263,7 @@ var BANK = [
    "Às das normas do máximo e euclidiana.",
    "A nenhuma delas."
   ],
-  "e": "$|x|_M=0{,}8\\lt 1$, mas $|x|=0{,}8\\sqrt2\\gt 1$ e $|x|_S=1{,}6\\gt 1$. Para dizer que um ponto está numa bola é preciso dizer qual é a norma.",
+  "e": "$\\lVert x\\rVert_m=0{,}8\\lt 1$, mas $\\lVert x\\rVert_2=0{,}8\\sqrt2\\gt 1$ e $\\lVert x\\rVert_s=1{,}6\\gt 1$. Para dizer que um ponto está numa bola é preciso dizer qual é a norma.",
   "d": 1,
   "id": "cap1-cb4dee"
  },
@@ -277,7 +277,7 @@ var BANK = [
    "$y$.",
    "$\\tfrac1{\\sqrt{14}}\\,y$."
   ],
-  "e": "A projeção é $\\alpha y$ com $\\alpha=\\langle x,y\\rangle/|y|^2$. Aqui $\\langle x,y\\rangle=2-1+0+0=1$ e $|y|^2=4+1+9=14$.",
+  "e": "A projeção é $\\alpha y$ com $\\alpha=\\langle x,y\\rangle/\\lVert y\\rVert_2^2$. Aqui $\\langle x,y\\rangle=2-1+0+0=1$ e $\\lVert y\\rVert_2^2=4+1+9=14$.",
   "d": 2,
   "id": "cap1-08a05d"
  },
@@ -333,7 +333,7 @@ var BANK = [
    "$k_0=3$.",
    "Nenhum: a definição exige a norma euclidiana."
   ],
-  "e": "Para $k\\ge2$, $|x_k-a|_M=\\max\\{\\tfrac1{k+1},\\tfrac1{k^2}\\}=\\tfrac1{k+1}$, que é menor que $\\tfrac1{10}$ exatamente quando $k\\gt 9$. Com $k_0=5$ falha em $k=6$. A definição de limite faz sentido com qualquer norma.",
+  "e": "Para $k\\ge2$, $\\lVert x_k-a\\rVert_m=\\max\\{\\tfrac1{k+1},\\tfrac1{k^2}\\}=\\tfrac1{k+1}$, que é menor que $\\tfrac1{10}$ exatamente quando $k\\gt 9$. Com $k_0=5$ falha em $k=6$. A definição de limite faz sentido com qualquer norma.",
   "d": 2,
   "id": "cap1-304b74"
  },
@@ -413,39 +413,39 @@ var BANK = [
   "q": "Seja $\\|\\cdot\\|$ uma norma qualquer em $\\R^n$. Qual afirmação é sempre verdadeira?",
   "o": [
    "Uma sequência converge na norma $\\|\\cdot\\|$ se, e somente se, converge na norma euclidiana.",
-   "$\\|x\\|\\le|x|$ para todo $x$, pois a norma euclidiana é a maior de todas.",
+   "$\\|x\\|\\le\\lVert x\\rVert_2$ para todo $x$, pois a norma euclidiana é a maior de todas.",
    "A bola unitária de $\\|\\cdot\\|$ coincide com a da norma euclidiana.",
    "Existem conjuntos limitados para $\\|\\cdot\\|$ que não são limitados na norma euclidiana."
   ],
-  "e": "Todas as normas em $\\R^n$ são equivalentes: existem $a,b\\gt 0$ com $\\|x\\|\\le a|x|$ e $|x|\\le b\\|x\\|$. Por isso convergência e limitação não dependem da norma. As constantes, porém, não precisam ser $1$ (pense em $2|x|$), e as bolas mudam de forma.",
+  "e": "Todas as normas em $\\R^n$ são equivalentes: existem $a,b\\gt 0$ com $\\|x\\|\\le a\\lVert x\\rVert_2$ e $\\lVert x\\rVert_2\\le b\\|x\\|$. Por isso convergência e limitação não dependem da norma. As constantes, porém, não precisam ser $1$ (pense em $2\\lVert x\\rVert_2$), e as bolas mudam de forma.",
   "d": 2,
   "id": "cap1-8cd82a"
  },
  {
   "t": 2,
   "ref": "Seção 1.6 das notas",
-  "q": "Seja $A\\in\\Lin(\\R^2)$ com matriz $\\begin{bmatrix}3&0\\\\0&-5\\end{bmatrix}$. Com a norma euclidiana, quanto vale $|A|$?",
+  "q": "Seja $A\\in\\Lin(\\R^2)$ com matriz $\\begin{bmatrix}3&0\\\\0&-5\\end{bmatrix}$. Com a norma euclidiana, quanto vale $\\lVert A\\rVert$?",
   "o": [
    "$5$.",
    "$3$.",
    "$8$.",
    "$\\sqrt{34}$."
   ],
-  "e": "$|A(x,y)|^2=9x^2+25y^2\\le25(x^2+y^2)$, logo $|A|\\le5$, e $|Ae_2|=5$. Note que $\\sqrt{34}$ é a norma euclidiana das entradas, que é apenas uma cota superior para $|A|$.",
+  "e": "$\\lVert A(x,y)\\rVert_2^2=9x^2+25y^2\\le25(x^2+y^2)$, logo $\\lVert A\\rVert\\le5$, e $\\lVert Ae_2\\rVert_2=5$. Note que $\\sqrt{34}$ é a norma euclidiana das entradas, que é apenas uma cota superior para $\\lVert A\\rVert$.",
   "d": 1,
-  "id": "cap1-96a3c4"
+  "id": "cap1-c21114"
  },
  {
   "t": 2,
   "ref": "Seção 1.6 das notas",
   "q": "Seja $\\varphi\\colon\\R^m\\times\\R^p\\longrightarrow\\R^n$ bilinear. Qual afirmação é sempre verdadeira?",
   "o": [
-   "Existe $c\\ge0$ com $|\\varphi(x,y)|\\le c\\,|x|\\,|y|$ para quaisquer $x,y$.",
+   "Existe $c\\ge0$ com $\\lVert \\varphi(x,y)\\rVert_2\\le c\\,\\lVert x\\rVert_2\\,\\lVert y\\rVert_2$ para quaisquer $x,y$.",
    "$\\varphi$ é linear como aplicação de $\\R^{m+p}$ em $\\R^n$.",
-   "Existe $c\\ge0$ com $|\\varphi(x,y)|\\le c\\,(|x|+|y|)$ para quaisquer $x,y$.",
+   "Existe $c\\ge0$ com $\\lVert \\varphi(x,y)\\rVert_2\\le c\\,(\\lVert x\\rVert_2+\\lVert y\\rVert_2)$ para quaisquer $x,y$.",
    "$\\varphi(x,y)=\\varphi(y,x)$ quando $m=p$."
   ],
-  "e": "É a estimativa da Seção 1.6. Como $\\varphi(tx,ty)=t^2\\varphi(x,y)$, uma aplicação bilinear não nula não é linear nem satisfaz a estimativa com $c\\,(|x|+|y|)$; e o determinante de matrizes $2\\times2$, visto nas duas colunas, não é simétrico.",
+  "e": "É a estimativa da Seção 1.6. Como $\\varphi(tx,ty)=t^2\\varphi(x,y)$, uma aplicação bilinear não nula não é linear nem satisfaz a estimativa com $c\\,(\\lVert x\\rVert_2+\\lVert y\\rVert_2)$; e o determinante de matrizes $2\\times2$, visto nas duas colunas, não é simétrico.",
   "d": 3,
   "id": "cap1-5c50e0"
  },
@@ -473,23 +473,23 @@ var BANK = [
    "Na propriedade $\\|\\alpha x\\|=|\\alpha|\\,\\|x\\|$, usada para normalizar.",
    "Em nenhum lugar: o resultado vale em qualquer espaço vetorial."
   ],
-  "e": "Supõe-se que a constante não existe, constrói-se $u_k$ com $|u_k|_S=1$ e $\\|u_k\\|\\to0$, e passa-se a uma subsequência convergente. Em dimensão infinita o resultado é falso.",
+  "e": "Supõe-se que a constante não existe, constrói-se $u_k$ com $\\lVert u_k\\rVert_s=1$ e $\\|u_k\\|\\to0$, e passa-se a uma subsequência convergente. Em dimensão infinita o resultado é falso.",
   "d": 3,
   "id": "cap1-6ceaa8"
  },
  {
   "t": 2,
   "ref": "Seção 1.6 das notas",
-  "q": "Quanto vale $|A|$ para $A\\colon\\R^3\\longrightarrow\\R$, $A(x_1,x_2,x_3)=2x_1-x_2+2x_3$?",
+  "q": "Quanto vale $\\lVert A\\rVert$ para $A\\colon\\R^3\\longrightarrow\\R$, $A(x_1,x_2,x_3)=2x_1-x_2+2x_3$?",
   "o": [
    "$3$.",
    "$5$.",
    "$2$.",
    "$9$."
   ],
-  "e": "$Ax=\\langle a,x\\rangle$ com $a=(2,-1,2)$. Por Cauchy–Schwarz, $|Ax|\\le|a|\\,|x|=3|x|$, e a igualdade é atingida em $u=a/3$.",
+  "e": "$Ax=\\langle a,x\\rangle$ com $a=(2,-1,2)$. Por Cauchy–Schwarz, $\\lVert Ax\\rVert_2\\le\\lVert a\\rVert_2\\,\\lVert x\\rVert_2=3\\lVert x\\rVert_2$, e a igualdade é atingida em $u=a/3$.",
   "d": 2,
-  "id": "cap1-fd5d68"
+  "id": "cap1-d19198"
  },
  {
   "t": 2,
@@ -510,12 +510,12 @@ var BANK = [
   "ref": "Seção 1.6 das notas",
   "q": "Para $A,B\\in\\Lin(\\R^2)$, qual afirmação é sempre verdadeira?",
   "o": [
-   "$|BA|\\le|B|\\,|A|$.",
-   "$|BA|=|B|\\,|A|$.",
-   "$|BA|\\ge|B|\\,|A|$.",
-   "$|A+B|=|A|+|B|$."
+   "$\\lVert BA\\rVert\\le\\lVert B\\rVert\\,\\lVert A\\rVert$.",
+   "$\\lVert BA\\rVert=\\lVert B\\rVert\\,\\lVert A\\rVert$.",
+   "$\\lVert BA\\rVert\\ge\\lVert B\\rVert\\,\\lVert A\\rVert$.",
+   "$\\lVert A+B\\rVert=\\lVert A\\rVert+\\lVert B\\rVert$."
   ],
-  "e": "$|BAx|\\le|B|\\,|Ax|\\le|B|\\,|A|\\,|x|$. Pode ser estrita: se $A(x_1,x_2)=(x_1,0)$ e $B(x_1,x_2)=(0,x_2)$, então $BA=0$ e $|A|=|B|=1$.",
+  "e": "$\\lVert BAx\\rVert_2\\le\\lVert B\\rVert\\,\\lVert Ax\\rVert_2\\le\\lVert B\\rVert\\,\\lVert A\\rVert\\,\\lVert x\\rVert_2$. Pode ser estrita: se $A(x_1,x_2)=(x_1,0)$ e $B(x_1,x_2)=(0,x_2)$, então $BA=0$ e $\\lVert A\\rVert=\\lVert B\\rVert=1$.",
   "d": 2,
   "id": "cap1-2e1e26"
  },
@@ -550,16 +550,16 @@ var BANK = [
  {
   "t": 0,
   "ref": "Seção 1.2 das notas",
-  "q": "Para $x,y\\in\\R^n$, com a norma euclidiana, $|x+y|^2-|x-y|^2$ é igual a:",
+  "q": "Para $x,y\\in\\R^n$, com a norma euclidiana, $\\lVert x+y\\rVert_2^2-\\lVert x-y\\rVert_2^2$ é igual a:",
   "o": [
    "$4\\langle x,y\\rangle$.",
    "$2\\langle x,y\\rangle$.",
-   "$2|x|^2+2|y|^2$.",
-   "$4|x|\\,|y|$."
+   "$2\\lVert x\\rVert_2^2+2\\lVert y\\rVert_2^2$.",
+   "$4\\lVert x\\rVert_2\\,\\lVert y\\rVert_2$."
   ],
-  "e": "Pela expansão $|x\\pm y|^2=|x|^2\\pm2\\langle x,y\\rangle+|y|^2$, a diferença é $4\\langle x,y\\rangle$: é a identidade de polarização, que recupera o produto interno a partir da norma. Quem vale $2|x|^2+2|y|^2$ é a soma $|x+y|^2+|x-y|^2$ (lei do paralelogramo).",
+  "e": "Pela expansão $\\lVert x\\pm y\\rVert_2^2=\\lVert x\\rVert_2^2\\pm2\\langle x,y\\rangle+\\lVert y\\rVert_2^2$, a diferença é $4\\langle x,y\\rangle$: é a identidade de polarização, que recupera o produto interno a partir da norma. Quem vale $2\\lVert x\\rVert_2^2+2\\lVert y\\rVert_2^2$ é a soma $\\lVert x+y\\rVert_2^2+\\lVert x-y\\rVert_2^2$ (lei do paralelogramo).",
   "d": 2,
-  "id": "cap1-f06826"
+  "id": "cap1-e469d5"
  },
  {
   "t": 1,
@@ -594,12 +594,12 @@ var BANK = [
   "ref": "Seção 1.4 das notas",
   "q": "Seja $(x_k)$ uma sequência em $\\R^n$. Qual das condições abaixo garante que $(x_k)$ converge?",
   "o": [
-   "$|x_{k+1}-x_k|\\le1/k^2$ para todo $k$.",
-   "$|x_{k+1}-x_k|\\le1/k$ para todo $k$.",
-   "$|x_{k+1}-x_k|\\to0$.",
-   "$(x_k)$ é limitada e $|x_{k+1}-x_k|\\to0$."
+   "$\\lVert x_{k+1}-x_k\\rVert_2\\le1/k^2$ para todo $k$.",
+   "$\\lVert x_{k+1}-x_k\\rVert_2\\le1/k$ para todo $k$.",
+   "$\\lVert x_{k+1}-x_k\\rVert_2\\to0$.",
+   "$(x_k)$ é limitada e $\\lVert x_{k+1}-x_k\\rVert_2\\to0$."
   ],
-  "e": "Se $|x_{k+1}-x_k|\\le1/k^2$, então, para $l\\gt k$, $|x_l-x_k|\\le\\sum_{j\\ge k}1/j^2$, que tende a $0$ porque a série $\\sum1/j^2$ converge: a sequência é de Cauchy e, pela completude de $\\R^n$, converge. Com $1/k$ no lugar de $1/k^2$ o argumento falha: em $\\R$, $x_k=1+\\tfrac12+\\dots+\\tfrac1k$ tem $x_{k+1}-x_k=\\tfrac1{k+1}$ e não converge. E $x_k=\\sen\\sqrt k$ é limitada, tem $|x_{k+1}-x_k|\\le\\sqrt{k+1}-\\sqrt k\\to0$ e não converge.",
+  "e": "Se $\\lVert x_{k+1}-x_k\\rVert_2\\le1/k^2$, então, para $l\\gt k$, $\\lVert x_l-x_k\\rVert_2\\le\\sum_{j\\ge k}1/j^2$, que tende a $0$ porque a série $\\sum1/j^2$ converge: a sequência é de Cauchy e, pela completude de $\\R^n$, converge. Com $1/k$ no lugar de $1/k^2$ o argumento falha: em $\\R$, $x_k=1+\\tfrac12+\\dots+\\tfrac1k$ tem $x_{k+1}-x_k=\\tfrac1{k+1}$ e não converge. E $x_k=\\sen\\sqrt k$ é limitada, tem $\\lVert x_{k+1}-x_k\\rVert_2\\le\\sqrt{k+1}-\\sqrt k\\to0$ e não converge.",
   "d": 3,
   "id": "cap1-1d75dd"
  },
@@ -620,28 +620,28 @@ var BANK = [
  {
   "t": 2,
   "ref": "Seção 1.6 das notas",
-  "q": "Seja $A\\in\\Lin(\\R^2)$, $A(x_1,x_2)=(x_1+x_2,\\,0)$. Com a norma euclidiana, quanto vale $|A|$?",
+  "q": "Seja $A\\in\\Lin(\\R^2)$, $A(x_1,x_2)=(x_1+x_2,\\,0)$. Com a norma euclidiana, quanto vale $\\lVert A\\rVert$?",
   "o": [
    "$\\sqrt2$.",
    "$1$.",
    "$2$.",
    "$0$, pois $\\det A=0$."
   ],
-  "e": "Por Cauchy–Schwarz, $|Ax|=|x_1+x_2|\\le\\sqrt2\\,|x|$, logo $|A|\\le\\sqrt2$; e o vetor unitário $u=(1,1)/\\sqrt2$ tem $|Au|=\\sqrt2$, logo $|A|\\ge\\sqrt2$. O valor $1$ é o que se obtém testando só $e_1$ e $e_2$: o supremo é sobre todos os vetores de norma no máximo $1$, não só os da base.",
+  "e": "Por Cauchy–Schwarz, $\\lVert Ax\\rVert_2=|x_1+x_2|\\le\\sqrt2\\,\\lVert x\\rVert_2$, logo $\\lVert A\\rVert\\le\\sqrt2$; e o vetor unitário $u=(1,1)/\\sqrt2$ tem $\\lVert Au\\rVert_2=\\sqrt2$, logo $\\lVert A\\rVert\\ge\\sqrt2$. O valor $1$ é o que se obtém testando só $e_1$ e $e_2$: o supremo é sobre todos os vetores de norma no máximo $1$, não só os da base.",
   "d": 2,
-  "id": "cap1-468200"
+  "id": "cap1-6785b6"
  },
  {
   "t": 2,
   "ref": "Seção 1.6 das notas",
   "q": "Seja $A\\in\\GL(\\R^n)$. Qual afirmação é sempre verdadeira?",
   "o": [
-   "$|A^{-1}|\\ge1/|A|$, e a desigualdade pode ser estrita.",
-   "$|A^{-1}|=1/|A|$.",
-   "$|A^{-1}|\\le1/|A|$, e a desigualdade pode ser estrita.",
-   "$|A|\\ge1$."
+   "$\\lVert A^{-1}\\rVert\\ge1/\\lVert A\\rVert$, e a desigualdade pode ser estrita.",
+   "$\\lVert A^{-1}\\rVert=1/\\lVert A\\rVert$.",
+   "$\\lVert A^{-1}\\rVert\\le1/\\lVert A\\rVert$, e a desigualdade pode ser estrita.",
+   "$\\lVert A\\rVert\\ge1$."
   ],
-  "e": "De $I=A^{-1}A$ e de $|BA|\\le|B|\\,|A|$ vem $1=|I|\\le|A^{-1}|\\,|A|$. A desigualdade pode ser estrita: para $A(x_1,x_2)=(2x_1,x_2)$ temos $|A|=2$ e $|A^{-1}|=1\\gt 1/2$, pois $A^{-1}(x_1,x_2)=(x_1/2,x_2)$ não encolhe o vetor $e_2$. E $A=\\tfrac12I$ é invertível, com $|A|=\\tfrac12$.",
+  "e": "De $I=A^{-1}A$ e de $\\lVert BA\\rVert\\le\\lVert B\\rVert\\,\\lVert A\\rVert$ vem $1=\\lVert I\\rVert\\le\\lVert A^{-1}\\rVert\\,\\lVert A\\rVert$. A desigualdade pode ser estrita: para $A(x_1,x_2)=(2x_1,x_2)$ temos $\\lVert A\\rVert=2$ e $\\lVert A^{-1}\\rVert=1\\gt 1/2$, pois $A^{-1}(x_1,x_2)=(x_1/2,x_2)$ não encolhe o vetor $e_2$. E $A=\\tfrac12I$ é invertível, com $\\lVert A\\rVert=\\tfrac12$.",
   "d": 3,
   "id": "cap1-a01e37"
  },
@@ -655,9 +655,121 @@ var BANK = [
    "$B_1[\\zero;a]\\subset B_2[\\zero;1]$.",
    "$B_1[\\zero;1]=B_2[\\zero;1]$ quando $a=1$."
   ],
-  "e": "Se $\\|x\\|_2\\le1$, então $\\|x\\|_1\\le a\\|x\\|_2\\le a$: a norma menor tem a bola maior. As outras podem falhar: com $\\|\\cdot\\|_1=|\\cdot|_M$, $\\|\\cdot\\|_2=|\\cdot|_S$ e $a=1$ (pois $|x|_M\\le|x|_S$), o ponto $(1,1)$ de $\\R^2$ está em $B_M[\\zero;1]$ e não está em $B_S[\\zero;1]$.",
+  "e": "Se $\\|x\\|_2\\le1$, então $\\|x\\|_1\\le a\\|x\\|_2\\le a$: a norma menor tem a bola maior. As outras podem falhar: com $\\|\\cdot\\|_1=\\lVert \\cdot\\rVert_m$, $\\|\\cdot\\|_2=\\lVert \\cdot\\rVert_s$ e $a=1$ (pois $\\lVert x\\rVert_m\\le\\lVert x\\rVert_s$), o ponto $(1,1)$ de $\\R^2$ está em $B_m[\\zero;1]$ e não está em $B_s[\\zero;1]$.",
   "d": 3,
   "id": "cap1-173f26"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Para $x=(1,-2,2)\\in\\R^3$, quanto valem $\\lVert x\\rVert_1$, $\\lVert x\\rVert_2$ e $\\lVert x\\rVert_\\infty$, nesta ordem?",
+  "o": [
+   "$5$, $3$ e $2$.",
+   "$3$, $5$ e $2$.",
+   "$5$, $9$ e $2$.",
+   "$2$, $3$ e $5$."
+  ],
+  "e": "$\\lVert x\\rVert_1=1+2+2=5$ (norma da soma), $\\lVert x\\rVert_2=\\sqrt{1+4+4}=3$ (norma euclidiana; $9$ é o seu quadrado) e $\\lVert x\\rVert_\\infty=\\max\\{1,2,2\\}=2$ (norma do máximo). Os valores diminuem quando o índice cresce.",
+  "d": 1,
+  "id": "cap1-31e9ea"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Por que a norma euclidiana é indicada por $\\lVert x\\rVert_2$?",
+  "o": [
+   "Porque é o caso $p=2$ de $\\lVert x\\rVert_p=\\bigl(|x_1|^p+\\dots+|x_n|^p\\bigr)^{1/p}$.",
+   "Porque é a norma usual de $\\R^2$.",
+   "Porque $\\lVert x\\rVert_2=2\\lVert x\\rVert_\\infty$.",
+   "Porque $\\lVert x\\rVert_2$ é a média de $\\lVert x\\rVert_1$ e $\\lVert x\\rVert_\\infty$."
+  ],
+  "e": "Com $p=2$, $\\bigl(|x_1|^2+\\dots+|x_n|^2\\bigr)^{1/2}=\\sqrt{x_1^2+\\dots+x_n^2}$, que é a norma euclidiana em qualquer $\\R^n$. Do mesmo modo, $p=1$ dá a norma da soma e o limite $p\\to\\infty$ dá a norma do máximo. Para $x=(3,-4)$: $\\lVert x\\rVert_2=5$, $\\lVert x\\rVert_\\infty=4$ e $\\lVert x\\rVert_1=7$, o que descarta as outras duas igualdades.",
+  "d": 1,
+  "id": "cap1-eeb15d"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Qual igualdade vale para todo $x\\in\\R^n$?",
+  "o": [
+   "$\\lVert x\\rVert_1=\\lVert x\\rVert_s$ e $\\lVert x\\rVert_\\infty=\\lVert x\\rVert_m$.",
+   "$\\lVert x\\rVert_1=\\lVert x\\rVert_m$ e $\\lVert x\\rVert_\\infty=\\lVert x\\rVert_s$.",
+   "$\\lVert x\\rVert_2=\\lVert x\\rVert_s$ e $\\lVert x\\rVert_\\infty=\\lVert x\\rVert_m$.",
+   "$\\lVert x\\rVert_1=\\lVert x\\rVert_2$ e $\\lVert x\\rVert_\\infty=\\lVert x\\rVert_m$."
+  ],
+  "e": "Com $p=1$, $\\lVert x\\rVert_1=|x_1|+\\dots+|x_n|=\\lVert x\\rVert_s$. Quando $p\\to\\infty$, $\\lVert x\\rVert_p\\to\\max_i|x_i|=\\lVert x\\rVert_m$, e por isso escreve-se $\\lVert x\\rVert_\\infty=\\lVert x\\rVert_m$. Para $x=(1,1)$: $\\lVert x\\rVert_s=2$, $\\lVert x\\rVert_2=\\sqrt2$ e $\\lVert x\\rVert_m=1$, o que descarta as outras alternativas.",
+  "d": 2,
+  "id": "cap1-09fcad"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Para $p\\gt 0$ e $x\\in\\R^n$, seja $\\lVert x\\rVert_p=\\bigl(|x_1|^p+\\dots+|x_n|^p\\bigr)^{1/p}$. Para quais valores de $p$ a função $\\lVert\\cdot\\rVert_p$ é uma norma em $\\R^n$, com $n\\ge2$?",
+  "o": [
+   "Exatamente para $p\\ge1$.",
+   "Para todo $p\\gt 0$.",
+   "Só para $p=1$ e $p=2$.",
+   "Exatamente para $p\\ge2$."
+  ],
+  "e": "(N1) e (N2) valem para todo $p\\gt 0$. Para $p\\ge1$, a desigualdade triangular é a desigualdade de Minkowski. Para $0\\lt p\\lt 1$ ela falha: $\\lVert e_1+e_2\\rVert_p=2^{1/p}\\gt 2=\\lVert e_1\\rVert_p+\\lVert e_2\\rVert_p$, pois $1/p\\gt 1$. Por exemplo, $p=3$ dá uma norma, e $p=\\tfrac12$ não.",
+  "d": 2,
+  "id": "cap1-b8ea02"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Fixado $x\\in\\R^n$, quanto vale $\\displaystyle\\lim_{p\\to\\infty}\\lVert x\\rVert_p$, onde $\\lVert x\\rVert_p=\\bigl(|x_1|^p+\\dots+|x_n|^p\\bigr)^{1/p}$?",
+  "o": [
+   "$\\max\\{|x_1|,\\dots,|x_n|\\}=\\lVert x\\rVert_m$.",
+   "$+\\infty$, se $x\\neq\\zero$.",
+   "$|x_1|+\\dots+|x_n|=\\lVert x\\rVert_s$.",
+   "$n\\,\\lVert x\\rVert_m$."
+  ],
+  "e": "Se $\\lVert x\\rVert_m=|x_j|$, então $|x_j|^p\\le\\sum_i|x_i|^p\\le n\\,|x_j|^p$, logo $\\lVert x\\rVert_m\\le\\lVert x\\rVert_p\\le n^{1/p}\\lVert x\\rVert_m$. Como $n^{1/p}\\to1$, o confronto dá o limite $\\lVert x\\rVert_m$. A soma $\\sum_i|x_i|^p$ pode crescer sem limite, mas a raiz $p$-ésima a traz de volta. Para $x=(1,1)$, $\\lVert x\\rVert_p=2^{1/p}\\to1$.",
+  "d": 2,
+  "id": "cap1-2daac8"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Sejam $0\\lt p\\lt 1$ e $n\\ge2$. Qual propriedade de norma $\\lVert\\cdot\\rVert_p$ deixa de ter, e por quê?",
+  "o": [
+   "A desigualdade triangular: $\\lVert e_1+e_2\\rVert_p=2^{1/p}\\gt 2=\\lVert e_1\\rVert_p+\\lVert e_2\\rVert_p$.",
+   "A homogeneidade: $\\lVert\\alpha x\\rVert_p=|\\alpha|^p\\,\\lVert x\\rVert_p$.",
+   "A positividade: existe $x\\neq\\zero$ com $\\lVert x\\rVert_p=0$.",
+   "A desigualdade triangular: $\\lVert e_1+e_2\\rVert_p=2^p\\lt 2=\\lVert e_1\\rVert_p+\\lVert e_2\\rVert_p$."
+  ],
+  "e": "(N1) vale: se $x\\neq\\zero$, alguma parcela $|x_i|^p$ é positiva. (N2) vale: $\\bigl(\\sum|\\alpha x_i|^p\\bigr)^{1/p}=\\bigl(|\\alpha|^p\\sum|x_i|^p\\bigr)^{1/p}=|\\alpha|\\,\\lVert x\\rVert_p$; o expoente $1/p$ desfaz o $|\\alpha|^p$. O que falha é (N3): $\\lVert e_1+e_2\\rVert_p=(1+1)^{1/p}=2^{1/p}$, e não $2^p$; como $1/p\\gt 1$, $2^{1/p}\\gt 2$. Com $p=\\tfrac12$: $\\lVert e_1+e_2\\rVert_{1/2}=4$.",
+  "d": 3,
+  "id": "cap1-d5a4a5"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Para $x\\in\\R^n$ e $1\\le p\\le q$, qual relação entre $\\lVert x\\rVert_p$ e $\\lVert x\\rVert_q$ vale sempre?",
+  "o": [
+   "$\\lVert x\\rVert_q\\le\\lVert x\\rVert_p$.",
+   "$\\lVert x\\rVert_p\\le\\lVert x\\rVert_q$.",
+   "$\\lVert x\\rVert_p=\\lVert x\\rVert_q$.",
+   "Nenhuma: depende de $x$."
+  ],
+  "e": "Se $x=\\zero$, as duas valem $0$. Senão, seja $u=x/\\lVert x\\rVert_p$, com $\\lVert u\\rVert_p=1$. Então $|u_i|\\le1$ para todo $i$, logo $|u_i|^q\\le|u_i|^p$ e $\\sum|u_i|^q\\le\\sum|u_i|^p=1$, isto é, $\\lVert u\\rVert_q\\le1$. Multiplicando por $\\lVert x\\rVert_p$ (homogeneidade), $\\lVert x\\rVert_q\\le\\lVert x\\rVert_p$. Casos conhecidos: $\\lVert x\\rVert_\\infty\\le\\lVert x\\rVert_2\\le\\lVert x\\rVert_1$. Para $x=(1,1)$, $\\lVert x\\rVert_1=2\\gt\\sqrt2=\\lVert x\\rVert_2$.",
+  "d": 3,
+  "id": "cap1-5f8d66"
+ },
+ {
+  "t": 0,
+  "ref": "Seção 1.3 das notas",
+  "q": "Em $\\R^2$, seja $C=\\bigl\\{x\\colon\\bigl(|x_1|^{1/2}+|x_2|^{1/2}\\bigr)^2\\le1\\bigr\\}$, a «bola unitária» de $\\lVert\\cdot\\rVert_{1/2}$. Então:",
+  "o": [
+   "$C$ não é convexo: $e_1,e_2\\in C$, mas $\\tfrac12(e_1+e_2)\\notin C$.",
+   "$C$ é convexo, pois é a bola fechada de uma norma.",
+   "$C$ é o quadrado $[-1,1]^2$.",
+   "$C$ é o losango $\\{x\\colon|x_1|+|x_2|\\le1\\}$."
+  ],
+  "e": "$e_1$ e $e_2$ estão em $C$, mas no ponto médio $\\bigl(\\sqrt{1/2}+\\sqrt{1/2}\\bigr)^2=2\\gt 1$. Bolas de normas são sempre convexas (pela desigualdade triangular), então $\\lVert\\cdot\\rVert_{1/2}$ não é norma. $C$ está contido no losango, que é a bola unitária de $\\lVert\\cdot\\rVert_1$, e é menor que ele.",
+  "d": 3,
+  "id": "cap1-e99e4b"
  }
 ];
 var POR_TEMA = 4;
